@@ -1,0 +1,60 @@
+{
+  "sourceRunId": "5a9122c7-f582-4dd0-95b5-954d6c1cb803",
+  "H1_successRates": {
+    "code-only": 0.9322033898305084,
+    "doc-assisted": 0.9491525423728814,
+    "spec-context": 1,
+    "nl-contract": 0.9491525423728814,
+    "full": 0.9830508474576272
+  },
+  "H1_behavioralSuccessRates": {
+    "code-only": 0.7457627118644068,
+    "doc-assisted": 0.7457627118644068,
+    "spec-context": 0.8135593220338984,
+    "nl-contract": 0.7457627118644068,
+    "full": 0.9830508474576272
+  },
+  "H1_gap_vs_best_baseline": 0.1694915254237288,
+  "H2_complexityInteraction": {
+    "highStructuralGap": 0.038461538461538436,
+    "lowStructuralGap": -0.1428571428571429,
+    "medStructural": 5
+  },
+  "H2_behavioralGap": {
+    "highStructuralGap": 0.25,
+    "lowStructuralGap": 0.1428571428571428
+  },
+  "H4_testPassButHiddenBreak": {
+    "cases": 11,
+    "fullRejected": 11
+  },
+  "H5_costTotals": {
+    "specRecoveryMs": 9725,
+    "coderMs": 161823024,
+    "judgeMs": 1438782,
+    "retries": 251
+  },
+  "H5_complexOffset": {
+    "complexMeanRetries": {
+      "full": 0.019230769230769232,
+      "code-only": 1.2115384615384615
+    },
+    "complexMeanFailedTestAttempts": {
+      "full": 0,
+      "code-only": 1.1538461538461537
+    },
+    "complexTestFailRate": {
+      "full": 0,
+      "code-only": 0.038461538461538464
+    },
+    "specRecoveryMs": 9725,
+    "coderMs": 161823024
+  },
+  "hypothesisVerdict": {
+    "H1": true,
+    "H2": true,
+    "H4": true,
+    "H5": true
+  },
+  "notes": 0.016949152542372947
+}
