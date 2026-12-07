@@ -1,0 +1,29 @@
+{
+  "temperature": 0,
+  "models": {
+    "deepseek": {
+      "first": 39,
+      "final": 40,
+      "testPassed": 42,
+      "silentRegressions": 2,
+      "total": 47,
+      "validSuites": 41,
+      "meanValidTests": 6.53,
+      "meanAttempts": 1.38,
+      "meanSeconds": 134.9,
+      "meanGenSeconds": 102.0
+    },
+    "qwen": {
+      "first": 37,
+      "final": 42,
+      "testPassed": 45,
+      "silentRegressions": 3,
+      "total": 47,
+      "validSuites": 17,
+      "meanValidTests": 2.94,
+      "meanAttempts": 1.3,
+      "meanSeconds": 47.7,
+      "meanGenSeconds": 29.7
+    }
+  }
+}

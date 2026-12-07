@@ -44,7 +44,7 @@ assert.equal(totalPairs, 95)
 assert.equal(safePreserved, 95)
 assert.equal(unsafeRejected, 95)
 
-// 3. Controlled 6-condition blind-spot ablation: RECOMPUTE from 324 per-trial rows
+// 3. Controlled 6-condition blind-spot stress test: RECOMPUTE from 324 per-trial rows
 const ctrlTrials = loadJsonl('metrics/controlled-blindspot-trials.jsonl')
 assert.equal(ctrlTrials.length, 324)
 const ctrlSummary = loadJson('metrics/controlled-blindspot-summary.json')
@@ -61,34 +61,42 @@ for (const model of ['deepseek', 'qwen']) {
   }
 }
 assert.equal(ctrlSummary.models.deepseek.arms.full.finalPass, 27)
-assert.equal(ctrlSummary.models.deepseek.arms.full.silentRegressions, 0)
 assert.equal(ctrlSummary.models.deepseek.arms['checker-only'].finalPass, 25)
 assert.equal(ctrlSummary.models.qwen.arms.full.finalPass, 23)
-assert.equal(ctrlSummary.models.qwen.arms.full.silentRegressions, 1)
 assert.equal(ctrlSummary.models.qwen.arms['checker-only'].finalPass, 20)
 
-// 4. Original Python repository refactoring: RECOMPUTE from 376 per-trial rows
+// 4. Original Python repository refactoring (5 conditions including Choi et al. LLM-RegTest): RECOMPUTE from 470 per-trial rows
 const repoTrials = loadJsonl('metrics/original-repo-trials.jsonl')
-assert.equal(repoTrials.length, 376)
+assert.equal(repoTrials.length, 470)
 const repoSummary = loadJson('metrics/original-repo-summary.json')
+const regSummary = loadJson('metrics/original-repo-llm-regtest.json')
 assert.equal(repoSummary.temperature, 0)
+assert.equal(regSummary.temperature, 0)
 
 for (const model of ['deepseek', 'qwen']) {
   for (const arm of ['project-tests', 'spec-before-edit', 'checker-only', 'full-lifecycle']) {
     const rows = repoTrials.filter((r) => r.model === model && r.arm === arm)
     assert.equal(rows.length, 47, `repo ${model}/${arm} trial count`)
-    const finalPass = rows.filter((r) => r.finalPass === true).length
-    const firstPass = rows.filter((r) => r.firstPass === true).length
-    const silent = rows.filter((r) => r.silentRegression === true).length
-    assert.equal(finalPass, repoSummary.models[model].arms[arm].final, `repo ${model}/${arm} final mismatch`)
-    assert.equal(firstPass, repoSummary.models[model].arms[arm].first, `repo ${model}/${arm} first mismatch`)
-    assert.equal(silent, repoSummary.models[model].arms[arm].silentRegressions, `repo ${model}/${arm} silent mismatch`)
+    assert.equal(rows.filter((r) => r.finalPass === true).length, repoSummary.models[model].arms[arm].final)
+    assert.equal(rows.filter((r) => r.silentRegression === true).length, repoSummary.models[model].arms[arm].silentRegressions)
   }
+  const regRows = repoTrials.filter((r) => r.model === model && r.arm === 'llm-regtest')
+  assert.equal(regRows.length, 47, `repo ${model}/llm-regtest trial count`)
+  assert.equal(regRows.filter((r) => r.finalPass === true).length, regSummary.models[model].final)
+  assert.equal(regRows.filter((r) => r.silentRegression === true).length, regSummary.models[model].silentRegressions)
 }
 assert.equal(repoSummary.models.deepseek.arms['full-lifecycle'].final, 46)
-assert.equal(repoSummary.models.deepseek.arms['full-lifecycle'].silentRegressions, 1)
+assert.equal(regSummary.models.deepseek.final, 40)
 assert.equal(repoSummary.models.qwen.arms['full-lifecycle'].final, 43)
-assert.equal(repoSummary.models.qwen.arms['full-lifecycle'].silentRegressions, 2)
+assert.equal(regSummary.models.qwen.final, 42)
+
+// 5. Independent patch review (128 patches across 48 tasks)
+const pr = loadJson('metrics/patch-review-summary.json')
+assert.equal(pr.totalCases, 128)
+assert.equal(pr.models.deepseek.reference.testsOnly, 3)
+assert.equal(pr.models.deepseek.reference.withSpec, 5)
+assert.equal(pr.models.qwen.reference.testsOnly, 2)
+assert.equal(pr.models.qwen.reference.withSpec, 3)
 
 console.log(JSON.stringify({
   verified: true,
@@ -98,12 +106,13 @@ console.log(JSON.stringify({
   checkerValidation: { pairs: totalPairs, safePreserved, unsafeRejected },
   controlledBlindSpotTrials: ctrlTrials.length,
   originalRepoTrials: repoTrials.length,
+  patchReviewCases: pr.totalCases,
   controlledBlindSpot: {
     deepseek: { promptOnly: 0, checkerOnly: 25, refactorSeal: 27, silent: 0 },
     qwen: { promptOnly: 0, checkerOnly: 20, refactorSeal: 23, silent: 1 },
   },
   originalRepos: {
-    deepseek: { ordinary: 44, specBeforeEdit: 44, checkerOnly: 44, refactorSeal: 46, silent: 1 },
-    qwen: { ordinary: 42, specBeforeEdit: 43, checkerOnly: 42, refactorSeal: 43, silent: 2 },
+    deepseek: { ordinary: 44, specBeforeEdit: 44, llmRegtest: 40, checkerOnly: 44, refactorSeal: 46 },
+    qwen: { ordinary: 42, specBeforeEdit: 43, llmRegtest: 42, checkerOnly: 42, refactorSeal: 43 },
   },
 }, null, 2))

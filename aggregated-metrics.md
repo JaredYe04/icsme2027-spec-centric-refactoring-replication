@@ -31,11 +31,11 @@ Source: `metrics/controlled-blindspot-trials.jsonl` and `metrics/controlled-blin
 | Qwen3.5-Plus | Checker only | 20/27 | 11/15 | 9/12 | 11/5/4/0 | 3 | --- | 40.0 s | 10.4 s | 1.63 |
 | Qwen3.5-Plus | **RefactorSeal** | **23/27** | **13/15** | **10/12** | **12/5/4/2** | **1** | <1 ms | **27.0 s** | **9.5 s** | **1.44** |
 
-## 3. Evaluation in Original Python Repositories (`T = 0`, 376 Runs)
+## 3. Evaluation in Original Python Repositories (`T = 0`, 470 Runs)
 
-- **End-to-end repository refactoring** (47 test-blind-spot tasks across 20 Python repositories, neutral prompts, 376 runs across 4 conditions; `metrics/original-repo-trials.jsonl` and `metrics/original-repo-summary.json`):
-  - DeepSeek-V3.2: *Ordinary refactoring* 44/47 (41 first attempt, 2 silent, 1.21 att, 17.4 s), *Specification before editing* 44/47 (42 first, 1 silent, 1.19 att, 18.0 s), *Checker only* 44/47 (39 first, 2 silent, 1.45 att, 25.8 s), **RefactorSeal 46/47** (41 first, 1 silent, 1.26 att, 28.5 s; 3W/1L vs. Ordinary, 2W/0L vs. Spec-before-edit, 3W/1L vs. Checker-only).
-  - Qwen3.5-Plus: *Ordinary refactoring* 42/47 (40 first, 5 silent, 1.11 att, 13.9 s), *Specification before editing* 43/47 (39 first, 4 silent, 1.15 att, 13.8 s), *Checker only* 42/47 (37 first, 2 silent, 1.49 att, 16.2 s), **RefactorSeal 43/47** (39 first, 2 silent, 1.40 att, 15.2 s; 4W/3L vs. Ordinary, 2W/2L vs. Spec-before-edit, 3W/2L vs. Checker-only).
+- **End-to-end repository refactoring** (47 test-blind-spot tasks across 20 Python repositories, neutral prompts, 470 runs across 5 conditions; `metrics/original-repo-trials.jsonl`, `metrics/original-repo-summary.json`, and `metrics/original-repo-llm-regtest.json`):
+  - DeepSeek-V3.2: *Ordinary refactoring* 44/47 (41 first, 2 silent, 1.21 att, 17.4 s), *Specification before editing* 44/47 (42 first, 1 silent, 1.19 att, 18.0 s), *LLM regression tests (Choi et al.)* 40/47 (39 first, 2 silent, 1.38 att, 134.9 s; 41/47 valid suites), *Checker only* 44/47 (39 first, 2 silent, 1.45 att, 25.8 s), **RefactorSeal 46/47** (41 first, 1 silent, 1.26 att, 28.5 s; 6W/0L vs. LLM-RegTest `p=0.031`, 3W/1L vs. Ordinary, 2W/0L vs. Spec-before-edit, 3W/1L vs. Checker-only).
+  - Qwen3.5-Plus: *Ordinary refactoring* 42/47 (40 first, 5 silent, 1.11 att, 13.9 s), *Specification before editing* 43/47 (39 first, 4 silent, 1.15 att, 13.8 s), *LLM regression tests (Choi et al.)* 42/47 (37 first, 3 silent, 1.30 att, 47.7 s; 17/47 valid suites), *Checker only* 42/47 (37 first, 2 silent, 1.49 att, 16.2 s), **RefactorSeal 43/47** (39 first, 2 silent, 1.40 att, 15.2 s; 4W/3L vs. Ordinary and LLM-RegTest, 2W/2L vs. Spec-before-edit, 3W/2L vs. Checker-only).
 - **Independent patch review** (128 test-passing patches across 48 tasks in 20 repositories; 0 out-of-contract false witnesses across all cells):
   - DeepSeek (127 paired): Injected 28/32 -> 28/32 (2W/2L), Reference 3/48 -> 5/48 (2W/0L), Model 4/47 -> 4/47 (0W/0L).
   - Qwen (128 paired): Injected 25/32 -> 27/32 (4W/2L), Reference 2/48 -> 3/48 (1W/0L), Model 2/48 -> 4/48 (2W/0L).

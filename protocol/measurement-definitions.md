@@ -13,12 +13,13 @@ These definitions match Section III and Section IV of the submission.
 | `checker-only` | Checker only | No upfront specification; post-edit differential checking with counterexample mismatch feedback |
 | `full` | RefactorSeal | Structured specification and return rules before editing, post-edit checking, and rule-level revision feedback |
 
-## Original Python Repository Conditions (Four Conditions, `T = 0`)
+## Original Python Repository Conditions (Five Conditions, `T = 0`)
 
 | JSON Label | Paper Name | Meaning |
 |---|---|---|
 | `project-tests` | Ordinary refactoring | Source code, neutral task instructions, and project tests |
 | `spec-before-edit` | Specification before editing | Extracted behavior specification provided up front without post-edit checking |
+| `llm-regtest` | LLM regression tests (Choi et al.) | External baseline: pre-refactoring LLM-generated pytest regression tests (baseline-filtered) gating refactoring alongside project tests |
 | `checker-only` | Checker only | No upfront specification; post-edit checking on $X_f$ with counterexample I/O feedback and no rule attribution |
 | `full-lifecycle` | RefactorSeal | Extracted specification guides editing and checks revised code after each edit with rule-level feedback |
 
