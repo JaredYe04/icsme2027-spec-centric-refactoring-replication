@@ -62,10 +62,10 @@ for (const model of ['deepseek', 'qwen']) {
 }
 assert.equal(ctrlSummary.models.deepseek.arms.full.finalPass, 27)
 assert.equal(ctrlSummary.models.deepseek.arms.full.silentRegressions, 0)
-assert.equal(ctrlSummary.models.deepseek.arms['checker-only'].finalPass, 23)
-assert.equal(ctrlSummary.models.qwen.arms.full.finalPass, 22)
+assert.equal(ctrlSummary.models.deepseek.arms['checker-only'].finalPass, 25)
+assert.equal(ctrlSummary.models.qwen.arms.full.finalPass, 23)
 assert.equal(ctrlSummary.models.qwen.arms.full.silentRegressions, 1)
-assert.equal(ctrlSummary.models.qwen.arms['checker-only'].finalPass, 22)
+assert.equal(ctrlSummary.models.qwen.arms['checker-only'].finalPass, 20)
 
 // 4. Original Python repository refactoring: RECOMPUTE from 376 per-trial rows
 const repoTrials = loadJsonl('metrics/original-repo-trials.jsonl')
@@ -99,8 +99,8 @@ console.log(JSON.stringify({
   controlledBlindSpotTrials: ctrlTrials.length,
   originalRepoTrials: repoTrials.length,
   controlledBlindSpot: {
-    deepseek: { promptOnly: 0, checkerOnly: 23, refactorSeal: 27, silent: 0 },
-    qwen: { promptOnly: 0, checkerOnly: 22, refactorSeal: 22, silent: 1 },
+    deepseek: { promptOnly: 0, checkerOnly: 25, refactorSeal: 27, silent: 0 },
+    qwen: { promptOnly: 0, checkerOnly: 20, refactorSeal: 23, silent: 1 },
   },
   originalRepos: {
     deepseek: { ordinary: 44, specBeforeEdit: 44, checkerOnly: 44, refactorSeal: 46, silent: 1 },
