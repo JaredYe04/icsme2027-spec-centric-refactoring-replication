@@ -12,13 +12,14 @@ These definitions match Section III and Section IV of the submission.
 | `spec-context` | Structured specification | Machine-readable behavior specification before editing without post-edit checking |
 | `full` | RefactorSeal | Structured specification before editing, post-edit checking, and branch-level revision feedback |
 
-## Original Python Repository Conditions (Three Conditions)
+## Original Python Repository Conditions (Four Conditions)
 
 | JSON Label | Paper Name | Meaning |
 |---|---|---|
 | `project-tests` | Ordinary refactoring | Source code, task instructions, and project tests |
 | `spec-before-edit` | Specification before editing | Extracted behavior specification provided up front without post-edit checking |
-| `full-lifecycle` | RefactorSeal | Extracted specification guides editing and checks revised code after each edit |
+| `checker-only` | Post-edit checking only | No upfront specification; post-edit checking on $X_f$ with counterexample I/O feedback and no rule attribution |
+| `full-lifecycle` | RefactorSeal | Extracted specification guides editing and checks revised code after each edit with rule-level feedback |
 
 ## Scoring Criteria
 
