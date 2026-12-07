@@ -37,7 +37,7 @@ def extract_python_code(text):
 
 
 def run_pytest_file(folder, test_file, timeout=25):
-    env = context.python_env(folder) if hasattr(context, "python_env") else None
+    env = context.safe_environment(folder)
     cmd = [sys.executable, "-m", "pytest", "-q", "-o", "addopts=", "--no-header", "--tb=short", str(test_file)]
     try:
         proc = subprocess.run(cmd, cwd=folder, capture_output=True, text=True, timeout=timeout, env=env)

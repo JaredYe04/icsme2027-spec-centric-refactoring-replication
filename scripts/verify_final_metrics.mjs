@@ -86,9 +86,9 @@ for (const model of ['deepseek', 'qwen']) {
   assert.equal(regRows.filter((r) => r.silentRegression === true).length, regSummary.models[model].silentRegressions)
 }
 assert.equal(repoSummary.models.deepseek.arms['full-lifecycle'].final, 46)
-assert.equal(regSummary.models.deepseek.final, 40)
+assert.equal(regSummary.models.deepseek.final, 44)
 assert.equal(repoSummary.models.qwen.arms['full-lifecycle'].final, 43)
-assert.equal(regSummary.models.qwen.final, 42)
+assert.equal(regSummary.models.qwen.final, 45)
 
 // 5. Independent patch review (128 patches across 48 tasks)
 const pr = loadJson('metrics/patch-review-summary.json')
@@ -112,7 +112,7 @@ console.log(JSON.stringify({
     qwen: { promptOnly: 0, checkerOnly: 20, refactorSeal: 23, silent: 1 },
   },
   originalRepos: {
-    deepseek: { ordinary: 44, specBeforeEdit: 44, llmRegtest: 40, checkerOnly: 44, refactorSeal: 46 },
-    qwen: { ordinary: 42, specBeforeEdit: 43, llmRegtest: 42, checkerOnly: 42, refactorSeal: 43 },
+    deepseek: { ordinary: 44, specBeforeEdit: 44, llmRegtest: 44, checkerOnly: 44, refactorSeal: 46 },
+    qwen: { ordinary: 42, specBeforeEdit: 43, llmRegtest: 45, checkerOnly: 42, refactorSeal: 43 },
   },
 }, null, 2))
