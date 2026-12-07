@@ -48,10 +48,9 @@ Source: `metrics/controlled-summary.json` and `metrics/controlled-{library,templ
 
 ## 3. Evaluation in Original Python Repositories
 
-- **End-to-end repository refactoring** (47 test-blind-spot tasks across 20 Python repositories, 282 runs; `metrics/original-repo-summary.json`):
-  - DeepSeek: *Ordinary refactoring* 42/47 (41 first attempt, 4 silent), *Specification before editing* 47/47 (41 first, 0 silent), **RefactorSeal 46/47** (41 first, 0 silent; 4W/0L vs. Ordinary refactoring).
-  - Qwen: *Ordinary refactoring* 40/47 (36 first, 6 silent), *Specification before editing* 38/47 (36 first, 6 silent), **RefactorSeal 43/47** (40 first, 3 silent; 7W/4L vs. Ordinary refactoring, 8W/3L vs. Specification before editing).
-- **Independent patch review** (128 test-passing patches across 48 tasks in 20 repositories):
+- **End-to-end repository refactoring** (47 test-blind-spot tasks across 20 Python repositories, 376 runs across 4 conditions; `metrics/original-repo-summary.json`):
+  - DeepSeek: *Ordinary refactoring* 42/47 (41 first attempt, 4 silent, 1.17 att), *Specification before editing* 47/47 (41 first, 0 silent, 1.15 att), *Post-edit checking only* 44/47 (41 first, 1 silent, 1.38 att), **RefactorSeal 46/47** (43 first, 0 silent, 1.26 att; 4W/0L vs. Ordinary, 3W/1L vs. Checker-only).
+  - Qwen: *Ordinary refactoring* 40/47 (36 first, 6 silent, 1.28 att), *Specification before editing* 38/47 (36 first, 6 silent, 1.23 att), *Post-edit checking only* 44/47 (38 first, 3 silent, 1.43 att), **RefactorSeal 43/47** (40 first, 3 silent, 1.30 att; 7W/4L vs. Ordinary, 8W/3L vs. Spec-before-edit).
+- **Independent patch review** (128 test-passing patches across 48 tasks in 20 repositories; 0 out-of-contract false witnesses across all cells):
   - DeepSeek (127 paired): Injected 28/32 -> 28/32 (2W/2L), Reference 3/48 -> 5/48 (2W/0L), Model 4/47 -> 4/47 (0W/0L).
   - Qwen (128 paired): Injected 25/32 -> 27/32 (4W/2L), Reference 2/48 -> 3/48 (1W/0L), Model 2/48 -> 4/48 (2W/0L).
-  - Neither model flagged spurious changes outside the target function on model patches.

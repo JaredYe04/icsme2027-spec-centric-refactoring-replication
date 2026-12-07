@@ -66,17 +66,23 @@ for (const [file, expected] of runFiles) {
 }
 assert.equal(totalRuns, 1390)
 
-// 4. Original Python repository refactoring (47 tasks across 20 repos)
+// 4. Original Python repository refactoring (47 tasks across 20 repos, 4 conditions)
 const repo = load('metrics/original-repo-summary.json')
 assert.equal(repo.models.deepseek.arms['project-tests'].final, 42)
 assert.equal(repo.models.deepseek.arms['project-tests'].silentRegressions, 4)
 assert.equal(repo.models.deepseek.arms['spec-before-edit'].final, 47)
+assert.equal(repo.models.deepseek.arms['checker-only'].final, 44)
+assert.equal(repo.models.deepseek.arms['checker-only'].silentRegressions, 1)
 assert.equal(repo.models.deepseek.arms['full-lifecycle'].final, 46)
+assert.equal(repo.models.deepseek.arms['full-lifecycle'].first, 43)
 assert.equal(repo.models.deepseek.arms['full-lifecycle'].silentRegressions, 0)
 assert.equal(repo.models.qwen.arms['project-tests'].final, 40)
 assert.equal(repo.models.qwen.arms['project-tests'].silentRegressions, 6)
 assert.equal(repo.models.qwen.arms['spec-before-edit'].final, 38)
+assert.equal(repo.models.qwen.arms['checker-only'].final, 44)
+assert.equal(repo.models.qwen.arms['checker-only'].silentRegressions, 3)
 assert.equal(repo.models.qwen.arms['full-lifecycle'].final, 43)
+assert.equal(repo.models.qwen.arms['full-lifecycle'].first, 40)
 assert.equal(repo.models.qwen.arms['full-lifecycle'].silentRegressions, 3)
 
 console.log(JSON.stringify({
@@ -85,7 +91,7 @@ console.log(JSON.stringify({
   checkerValidation: { pairs: totalPairs, safePreserved, unsafeRejected },
   controlledRuns: totalRuns,
   originalRepos: {
-    deepseek: { ordinary: 42, specBeforeEdit: 47, refactorSeal: 46 },
-    qwen: { ordinary: 40, specBeforeEdit: 38, refactorSeal: 43 },
+    deepseek: { ordinary: 42, specBeforeEdit: 47, checkerOnly: 44, refactorSeal: 46, refactorSealFirst: 43 },
+    qwen: { ordinary: 40, specBeforeEdit: 38, checkerOnly: 44, refactorSeal: 43, refactorSealFirst: 40 },
   },
 }, null, 2))
