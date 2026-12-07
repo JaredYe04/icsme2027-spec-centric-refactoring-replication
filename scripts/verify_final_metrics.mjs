@@ -37,61 +37,55 @@ assert.equal(totalPairs, 95)
 assert.equal(safePreserved, 95)
 assert.equal(unsafeRejected, 95)
 
-// 3. Controlled multi-language evaluation (1,390 runs)
-const ctrl = load('metrics/controlled-summary.json')
-assert.equal(ctrl.real.deepseek.full.passed, 79)
-assert.equal(ctrl.real.deepseek.full.evaluable, 79)
-assert.equal(ctrl.real.deepseek['code-only'].passed, 66)
-assert.equal(ctrl.real.qwen.full.passed, 79)
-assert.equal(ctrl.real.qwen['code-only'].passed, 74)
-assert.equal(ctrl.templates.deepseek.full.passed, 60)
-assert.equal(ctrl.templates.deepseek.full.evaluable, 60)
-assert.equal(ctrl.templates.deepseek['code-only'].passed, 49)
-assert.equal(ctrl.templates.qwen.full.passed, 60)
-assert.equal(ctrl.templates.qwen['code-only'].passed, 58)
-
-// Verify per-run JSON row counts match 1,390 total runs
-const runFiles = [
-  ['metrics/controlled-library-deepseek.json', 395],
-  ['metrics/controlled-library-qwen.json', 395],
-  ['metrics/controlled-templates-deepseek.json', 300],
-  ['metrics/controlled-templates-qwen.json', 300],
-]
-let totalRuns = 0
-for (const [file, expected] of runFiles) {
-  const data = load(file)
-  const rows = data.rows || data
-  assert.equal(rows.length, expected, `Unexpected row count in ${file}`)
-  totalRuns += rows.length
+// 3. Controlled 6-condition blind-spot ablation (T=0, 27 tasks x 6 arms x 2 models = 324 runs)
+const ctrl = load('metrics/controlled-blindspot-summary.json')
+assert.equal(ctrl.temperature, 0)
+assert.equal(ctrl.totalRows, 324)
+for (const arm of ['baseline', 'doc-assisted', 'nl-contract', 'spec-context']) {
+  assert.equal(ctrl.models.deepseek.arms[arm].finalPass, 0)
+  assert.equal(ctrl.models.qwen.arms[arm].finalPass, 0)
 }
-assert.equal(totalRuns, 1390)
+assert.equal(ctrl.models.deepseek.arms['checker-only'].finalPass, 23)
+assert.equal(ctrl.models.deepseek.arms.full.finalPass, 27)
+assert.equal(ctrl.models.deepseek.arms.full.silentRegressions, 0)
+assert.equal(ctrl.models.qwen.arms['checker-only'].finalPass, 22)
+assert.equal(ctrl.models.qwen.arms.full.finalPass, 22)
+assert.equal(ctrl.models.qwen.arms.full.silentRegressions, 1)
 
-// 4. Original Python repository refactoring (47 tasks across 20 repos, 4 conditions)
+// 4. Original Python repository refactoring (T=0, 47 tasks across 20 repos, 4 conditions = 376 runs)
 const repo = load('metrics/original-repo-summary.json')
-assert.equal(repo.models.deepseek.arms['project-tests'].final, 42)
-assert.equal(repo.models.deepseek.arms['project-tests'].silentRegressions, 4)
-assert.equal(repo.models.deepseek.arms['spec-before-edit'].final, 47)
+assert.equal(repo.temperature, 0)
+assert.equal(repo.models.deepseek.arms['project-tests'].final, 44)
+assert.equal(repo.models.deepseek.arms['project-tests'].silentRegressions, 2)
+assert.equal(repo.models.deepseek.arms['spec-before-edit'].final, 44)
+assert.equal(repo.models.deepseek.arms['spec-before-edit'].silentRegressions, 1)
 assert.equal(repo.models.deepseek.arms['checker-only'].final, 44)
-assert.equal(repo.models.deepseek.arms['checker-only'].silentRegressions, 1)
+assert.equal(repo.models.deepseek.arms['checker-only'].silentRegressions, 2)
 assert.equal(repo.models.deepseek.arms['full-lifecycle'].final, 46)
-assert.equal(repo.models.deepseek.arms['full-lifecycle'].first, 43)
-assert.equal(repo.models.deepseek.arms['full-lifecycle'].silentRegressions, 0)
-assert.equal(repo.models.qwen.arms['project-tests'].final, 40)
-assert.equal(repo.models.qwen.arms['project-tests'].silentRegressions, 6)
-assert.equal(repo.models.qwen.arms['spec-before-edit'].final, 38)
-assert.equal(repo.models.qwen.arms['checker-only'].final, 44)
-assert.equal(repo.models.qwen.arms['checker-only'].silentRegressions, 3)
+assert.equal(repo.models.deepseek.arms['full-lifecycle'].first, 41)
+assert.equal(repo.models.deepseek.arms['full-lifecycle'].silentRegressions, 1)
+assert.equal(repo.models.qwen.arms['project-tests'].final, 42)
+assert.equal(repo.models.qwen.arms['project-tests'].silentRegressions, 5)
+assert.equal(repo.models.qwen.arms['spec-before-edit'].final, 43)
+assert.equal(repo.models.qwen.arms['spec-before-edit'].silentRegressions, 4)
+assert.equal(repo.models.qwen.arms['checker-only'].final, 42)
+assert.equal(repo.models.qwen.arms['checker-only'].silentRegressions, 2)
 assert.equal(repo.models.qwen.arms['full-lifecycle'].final, 43)
-assert.equal(repo.models.qwen.arms['full-lifecycle'].first, 40)
-assert.equal(repo.models.qwen.arms['full-lifecycle'].silentRegressions, 3)
+assert.equal(repo.models.qwen.arms['full-lifecycle'].first, 39)
+assert.equal(repo.models.qwen.arms['full-lifecycle'].silentRegressions, 2)
 
 console.log(JSON.stringify({
   verified: true,
+  temperature: 0,
   prevalence: { repos: prev.repositoriesScanned, commits: prev.refactoringCommits, blindSpots: `${prev.overallWithTestBlindSpot}/${prev.qualifiedTasksTotal}` },
   checkerValidation: { pairs: totalPairs, safePreserved, unsafeRejected },
-  controlledRuns: totalRuns,
+  controlledBlindSpotRuns: ctrl.totalRows,
+  controlledBlindSpot: {
+    deepseek: { promptOnly: 0, checkerOnly: 23, refactorSeal: 27, silent: 0 },
+    qwen: { promptOnly: 0, checkerOnly: 22, refactorSeal: 22, silent: 1 },
+  },
   originalRepos: {
-    deepseek: { ordinary: 42, specBeforeEdit: 47, checkerOnly: 44, refactorSeal: 46, refactorSealFirst: 43 },
-    qwen: { ordinary: 40, specBeforeEdit: 38, checkerOnly: 44, refactorSeal: 43, refactorSealFirst: 40 },
+    deepseek: { ordinary: 44, specBeforeEdit: 44, checkerOnly: 44, refactorSeal: 46, silent: 1 },
+    qwen: { ordinary: 42, specBeforeEdit: 43, checkerOnly: 42, refactorSeal: 43, silent: 2 },
   },
 }, null, 2))
