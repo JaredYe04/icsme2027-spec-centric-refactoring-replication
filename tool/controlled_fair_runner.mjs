@@ -28,9 +28,9 @@ const API_URL = 'https://api.provider.example/v1/chat/completions'
 
 // Ensure strict judge executables are configured
 process.env.COMPONENT_STRICT_JUDGE = '1'
-if (!process.env.COMPONENT_PYTHON) process.env.COMPONENT_PYTHON = 'C:\\Python312\\python.exe'
-if (!process.env.COMPONENT_GO) process.env.COMPONENT_GO = 'C:\\Program Files\\Go\\bin\\go.exe'
-const jdkBin = 'C:\\Program Files\\Java\\jdk-21\\bin'
+if (!process.env.COMPONENT_PYTHON) process.env.COMPONENT_PYTHON = 'python3'
+if (!process.env.COMPONENT_GO) process.env.COMPONENT_GO = 'go'
+const jdkBin = '/usr/lib/jvm/default-java/bin'
 if (fs.existsSync(jdkBin) && !(process.env.PATH || '').includes(jdkBin)) {
   process.env.PATH = `${jdkBin};${process.env.PATH || ''}`
 }
