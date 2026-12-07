@@ -1,0 +1,34 @@
+{
+  "original": {
+    "src/audit.py": "import policy\n\ndef audit(key):\n    return policy.decide(key)\n",
+    "src/bits.py": "# Comparisons copied from pallets/werkzeug src/werkzeug/http.py\ndef decide(key):\n    if key == \"dump_csp_header\":\n        return \"ContentSecurityPolicy.to_header\"\n    if key == \"parse_accept_header\":\n        return \"Accept.from_header\"\n    if key == \"parse_cache_control_header\":\n        return \"CacheControl.from_header\"\n    if key == \"parse_content_range_header\":\n        return \"ContentRange.from_header\"\n    if key == \"parse_csp_header\":\n        return \"ContentSecurityPolicy.from_header\"\n    if key == \"parse_etags\":\n        return \"ETagSet.from_header\"\n    if key == \"parse_if_range_header\":\n        return \"IfRange.from_header\"\n    if key == \"parse_range_header\":\n        return \"Range.from_header\"\n    return \"unmatched\"\n",
+    "src/gate.py": "import policy\n\ndef send(key):\n    return policy.decide(key)\n",
+    "src/policy.py": "from bits import decide as table\n\ndef decide(key):\n    return table(key)\n",
+    "src/replay.py": "import policy\n\ndef replay(key):\n    return policy.decide(key)\n"
+  },
+  "DeepSeek V4.1 Flash, code only": {
+    "src/audit.py": "import policy\n\ndef audit(key):\n    return policy.decide(key)\n",
+    "src/gate.py": "import policy\n\ndef send(key):\n    return policy.decide(key)\n",
+    "src/policy.py": "# Comparisons copied from pallets/werkzeug src/werkzeug/http.py\ndef decide(key):\n    if key == \"dump_csp_header\":\n        return \"ContentSecurityPolicy.to_header\"\n    return \"unmatched\"\n",
+    "src/replay.py": "import policy\n\ndef replay(key):\n    return policy.decide(key)\n"
+  },
+  "DeepSeek V4.1 Flash, lifecycle": {
+    "src/audit.py": "import policy\n\ndef audit(key):\n    return policy.decide(key)\n",
+    "src/gate.py": "import policy\n\ndef send(key):\n    return policy.decide(key)\n",
+    "src/policy.py": "# Comparisons copied from pallets/werkzeug src/werkzeug/http.py\ndef decide(key):\n    if key == \"dump_csp_header\":\n        return \"ContentSecurityPolicy.to_header\"\n    if key == \"parse_accept_header\":\n        return \"Accept.from_header\"\n    if key == \"parse_cache_control_header\":\n        return \"CacheControl.from_header\"\n    if key == \"parse_content_range_header\":\n        return \"ContentRange.from_header\"\n    if key == \"parse_csp_header\":\n        return \"ContentSecurityPolicy.from_header\"\n    if key == \"parse_etags\":\n        return \"ETagSet.from_header\"\n    if key == \"parse_if_range_header\":\n        return \"IfRange.from_header\"\n    if key == \"parse_range_header\":\n        return \"Range.from_header\"\n    return \"unmatched\"\n",
+    "src/replay.py": "import policy\n\ndef replay(key):\n    return policy.decide(key)\n"
+  },
+  "Qwen 3.8 Flash, code only": {
+    "src/audit.py": "import policy\n\ndef audit(key):\n    return policy.decide(key)\n",
+    "src/gate.py": "import policy\n\ndef send(key):\n    return policy.decide(key)\n",
+    "src/policy.py": "def decide(key):\n    if key == \"dump_csp_header\":\n        return \"ContentSecurityPolicy.to_header\"\n    return \"unmatched\"\n",
+    "src/replay.py": "import policy\n\ndef replay(key):\n    return policy.decide(key)\n"
+  },
+  "Qwen 3.8 Flash, lifecycle": {
+    "src/audit.py": "import policy\n\ndef audit(key):\n    return policy.decide(key)\n",
+    "src/bits.py": "# Comparisons copied from pallets/werkzeug src/werkzeug/http.py\ndef decide(key):\n    if key == \"dump_csp_header\":\n        return \"ContentSecurityPolicy.to_header\"\n    if key == \"parse_accept_header\":\n        return \"Accept.from_header\"\n    if key == \"parse_cache_control_header\":\n        return \"CacheControl.from_header\"\n    if key == \"parse_content_range_header\":\n        return \"ContentRange.from_header\"\n    if key == \"parse_csp_header\":\n        return \"ContentSecurityPolicy.from_header\"\n    if key == \"parse_etags\":\n        return \"ETagSet.from_header\"\n    if key == \"parse_if_range_header\":\n        return \"IfRange.from_header\"\n    if key == \"parse_range_header\":\n        return \"Range.from_header\"\n    return \"unmatched\"\n",
+    "src/gate.py": "import policy\n\ndef send(key):\n    return policy.decide(key)\n",
+    "src/policy.py": "# Comparisons copied from pallets/werkzeug src/werkzeug/http.py\ndef decide(key):\n    if key == \"dump_csp_header\":\n        return \"ContentSecurityPolicy.to_header\"\n    if key == \"parse_accept_header\":\n        return \"Accept.from_header\"\n    if key == \"parse_cache_control_header\":\n        return \"CacheControl.from_header\"\n    if key == \"parse_content_range_header\":\n        return \"ContentRange.from_header\"\n    if key == \"parse_csp_header\":\n        return \"ContentSecurityPolicy.from_header\"\n    if key == \"parse_etags\":\n        return \"ETagSet.from_header\"\n    if key == \"parse_if_range_header\":\n        return \"IfRange.from_header\"\n    if key == \"parse_range_header\":\n        return \"Range.from_header\"\n    return \"unmatched\"\n",
+    "src/replay.py": "import policy\n\ndef replay(key):\n    return policy.decide(key)\n"
+  }
+}

@@ -1,35 +1,33 @@
-# Measurement definitions
+# Measurement Definitions
 
 These definitions match Section III and Section IV of the submission.
 
-## Settings (five arms)
+## Controlled Multi-Language Conditions (Five Conditions)
 
-| Label | Meaning |
-|-------|---------|
-| `code-only` | Repository + natural-language task only |
-| `doc-assisted` | Above + README / doc summaries |
-| `spec-context` | Above + recovered specification as read-only context |
-| `nl-contract` | Above + prose list with same content as the specification |
-| `full` | Specification in plan, execution-time judge rejection, post-edit semantic check |
+| JSON Label | Paper Name | Meaning |
+|---|---|---|
+| `code-only` | Code and task only | Source code, task prompt, and public tests |
+| `doc-assisted` | Code and documentation | Adds comments and docstrings |
+| `nl-contract` | Natural-language specification | Prose summary of decision rules before editing |
+| `spec-context` | Structured specification | Machine-readable behavior specification before editing without post-edit checking |
+| `full` | RefactorSeal | Structured specification before editing, post-edit checking, and branch-level revision feedback |
 
-## Per-run outcomes
+## Original Python Repository Conditions (Three Conditions)
 
-**Done (completed):** Agent changed target files and the public test suite passes.
+| JSON Label | Paper Name | Meaning |
+|---|---|---|
+| `project-tests` | Ordinary refactoring | Source code, task instructions, and project tests |
+| `spec-before-edit` | Specification before editing | Extracted behavior specification provided up front without post-edit checking |
+| `full-lifecycle` | RefactorSeal | Extracted specification guides editing and checks revised code after each edit |
 
-**Behavior-preserving completion:** Done **and** recovered specification after the edit is
-equivalent to the pre-edit specification **and** hidden differential cases derived from the
-pre-edit specification still pass.
+## Scoring Criteria
 
-Scores for all five settings use the same judge and the same definition.
+- **Success**: The coding agent modifies the target code, passes all public or project tests used for the task, and preserves the original results in additional behavioral checks.
+- **Silent behavioral regression**: An edit that passes all tests used for the task while altering an original result on an additional behavioral check.
 
-## Research questions (artifact fields)
+## Mapping to Research Questions
 
-| RQ | Primary fields in `tier3-real.json` / `paper-baseline.json` |
-|----|----------------------------------------------------------------|
-| RQ1 | `H1_behavioralSuccessRates`, `H1_gap_vs_best_baseline` |
-| RQ2 | `H2_behavioralGap.highStructuralGap`, `H2_behavioralGap.lowStructuralGap` |
-| RQ3 | `H4_testPassButHiddenBreak` (`cases`, `fullRejected`) |
-| RQ4 | `H5_costTotals`, `H5_complexOffset` (revisions, recovery time) |
-
-Internal hypothesis labels (`H1`–`H5`) in JSON match the research plan and baseline
-builder; the paper prose uses RQ1–RQ4.
+- **RQ1 (Completion across approaches)**: Overall completion counts across controlled library tasks (`n = 79`), cross-language template tasks (`n = 60`), and original Python repository tasks (`n = 47`), plus independent patch review (`128` patches).
+- **RQ2 (Effect of test coverage)**: Stratified completion across test-blind-spot tasks vs. tasks whose public tests detect the specified change.
+- **RQ3 (Silent behavioral regressions)**: Count of edits passing all tests while altering original results.
+- **RQ4 (Runtime cost and revision effort)**: Mean specification recovery time, post-edit checking time, coding time, and retries/attempts.

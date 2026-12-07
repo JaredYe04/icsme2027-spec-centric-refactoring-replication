@@ -1,0 +1,132 @@
+{
+  "models": {
+    "deepseek": {
+      "arms": {
+        "project-tests": {
+          "first": 41,
+          "final": 42,
+          "testPassed": 46,
+          "silentRegressions": 4,
+          "total": 47
+        },
+        "spec-before-edit": {
+          "first": 41,
+          "final": 47,
+          "testPassed": 47,
+          "silentRegressions": 0,
+          "total": 47
+        },
+        "full-lifecycle": {
+          "first": 43,
+          "final": 46,
+          "testPassed": 46,
+          "silentRegressions": 0,
+          "total": 47
+        }
+      },
+      "pairedCount": 47,
+      "pairedFinal": {
+        "full-lifecycle__project-tests": {
+          "tasks": 47,
+          "projects": 20,
+          "gains": 4,
+          "losses": 0,
+          "net": 0.0851063829787234,
+          "exactPairedP": 0.125,
+          "projectBootstrap95": [
+            0.022222222222222223,
+            0.1509433962264151
+          ]
+        },
+        "spec-before-edit__project-tests": {
+          "tasks": 47,
+          "projects": 20,
+          "gains": 5,
+          "losses": 0,
+          "net": 0.10638297872340426,
+          "exactPairedP": 0.0625,
+          "projectBootstrap95": [
+            0.038461538461538464,
+            0.17647058823529413
+          ]
+        },
+        "full-lifecycle__spec-before-edit": {
+          "tasks": 47,
+          "projects": 20,
+          "gains": 0,
+          "losses": 1,
+          "net": -0.02127659574468085,
+          "exactPairedP": 1,
+          "projectBootstrap95": [
+            -0.07017543859649122,
+            0.0
+          ]
+        }
+      }
+    },
+    "qwen": {
+      "arms": {
+        "project-tests": {
+          "first": 36,
+          "final": 40,
+          "testPassed": 46,
+          "silentRegressions": 6,
+          "total": 47
+        },
+        "spec-before-edit": {
+          "first": 36,
+          "final": 38,
+          "testPassed": 44,
+          "silentRegressions": 6,
+          "total": 47
+        },
+        "full-lifecycle": {
+          "first": 40,
+          "final": 43,
+          "testPassed": 46,
+          "silentRegressions": 3,
+          "total": 47
+        }
+      },
+      "pairedCount": 47,
+      "pairedFinal": {
+        "full-lifecycle__project-tests": {
+          "tasks": 47,
+          "projects": 20,
+          "gains": 7,
+          "losses": 4,
+          "net": 0.06382978723404255,
+          "exactPairedP": 0.548828125,
+          "projectBootstrap95": [
+            -0.07894736842105263,
+            0.18181818181818182
+          ]
+        },
+        "spec-before-edit__project-tests": {
+          "tasks": 47,
+          "projects": 20,
+          "gains": 4,
+          "losses": 6,
+          "net": -0.0425531914893617,
+          "exactPairedP": 0.75390625,
+          "projectBootstrap95": [
+            -0.20930232558139536,
+            0.10909090909090909
+          ]
+        },
+        "full-lifecycle__spec-before-edit": {
+          "tasks": 47,
+          "projects": 20,
+          "gains": 8,
+          "losses": 3,
+          "net": 0.10638297872340426,
+          "exactPairedP": 0.2265625,
+          "projectBootstrap95": [
+            -0.03571428571428571,
+            0.275
+          ]
+        }
+      }
+    }
+  }
+}

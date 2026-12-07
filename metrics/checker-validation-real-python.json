@@ -1,0 +1,4143 @@
+{
+  "rows": [
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "aio-libs__multidict:setup.py:_gcc_major",
+      "repo": "aio-libs__multidict",
+      "path": "setup.py",
+      "function": "_gcc_major",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 5
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:cpp/src/arrow/acero/hash_join_graphs.py:construct_name",
+      "repo": "apache__arrow",
+      "path": "cpp/src/arrow/acero/hash_join_graphs.py",
+      "function": "construct_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/cli.py:_set_default",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/cli.py",
+      "function": "_set_default",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:tobytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "tobytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__arrow:dev/archery/archery/integration/util.py:frombytes",
+      "repo": "apache__arrow",
+      "path": "dev/archery/archery/integration/util.py",
+      "function": "frombytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:gradle/regenerate/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "gradle/regenerate/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apache__lucene:lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py:casts",
+      "repo": "apache__lucene",
+      "path": "lucene/core/src/java/org/apache/lucene/util/packed/gen_BulkOperation.py",
+      "function": "casts",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "apple__foundationdb:contrib/mako_ab_binaries.py:rocksdb_tmpfs_knobs",
+      "repo": "apple__foundationdb",
+      "path": "contrib/mako_ab_binaries.py",
+      "function": "rocksdb_tmpfs_knobs",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/embyupdate.py:create_headers",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/embyupdate.py",
+      "function": "create_headers",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "beetbox__beets:beetsplug/fish.py:_escape",
+      "repo": "beetbox__beets",
+      "path": "beetsplug/fish.py",
+      "function": "_escape",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "benoitc__gunicorn:gunicorn/util.py:has_fileno",
+      "repo": "benoitc__gunicorn",
+      "path": "gunicorn/util.py",
+      "function": "has_fileno",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_unicode",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_unicode",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_boolean",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_boolean",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/protocol/formatters/formatters.py:format_ad_timedelta",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/protocol/formatters/formatters.py",
+      "function": "format_ad_timedelta",
+      "complexity": {
+        "structural": 4,
+        "behavioral": 3,
+        "change": 4
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cannatag__ldap3:ldap3/utils/conv.py:json_hook",
+      "repo": "cannatag__ldap3",
+      "path": "ldap3/utils/conv.py",
+      "function": "json_hook",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "canonical__charmcraft:charmcraft/extensions/_utils.py:_apply_extension_property",
+      "repo": "canonical__charmcraft",
+      "path": "charmcraft/extensions/_utils.py",
+      "function": "_apply_extension_property",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 5
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__billiard:billiard/managers.py:all_methods",
+      "repo": "celery__billiard",
+      "path": "billiard/managers.py",
+      "function": "all_methods",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/backends/base.py:decompress_payload",
+      "repo": "celery__celery",
+      "path": "celery/backends/base.py",
+      "function": "decompress_payload",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 4,
+        "change": 5
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/bin/base.py:_handles_preload_options",
+      "repo": "celery__celery",
+      "path": "celery/bin/base.py",
+      "function": "_handles_preload_options",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/imports.py:qualname",
+      "repo": "celery__celery",
+      "path": "celery/utils/imports.py",
+      "function": "qualname",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/quorum_queues.py:detect_quorum_queues",
+      "repo": "celery__celery",
+      "path": "celery/utils/quorum_queues.py",
+      "function": "detect_quorum_queues",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 5,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/saferepr.py:_safetext",
+      "repo": "celery__celery",
+      "path": "celery/utils/saferepr.py",
+      "function": "_safetext",
+      "complexity": {
+        "structural": 2,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:str_to_list",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "str_to_list",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__celery:celery/utils/text.py:remove_repeating_from_task",
+      "repo": "celery__celery",
+      "path": "celery/utils/text.py",
+      "function": "remove_repeating_from_task",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 2,
+        "change": 5
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/entity.py:_reprstr",
+      "repo": "celery__kombu",
+      "path": "kombu/entity.py",
+      "function": "_reprstr",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:str_to_bytes",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "str_to_bytes",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/encoding.py:bytes_to_str",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/encoding.py",
+      "function": "bytes_to_str",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:kombu/utils/url.py:maybe_sanitize_url",
+      "repo": "celery__kombu",
+      "path": "kombu/utils/url.py",
+      "function": "maybe_sanitize_url",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "celery__kombu:t/unit/conftest.py:module_name",
+      "repo": "celery__kombu",
+      "path": "t/unit/conftest.py",
+      "function": "module_name",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "id": "cherrypy__cherrypy:cherrypy/_cpcompat.py:tonative",
+      "repo": "cherrypy__cherrypy",
+      "path": "cherrypy/_cpcompat.py",
+      "function": "tonative",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 2,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    }
+  ],
+  "summary": {
+    "code-only": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 0.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "spec-context": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 0.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "nl-contract": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 0.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "recovery-only": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 0.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "planning-only": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 0.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "execution": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 1.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "post-only": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 0.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    },
+    "full": {
+      "tasks": 30,
+      "safePreserveRate": 1.0,
+      "unsafeRejectRate": 1.0,
+      "unsafeSemanticBreakRate": 1.0,
+      "unsafeTestFailRate": 1.0
+    }
+  },
+  "tasks": 30
+}

@@ -1,0 +1,415 @@
+{
+  "rows": [
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "simple-state",
+      "complexity": {
+        "structural": 1,
+        "behavioral": 1,
+        "change": 1
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "complex-math",
+      "complexity": {
+        "structural": 3,
+        "behavioral": 3,
+        "change": 2
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": true
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "code-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "spec-context",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "nl-contract",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "recovery-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "planning-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "execution",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "post-only",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": false,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    },
+    {
+      "fixture": "multi-module",
+      "complexity": {
+        "structural": 5,
+        "behavioral": 2,
+        "change": 3
+      },
+      "arm": "full",
+      "safeAccepted": true,
+      "safePreserved": true,
+      "unsafeRejected": true,
+      "unsafeSemanticBreak": true,
+      "unsafeTestFail": false
+    }
+  ],
+  "summary": [
+    {
+      "arm": "code-only",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "spec-context",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "nl-contract",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "recovery-only",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "planning-only",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "execution",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0.3333333333333333,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "post-only",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 0,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.3333333333333333
+    },
+    {
+      "arm": "full",
+      "tasks": 3,
+      "safeAcceptRate": 1,
+      "safePreserveRate": 1,
+      "unsafeRejectRate": 1,
+      "unsafeSemanticBreakRate": 1,
+      "unsafeTestFailRate": 0.6666666666666666
+    }
+  ],
+  "tasks": 3
+}

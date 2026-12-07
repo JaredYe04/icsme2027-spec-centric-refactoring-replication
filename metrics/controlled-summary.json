@@ -1,0 +1,114 @@
+{
+  "real": {
+    "deepseek": {
+      "code-only": {
+        "passed": 66,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "doc-assisted": {
+        "passed": 63,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "spec-context": {
+        "passed": 67,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "nl-contract": {
+        "passed": 64,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "full": {
+        "passed": 79,
+        "evaluable": 79,
+        "planned": 79
+      }
+    },
+    "qwen": {
+      "code-only": {
+        "passed": 74,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "doc-assisted": {
+        "passed": 71,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "spec-context": {
+        "passed": 71,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "nl-contract": {
+        "passed": 69,
+        "evaluable": 79,
+        "planned": 79
+      },
+      "full": {
+        "passed": 79,
+        "evaluable": 79,
+        "planned": 79
+      }
+    }
+  },
+  "templates": {
+    "deepseek": {
+      "code-only": {
+        "passed": 49,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "doc-assisted": {
+        "passed": 48,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "spec-context": {
+        "passed": 49,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "nl-contract": {
+        "passed": 51,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "full": {
+        "passed": 60,
+        "evaluable": 60,
+        "planned": 60
+      }
+    },
+    "qwen": {
+      "code-only": {
+        "passed": 58,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "doc-assisted": {
+        "passed": 59,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "spec-context": {
+        "passed": 60,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "nl-contract": {
+        "passed": 59,
+        "evaluable": 60,
+        "planned": 60
+      },
+      "full": {
+        "passed": 60,
+        "evaluable": 60,
+        "planned": 60
+      }
+    }
+  }
+}

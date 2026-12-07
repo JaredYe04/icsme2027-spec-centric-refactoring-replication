@@ -1,0 +1,30 @@
+{
+  "repositoriesScanned": 26,
+  "unavailableRepositories": 0,
+  "refactoringCommits": 800,
+  "pythonRefactoringCommits": 485,
+  "jstsRefactoringCommits": 315,
+  "pythonCommitsTouchingDecisionFunctions": 219,
+  "pythonDecisionSharePct": 45.2,
+  "pythonRepositoriesWithDecisionFunctions": 18,
+  "ruleBearingFunctionsChanged": 421,
+  "changeKinds": {
+    "extraction": 102,
+    "rewrite": 319
+  },
+  "decisionsBeforeMin": 2,
+  "decisionsBeforeMedian": 5,
+  "decisionsBeforeMax": 23,
+  "snapshotCandidateFunctions": 737,
+  "snapshotCandidateRepositories": 18,
+  "qualifiedTasksTotal": 78,
+  "qualifiedRepos": 23,
+  "historicalQualifiedTasks": 52,
+  "historicalWithTestBlindSpot": 29,
+  "historicalBlindSpotPct": 55.8,
+  "repositoryDerivedQualifiedTasks": 26,
+  "repositoryDerivedWithTestBlindSpot": 18,
+  "repositoryDerivedBlindSpotPct": 69.2,
+  "overallWithTestBlindSpot": 47,
+  "overallBlindSpotPct": 60.3
+}
