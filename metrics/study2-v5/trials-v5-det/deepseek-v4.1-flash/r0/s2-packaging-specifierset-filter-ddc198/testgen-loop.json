@@ -1,0 +1,91 @@
+{
+  "task": "s2-packaging-specifierset-filter-ddc198",
+  "repo": "pypa/packaging",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 11266.0,
+    "checkS": 12.988,
+    "agentEditS": 66.865,
+    "totalS": 91.119
+  },
+  "tokens": {
+    "prompt": 6736,
+    "completion": 3879,
+    "total": 10615
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.specifiers import SpecifierSet\nfrom packaging.version import Version\n\ndef test_filter_with_version_strings():\n    result = list(SpecifierSet('>=1.2.3').filter(['1.2', '1.3', '1.5a1']))\n    assert result == ['1.3']\n\ndef test_filter_with_version_objects():\n    result = list(SpecifierSet('>=1.2.3').filter(['1.2', '1.3', Version('1.4')]))\n    assert result == ['1.3', Version('1.4')]\n\ndef test_filter_prerelease_only_when_no_final():\n    result = list(SpecifierSet('>=1.2.3').filter(['1.2', '1.5a1']))\n    assert result == ['1.5a1']\n\ndef test_filter_forced_prereleases():\n    result = list(SpecifierSet('>=1.2.3').filter(['1.3', '1.5a1'], prereleases=True))\n    assert result == ['1.3', '1.5a1']\n\ndef test_filter_specifier_set_prereleases_attribute():\n    result = list(SpecifierSet('>=1.2.3', prereleases=True).filter(['1.3', '1.5a1']))\n    assert result == ['1.3', '1.5a1']\n\ndef test_filter_with_key_callable():\n    items = [{'ver': '1.2'}, {'ver': '1.3'}]\n    result = list(SpecifierSet('>=1.2.3').filter(items, key=lambda x: x['ver']))\n    assert result == [{'ver': '1.3'}]\n\ndef test_filter_empty_specifier_set():\n    result = list(SpecifierSet('').filter(['1.3', '1.5a1']))\n    assert result == ['1.3']\n\ndef test_filter_empty_specifier_set_prerelease_only():\n    result = list(SpecifierSet('').filter(['1.5a1']))\n    assert result == ['1.5a1']\n\ndef test_filter_empty_specifier_set_with_prereleases():\n    result = list(SpecifierSet('', prereleases=True).filter(['1.3', '1.5a1']))\n    assert result == ['1.3', '1.5a1']\n\ndef test_filter_arbitrary_equality():\n    result = list(SpecifierSet('===1.2.3').filter(['1.2.3', '1.2.4', '1.2.3a1']))\n    assert result == ['1.2.3']\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1118,
+      591
+    ],
+    "synthTimeS": 11.266
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=3 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

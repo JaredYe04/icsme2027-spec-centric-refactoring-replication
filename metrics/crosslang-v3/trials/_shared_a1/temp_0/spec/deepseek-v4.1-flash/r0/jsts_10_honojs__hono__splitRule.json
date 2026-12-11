@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const splitRule = (rule: string): string[] => {\n  const result: string[] = []\n  let startPos = 0\n  let depth = 0\n  for (let i = 0, len = rule.length; i < len; i++) {\n    const char = rule[i]\n\n    // consume quote\n    if (char === \"'\" || char === '\"') {\n      const quote = char\n      i++\n      for (; i < len; i++) {\n        if (rule[i] === '\\\\') {\n          i++\n          continue\n        }\n        if (rule[i] === quote) {\n          break\n        }\n      }\n      continue\n    }\n\n    // comments are removed from the rule in advance\n    if (char === '{') {\n      depth++\n      continue\n    }\n\n    if (char !== '}') {\n      continue\n    }\n\n    depth--\n    if (depth !== 0) {\n      continue\n    }\n\n    result.push(rule.slice(startPos, i + 1))\n    startPos = i + 1\n  }\n  return result\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 423,
+  "completionTokens": 273,
+  "agentEditS": 21.5372
+}

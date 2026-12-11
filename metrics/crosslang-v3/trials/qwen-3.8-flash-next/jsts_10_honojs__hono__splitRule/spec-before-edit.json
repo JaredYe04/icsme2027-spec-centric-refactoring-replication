@@ -1,0 +1,83 @@
+{
+  "task": "jsts_10_honojs__hono__splitRule",
+  "language": "typescript",
+  "group": "jsts",
+  "repo": "honojs__hono",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+    "tests": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 824.2,
+    "inputSynthMs": 0.0,
+    "checkS": 25.34,
+    "agentEditS": 14.589,
+    "totalS": 40.753
+  },
+  "tokens": {
+    "prompt": 2613,
+    "completion": 1359,
+    "total": 3972
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "noop_edit",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=3)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

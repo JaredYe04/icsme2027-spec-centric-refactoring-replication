@@ -1,0 +1,71 @@
+{
+  "task": "click-wrap-text-hyphens",
+  "repo": "pallets/click",
+  "category": "extract_decision_helper",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 6.25,
+  "coverageBin": "<50%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_parse_paragraphs'] extracted cleanly; entry decisionNodes 6->3, combined=6.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 14640.0,
+    "checkS": 3.846,
+    "agentEditS": 16.269,
+    "totalS": 34.755
+  },
+  "tokens": {
+    "prompt": 2147,
+    "completion": 1521,
+    "total": 3668
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.formatting import wrap_text\n\ndef test_wrap_text_basic_wrapping():\n    text = 'This is a simple sentence that should wrap across lines.'\n    result = wrap_text(text, width=20)\n    lines = result.splitlines()\n    assert all((len(line) <= 20 for line in lines))\n    assert ' '.join(lines) == text\n\ndef test_wrap_text_default_width_no_wrap():\n    text = 'short text'\n    assert wrap_text(text) == text\n\ndef test_wrap_text_initial_and_subsequent_indent():\n    text = 'one two three four five six seven'\n    result = wrap_text(text, width=20, initial_indent='> ', subsequent_indent='  ')\n    lines = result.splitlines()\n    assert lines[0].startswith('> ')\n    for line in lines[1:]:\n        assert line.startswith('  ')\n\ndef test_wrap_text_long_word_not_broken():\n    text = 'aa bbbbbbbbbbbbbbbbbbbbbbbb cc'\n    result = wrap_text(text, width=5)\n    assert 'bbbbbbbbbbbbbbbbbbbbbbbb' in result\n    assert 'aa' in result.splitlines()\n    assert 'cc' in result.splitlines()\n\ndef test_wrap_text_hyphen_not_broken():\n    text = 'some well-known hyphenated-word here'\n    result = wrap_text(text, width=10)\n    assert 'well-known' in result or 'hyphenated-word' in result\n\ndef test_wrap_text_expandtabs():\n    text = 'a\\tb\\tc'\n    result = wrap_text(text, width=100)\n    assert '\\t' not in result\n\ndef test_wrap_text_preserve_paragraphs():\n    text = 'first paragraph line one\\nline two\\n\\nsecond paragraph here'\n    result = wrap_text(text, width=100, preserve_paragraphs=True)\n    paragraphs = result.split('\\n\\n')\n    assert len(paragraphs) == 2\n    assert 'first paragraph line one' in paragraphs[0]\n    assert 'second paragraph here' in paragraphs[1]\n\ndef test_wrap_text_preserve_paragraphs_raw_block():\n    text = 'normal text here\\n\\n\\x08\\nno wrapping this line at all should happen here\\n\\nnext para'\n    result = wrap_text(text, width=20, preserve_paragraphs=True)\n    assert 'no wrapping this line at all should happen here' in result\n\ndef test_wrap_text_preserve_paragraphs_indentation():\n    text = '    indented paragraph text that should keep its indent'\n    result = wrap_text(text, width=30, preserve_paragraphs=True)\n    assert result.startswith('    indented')\n\ndef test_wrap_text_preserve_paragraphs_empty():\n    assert wrap_text('', preserve_paragraphs=True) == ''\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      909,
+      616
+    ],
+    "synthTimeS": 14.64
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_parse_paragraphs'] extracted cleanly; entry decisionNodes 6->3, combined=6.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

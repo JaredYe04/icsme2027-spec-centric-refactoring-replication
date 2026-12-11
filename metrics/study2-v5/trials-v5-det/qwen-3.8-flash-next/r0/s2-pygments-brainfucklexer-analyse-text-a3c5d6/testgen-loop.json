@@ -1,0 +1,101 @@
+{
+  "task": "s2-pygments-brainfucklexer-analyse-text-a3c5d6",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 83.33,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 4,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3453.0,
+    "checkS": 12.396,
+    "agentEditS": 16.292,
+    "totalS": 32.142
+  },
+  "tokens": {
+    "prompt": 6871,
+    "completion": 1820,
+    "total": 8691
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from pygments.lexers.esoteric import BrainfuckLexer\n\ndef test_only_plus_returns_one():\n    text = '+' * 256\n    assert BrainfuckLexer.analyse_text(text) == 1.0\n\ndef test_only_minus_returns_one():\n    text = '-' * 256\n    assert BrainfuckLexer.analyse_text(text) == 1.0\n\ndef test_only_greater_returns_one():\n    text = '>' * 256\n    assert BrainfuckLexer.analyse_text(text) == 1.0\n\ndef test_only_less_returns_one():\n    text = '<' * 256\n    assert BrainfuckLexer.analyse_text(text) == 1.0\n\ndef test_mixed_plus_minus_exceeds_threshold():\n    text = '+' * 100 + '-' * 100\n    assert BrainfuckLexer.analyse_text(text) == 1.0\n\ndef test_empty_string_returns_zero():\n    assert BrainfuckLexer.analyse_text('') == 0\n\ndef test_unrelated_text_returns_zero():\n    text = \"print('hello world')\"\n    assert BrainfuckLexer.analyse_text(text) == 0\n\ndef test_bracket_loop_returns_half():\n    text = '[-]'\n    assert BrainfuckLexer.analyse_text(text) == 0.5\n\ndef test_below_threshold_with_loop_returns_half():\n    text = '[-]' + '+' * 60\n    assert BrainfuckLexer.analyse_text(text) == 0.5\n\ndef test_long_text_with_loop_and_low_counts_returns_half():\n    text = '[-]' + 'a' * 300\n    assert BrainfuckLexer.analyse_text(text) == 0.5\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      399,
+      380
+    ],
+    "synthTimeS": 3.453
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

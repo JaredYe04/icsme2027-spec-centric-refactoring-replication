@@ -1,0 +1,71 @@
+{
+  "task": "s2-pydash-is-equal-with-6dd77c",
+  "repo": "dgilland/pydash",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 11625.0,
+    "checkS": 4.477,
+    "agentEditS": 1.917,
+    "totalS": 18.019
+  },
+  "tokens": {
+    "prompt": 1701,
+    "completion": 1147,
+    "total": 2848
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pydash.predicates import is_equal_with\n\ndef test_is_equal_with_no_customizer_equal_lists():\n    assert is_equal_with([1, 2, 3], [1, 2, 3], None) is True\n\ndef test_is_equal_with_no_customizer_unequal_strings():\n    assert is_equal_with('a', 'A', None) is False\n\ndef test_is_equal_with_customizer_case_insensitive():\n    assert is_equal_with('a', 'A', lambda a, b: a.lower() == b.lower()) is True\n\ndef test_is_equal_with_customizer_returns_false():\n    assert is_equal_with(1, 2, lambda a, b: False) is False\n\ndef test_is_equal_with_customizer_returns_none_falls_back():\n    assert is_equal_with([1, 2], [1, 2], lambda a, b: None) is True\n\ndef test_is_equal_with_nested_lists_customizer():\n    result = is_equal_with([['A'], ['B']], [['a'], ['b']], lambda a, b: a.lower() == b.lower() if isinstance(a, str) and isinstance(b, str) else None)\n    assert result is True\n\ndef test_is_equal_with_nested_dicts_customizer():\n    result = is_equal_with({'x': 'A', 'y': 'B'}, {'x': 'a', 'y': 'b'}, lambda a, b: a.lower() == b.lower() if isinstance(a, str) and isinstance(b, str) else None)\n    assert result is True\n\ndef test_is_equal_with_dict_key_mismatch():\n    assert is_equal_with({'x': 1}, {'y': 1}, lambda a, b: None) is False\n\ndef test_is_equal_with_length_mismatch_lists():\n    assert is_equal_with([1, 2], [1, 2, 3], lambda a, b: None) is False\n\ndef test_is_equal_with_non_callable_customizer():\n    assert is_equal_with(5, 5, 'not callable') is True\n    assert is_equal_with(5, 6, 'not callable') is False\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      596,
+      498
+    ],
+    "synthTimeS": 11.625
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

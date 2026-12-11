@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.ByteBuffer;\n\npublic class Solution {\n    public static byte _parseOctet(String ipString, int start, int end) {\n            int length = end - start;\n            if (length <= 0 || length > 3) {\n                throw new NumberFormatException();\n            }\n            if (length > 1 && ipString.charAt(start) == '0') {\n                throw new NumberFormatException();\n            }\n            int octet = 0;\n            for (int i = start; i < end; i++) {\n                octet *= 10;\n                int digit = _digit(ipString.charAt(i), 10);\n                if (digit < 0) {\n                    throw new NumberFormatException();\n                }\n                octet += digit;\n            }\n            if (octet > 255) {\n                throw new NumberFormatException();\n            }\n            return (byte) octet;\n        }\n\n    private static int _digit(char c, int radix) {\n            if (c > 0x7f) {\n                return -1;\n            }\n            return Character.digit(c, radix);\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 474,
+  "completionTokens": 299,
+  "agentEditS": 3.1755
+}

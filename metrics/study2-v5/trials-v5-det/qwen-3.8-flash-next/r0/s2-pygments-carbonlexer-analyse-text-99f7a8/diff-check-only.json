@@ -1,0 +1,91 @@
+{
+  "task": "s2-pygments-carbonlexer-analyse-text-99f7a8",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 70.0,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 10 to entry=1 (total=1).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 18,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3644.02,
+    "checkS": 21.618,
+    "agentEditS": 6.343,
+    "totalS": 31.604
+  },
+  "tokens": {
+    "prompt": 10209,
+    "completion": 718,
+    "total": 10927
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 10 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "changed",
+      "mismatches": 15,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

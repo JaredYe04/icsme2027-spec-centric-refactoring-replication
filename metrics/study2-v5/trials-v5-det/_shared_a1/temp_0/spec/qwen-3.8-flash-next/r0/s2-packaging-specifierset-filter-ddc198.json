@@ -1,0 +1,10 @@
+{
+  "temperature": 0.0,
+  "applied": false,
+  "error": "Python syntax error (post-edit validation) in 'src/packaging/specifiers.py' at line 253, col 9: unmatched '}'",
+  "formatRepairs": 1,
+  "promptTokens": 1270,
+  "completionTokens": 271,
+  "agentEditS": 4.0343,
+  "editedFiles": {}
+}

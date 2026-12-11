@@ -1,0 +1,83 @@
+{
+  "task": "jsts_09_elysiajs__elysia__parseNumericString",
+  "language": "typescript",
+  "group": "jsts",
+  "repo": "elysiajs__elysia",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": false,
+    "evalAgrees": false,
+    "evalMismatches": 2,
+    "answerCheck": "changed"
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 826.8,
+    "inputSynthMs": 0.0,
+    "checkS": 43.326,
+    "agentEditS": 25.669,
+    "totalS": 69.822
+  },
+  "tokens": {
+    "prompt": 1841,
+    "completion": 1000,
+    "total": 2841
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "conditional branches not consolidated (ifCount before=7, after=7)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "conditional branches not consolidated (ifCount before=7, after=7)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "public class Solution {\n    public static boolean toBoolean(final Integer value, final Integer trueValue, final Integer falseValue) {\n        if (value == null && trueValue == null) {\n            return true;\n        }\n        if (value == null && falseValue == null) {\n            return false;\n        }\n        if (value != null && value.equals(trueValue)) {\n            return true;\n        }\n        if (value != null && value.equals(falseValue)) {\n            return false;\n        }\n        throw new IllegalArgumentException(\"The Integer did not match either specified value\");\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 28,
+  "completionTokens": 142,
+  "agentEditS": 2.397
+}

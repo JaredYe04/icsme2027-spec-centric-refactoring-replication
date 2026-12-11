@@ -1,0 +1,71 @@
+{
+  "task": "s2-werkzeug-parse-cookie-da9d20",
+  "repo": "pallets/werkzeug",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_parse_cookie_entries', '_prepare_cookie_input'] extracted cleanly; entry decisionNodes 9->1, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4844.0,
+    "checkS": 6.98,
+    "agentEditS": 4.734,
+    "totalS": 16.558
+  },
+  "tokens": {
+    "prompt": 3125,
+    "completion": 1431,
+    "total": 4556
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from werkzeug.http import parse_cookie\nfrom werkzeug.datastructures import ImmutableMultiDict\nimport pytest\nimport warnings\n\ndef test_parse_cookie_basic():\n    result = parse_cookie('key=value')\n    assert isinstance(result, ImmutableMultiDict)\n    assert result['key'] == 'value'\n\ndef test_parse_cookie_multiple():\n    result = parse_cookie('a=1; b=2; c=3')\n    assert result['a'] == '1'\n    assert result['b'] == '2'\n    assert result['c'] == '3'\n\ndef test_parse_cookie_empty_string():\n    result = parse_cookie('')\n    assert len(result) == 0\n    assert isinstance(result, ImmutableMultiDict)\n\ndef test_parse_cookie_none():\n    result = parse_cookie(None)\n    assert len(result) == 0\n    assert isinstance(result, ImmutableMultiDict)\n\ndef test_parse_cookie_quoted_value_with_escapes():\n    result = parse_cookie('key=\"val\\\\054ue\"')\n    assert result['key'] == 'val,ue'\n\ndef test_parse_cookie_value_without_equals():\n    result = parse_cookie('key')\n    assert result['key'] == ''\n\ndef test_parse_cookie_wsgi_env_deprecation():\n    env = {'HTTP_COOKIE': 'a=1'}\n    with warnings.catch_warnings(record=True) as w:\n        warnings.simplefilter('always')\n        result = parse_cookie(env)\n        assert len(w) == 1\n        assert issubclass(w[0].category, DeprecationWarning)\n        assert 'WSGI environment' in str(w[0].message)\n    assert result['a'] == '1'\n\ndef test_parse_cookie_cls_deprecation():\n    with warnings.catch_warnings(record=True) as w:\n        warnings.simplefilter('always')\n        result = parse_cookie('x=1', cls=ImmutableMultiDict)\n        assert len(w) == 1\n        assert issubclass(w[0].category, DeprecationWarning)\n        assert 'cls' in str(w[0].message)\n    assert result['x'] == '1'\n\ndef test_parse_cookie_skips_invalid_chars_before_semicolons():\n    result = parse_cookie('!!!invalid; key=value')\n    assert result['key'] == 'value'\n\ndef test_parse_cookie_empty_value_with_equals():\n    result = parse_cookie('key=')\n    assert result['key'] == ''\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      904,
+      532
+    ],
+    "synthTimeS": 4.844
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_parse_cookie_entries', '_prepare_cookie_input'] extracted cleanly; entry decisionNodes 9->1, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

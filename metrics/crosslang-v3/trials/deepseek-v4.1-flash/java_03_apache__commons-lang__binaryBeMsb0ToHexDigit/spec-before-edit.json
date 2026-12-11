@@ -1,0 +1,53 @@
+{
+  "task": "java_03_apache__commons-lang__binaryBeMsb0ToHexDigit",
+  "language": "java",
+  "group": "java",
+  "repo": "apache__commons-lang",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 1175.01,
+    "inputSynthMs": 0.0,
+    "checkS": 1.526,
+    "agentEditS": 2.453,
+    "totalS": 5.154
+  },
+  "tokens": {
+    "prompt": 136,
+    "completion": 402,
+    "total": 538
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

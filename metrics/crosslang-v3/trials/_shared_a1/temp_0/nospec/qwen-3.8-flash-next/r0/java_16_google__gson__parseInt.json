@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "public class Solution {\n    public static int parseInt(String value, int beginIndex, int endIndex)\n          throws NumberFormatException {\n        if (beginIndex < 0 || endIndex > value.length() || beginIndex > endIndex) {\n          throw new NumberFormatException(value);\n        }\n        // use same logic as in Integer.parseInt() but less generic we're not supporting negative values\n        int i = beginIndex;\n        int result = 0;\n        if (i >= endIndex) {\n          return 0;\n        }\n        int digit = Character.digit(value.charAt(i++), 10);\n        if (digit < 0) {\n          throw new NumberFormatException(\"Invalid number: \" + value);\n        }\n        result = -digit;\n        while (i < endIndex) {\n          digit = Character.digit(value.charAt(i++), 10);\n          if (digit < 0) {\n            throw new NumberFormatException(\"Invalid number: \" + value);\n          }\n          result *= 10;\n          result -= digit;\n        }\n        return -result;\n      }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 472,
+  "completionTokens": 250,
+  "agentEditS": 2.7713
+}

@@ -1,0 +1,83 @@
+{
+  "task": "jsts_14_samchon__typia__skipCommentsAndWhitespace",
+  "language": "typescript",
+  "group": "jsts",
+  "repo": "samchon__typia",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "caller complexity not reduced (branches before=8, after=8; stmts before=24, after=33)",
+    "tests": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 114.41,
+    "checkS": 2.318,
+    "agentEditS": 15.014,
+    "totalS": 17.447
+  },
+  "tokens": {
+    "prompt": 1983,
+    "completion": 1656,
+    "total": 3639
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=8, after=8; stmts before=24, after=26)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=8, after=8; stmts before=24, after=28)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=8, after=8; stmts before=24, after=31)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=8, after=8; stmts before=24, after=33)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

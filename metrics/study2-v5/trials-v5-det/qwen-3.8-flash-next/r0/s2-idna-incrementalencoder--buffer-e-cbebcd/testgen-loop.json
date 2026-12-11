@@ -1,0 +1,81 @@
+{
+  "task": "s2-idna-incrementalencoder--buffer-e-cbebcd",
+  "repo": "kjd/idna",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 90.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->3, if 4->3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 8172.0,
+    "checkS": 7.62,
+    "agentEditS": 6.669,
+    "totalS": 22.46
+  },
+  "tokens": {
+    "prompt": 3026,
+    "completion": 2239,
+    "total": 5265
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.codec import IncrementalEncoder\nfrom idna.core import IDNAError\n\ndef _make_encoder():\n    enc = IncrementalEncoder('idna')\n    return enc\n\ndef test_buffer_encode_unsupported_errors():\n    enc = _make_encoder()\n    with pytest.raises(IDNAError) as exc_info:\n        enc._buffer_encode('example.com', 'ignore', True)\n    assert 'unsupported_errors' in exc_info.value.code\n\ndef test_buffer_encode_empty_string():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('', 'strict', True)\n    assert result_bytes == b''\n    assert size == 0\n\ndef test_buffer_encode_simple_ascii():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('example.com', 'strict', True)\n    assert result_bytes == b'example.com'\n    assert size == len('example.com')\n\ndef test_buffer_encode_trailing_dot_final():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('example.com.', 'strict', True)\n    assert result_bytes == b'example.com.'\n    assert size == len('example.com') + 1\n\ndef test_buffer_encode_not_final_single_label():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('a', 'strict', False)\n    assert result_bytes == b''\n    assert size == 0\n\ndef test_buffer_encode_domain_too_long():\n    enc = _make_encoder()\n    long_label = 'a' * 63\n    parts = [long_label] * 5\n    long_domain = '.'.join(parts)\n    with pytest.raises(IDNAError) as exc_info:\n        enc._buffer_encode(long_domain, 'strict', True)\n    assert 'domain_too_long' in exc_info.value.code\n\ndef test_buffer_encode_253_octets_max_with_final():\n    enc = _make_encoder()\n    long_domain = '.'.join(['a' * 63] * 4)\n    with pytest.raises(IDNAError):\n        enc._buffer_encode(long_domain, 'strict', True)\n\ndef test_buffer_encode_tracks_emitted_across_calls():\n    enc = _make_encoder()\n    enc._buffer_encode('example.', 'strict', False)\n    assert enc._emitted == len(b'example.')\n    result_bytes, size = enc._buffer_encode('com', 'strict', True)\n    assert result_bytes == b'com'\n    assert enc._emitted > len(b'example.')\n\ndef test_buffer_encode_sets_trailing_dot_flag():\n    enc = _make_encoder()\n    enc._buffer_encode('example.com.', 'strict', True)\n    assert enc._trailing_dot is True\n    enc2 = _make_encoder()\n    enc2._buffer_encode('example.com', 'strict', True)\n    assert enc2._trailing_dot is False\n",
+    "generatedCount": 12,
+    "keptCount": 9,
+    "tokens": [
+      582,
+      1286
+    ],
+    "synthTimeS": 8.172
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 4->4, ifNestingDepth 4->4; require strict reduction in ifNestingDepth (<= 3) without hiding nesting >= 4 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 4->3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

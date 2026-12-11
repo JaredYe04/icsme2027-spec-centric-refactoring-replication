@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-decode-543a90",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 65.0,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_decode_preprocess'] extracted cleanly; entry decisionNodes 16->6, combined=16.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 2859.0,
+    "checkS": 1.391,
+    "agentEditS": 5.04,
+    "totalS": 9.29
+  },
+  "tokens": {
+    "prompt": 4703,
+    "completion": 1353,
+    "total": 6056
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import decode, IDNAError\n\ndef test_decode_simple_ascii():\n    result = decode('example')\n    assert result == 'example'\n\ndef test_decode_empty_string_raises():\n    with pytest.raises(IDNAError, match='Empty domain'):\n        decode('')\n\ndef test_decode_bytes_input():\n    result = decode(b'example')\n    assert result == 'example'\n\ndef test_decode_bytearray_input():\n    result = decode(bytearray(b'example'))\n    assert result == 'example'\n\ndef test_decode_invalid_ascii_bytes_raises():\n    with pytest.raises(IDNAError, match='Invalid ASCII'):\n        decode(b'\\xff\\xfe')\n\ndef test_decode_input_too_long_raises():\n    long_label = 'a' * 300\n    with pytest.raises(IDNAError, match='Domain too long'):\n        decode(long_label)\n\ndef test_decode_trailing_dot():\n    result = decode('example.')\n    assert result == 'example.'\n\ndef test_decode_strict_true():\n    result = decode('example.', strict=True)\n    assert result == 'example.'\n\ndef test_decode_non_str_bytes_raises_invalid_ascii():\n    with pytest.raises(IDNAError):\n        decode(123)\n",
+    "generatedCount": 12,
+    "keptCount": 9,
+    "tokens": [
+      928,
+      432
+    ],
+    "synthTimeS": 2.859
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_decode_preprocess'] extracted cleanly; entry decisionNodes 16->6, combined=16.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

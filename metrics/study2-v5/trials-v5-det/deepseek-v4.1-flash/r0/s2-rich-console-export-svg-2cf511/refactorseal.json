@@ -1,0 +1,61 @@
+{
+  "task": "s2-rich-console-export-svg-2cf511",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 82.35,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['resolve_unique_id', 'resolve_background', 'resolve_background', 'resolve_unique_id'] extracted cleanly; entry decisionNodes 11->7, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 23.23,
+    "inputSynthMs": 21076.64,
+    "checkS": 12.26,
+    "agentEditS": 6.832,
+    "totalS": 40.192
+  },
+  "tokens": {
+    "prompt": 4391,
+    "completion": 2604,
+    "total": 6995
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['resolve_unique_id', 'resolve_background', 'resolve_background', 'resolve_unique_id'] extracted cleanly; entry decisionNodes 11->7, combined=15.",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

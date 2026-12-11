@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function skipCommentsAndWhitespace(input: string): string {\n  let pos: number = 0;\n  const len: number = input.length;\n\n  const skipComment = (start: number): number => {\n    if (start + 1 >= len) return start;\n    const next: string = input[start + 1]!;\n\n    if (next === \"/\") {\n      let p: number = start + 2;\n      while (p < len && input[p] !== \"\\n\" && input[p] !== \"\\r\") {\n        p++;\n      }\n      return p;\n    }\n\n    if (next === \"*\") {\n      let p: number = start + 2;\n      while (p + 1 < len) {\n        if (input[p] === \"*\" && input[p + 1] === \"/\") {\n          p += 2;\n          break;\n        }\n        p++;\n      }\n      if (p + 1 >= len) {\n        p = len;\n      }\n      return p;\n    }\n\n    return -1;\n  };\n\n  while (pos < len) {\n    const ch: string = input[pos]!;\n\n    // Skip whitespace\n    if (ch === \" \" || ch === \"\\t\" || ch === \"\\n\" || ch === \"\\r\") {\n      pos++;\n      continue;\n    }\n\n    // Skip comment\n    if (ch === \"/\") {\n      const next: number = skipComment(pos);\n      if (next !== -1) {\n        pos = next;\n        continue;\n      }\n    }\n\n    // Not whitespace or comment\n    break;\n  }\n\n  return input.slice(pos);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 182,
+  "completionTokens": 423,
+  "agentEditS": 3.2105
+}

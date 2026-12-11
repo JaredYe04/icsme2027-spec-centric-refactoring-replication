@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n\t\"net/url\"\n)\n\nconst uriChars = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%\"\n\ntype uriScheme int\n\nconst (\n\turiSchemeUnknown uriScheme = iota\n\turiSchemeHTTP\n\turiSchemeHTTPS\n\turiSchemeProtocolRelative\n)\n\nfunc classifyURIScheme(s string, u *url.URL) uriScheme {\n\tswitch {\n\tcase u.Scheme == \"http\":\n\t\treturn uriSchemeHTTP\n\tcase u.Scheme == \"https\":\n\t\treturn uriSchemeHTTPS\n\tcase strings.HasPrefix(s, \"//\"):\n\t\treturn uriSchemeProtocolRelative\n\tdefault:\n\t\treturn uriSchemeUnknown\n\t}\n}\n\nfunc resolveURIValidity(scheme uriScheme, u *url.URL) bool {\n\tswitch scheme {\n\tcase uriSchemeUnknown:\n\t\treturn true\n\tcase uriSchemeHTTP, uriSchemeHTTPS, uriSchemeProtocolRelative:\n\t\treturn u.Hostname() != \"\"\n\tdefault:\n\t\treturn false\n\t}\n}\n\nfunc isURIReference(s string) bool {\n\tfor i := range len(s) {\n\t\tif strings.IndexByte(uriChars, s[i]) < 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\n\tif _, err := url.PathUnescape(s); err != nil {\n\t\treturn false\n\t}\n\tu, err := url.Parse(s)\n\tif err != nil || u.User != nil {\n\t\treturn false\n\t}\n\n\treturn resolveURIValidity(classifyURIScheme(s, u), u)\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 337,
+  "completionTokens": 392,
+  "agentEditS": 3.8099
+}

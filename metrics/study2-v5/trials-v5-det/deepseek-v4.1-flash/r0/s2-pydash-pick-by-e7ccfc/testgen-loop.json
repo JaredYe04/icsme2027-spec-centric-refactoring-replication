@@ -1,0 +1,81 @@
+{
+  "task": "s2-pydash-pick-by-e7ccfc",
+  "repo": "dgilland/pydash",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 6 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6391.0,
+    "checkS": 9.507,
+    "agentEditS": 17.229,
+    "totalS": 33.127
+  },
+  "tokens": {
+    "prompt": 7271,
+    "completion": 1423,
+    "total": 8694
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pydash.objects import pick_by\n\ndef test_pick_by_none_iteratee_returns_all():\n    assert pick_by({'a': 1, 'b': 2}) == {'a': 1, 'b': 2}\n\ndef test_pick_by_empty_dict():\n    assert pick_by({}) == {}\n\ndef test_pick_by_callable_one_arg():\n    obj = {'a': 1, 'b': '2', 'c': 3}\n    assert pick_by(obj, lambda v: isinstance(v, int)) == {'a': 1, 'c': 3}\n\ndef test_pick_by_callable_two_args():\n    obj = {'a': 1, 'b': 2, 'c': 3}\n    assert pick_by(obj, lambda v, k: k != 'b') == {'a': 1, 'c': 3}\n\ndef test_pick_by_callable_picks_nothing():\n    obj = {'a': 1, 'b': 2}\n    assert pick_by(obj, lambda v: False) == {}\n\ndef test_pick_by_paths_list():\n    obj = {'a': {'b': 1, 'c': 2}, 'd': 3}\n    assert pick_by(obj, ['a.b']) == {'a': {'b': 1}}\n\ndef test_pick_by_paths_list_multiple():\n    obj = {'a': 1, 'b': 2, 'c': 3}\n    assert pick_by(obj, ['a', 'c']) == {'a': 1, 'c': 3}\n\ndef test_pick_by_paths_missing_keys():\n    obj = {'a': 1}\n    assert pick_by(obj, ['a', 'z']) == {'a': 1}\n\ndef test_pick_by_paths_empty_list():\n    assert pick_by({'a': 1}, []) == {}\n\ndef test_pick_by_none_obj():\n    assert pick_by(None, lambda v: True) == {}\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      517,
+      434
+    ],
+    "synthTimeS": 6.391
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=6, entry_after=3 [need<=4], after_total=6 [need<=5] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

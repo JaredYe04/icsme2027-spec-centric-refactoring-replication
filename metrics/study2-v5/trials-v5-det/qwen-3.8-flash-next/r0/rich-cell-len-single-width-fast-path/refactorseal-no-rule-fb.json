@@ -1,0 +1,61 @@
+{
+  "task": "rich-cell-len-single-width-fast-path",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 0.0,
+  "coverageBin": "<50%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal-no-rule-fb",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_truncate_mixed_width_text'] extracted cleanly; entry decisionNodes 9->5, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 4.71,
+    "inputSynthMs": 8867.7,
+    "checkS": 3.337,
+    "agentEditS": 2.174,
+    "totalS": 14.383
+  },
+  "tokens": {
+    "prompt": 1933,
+    "completion": 440,
+    "total": 2373
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_truncate_mixed_width_text'] extracted cleanly; entry decisionNodes 9->5, combined=9.",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

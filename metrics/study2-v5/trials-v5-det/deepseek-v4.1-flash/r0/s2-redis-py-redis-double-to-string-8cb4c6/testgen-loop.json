@@ -1,0 +1,71 @@
+{
+  "task": "s2-redis-py-redis-double-to-string-8cb4c6",
+  "repo": "redis/redis-py",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 85.0,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_format_fpconv_digits'] extracted cleanly; entry decisionNodes 14->5, combined=14.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13562.0,
+    "checkS": 7.508,
+    "agentEditS": 12.479,
+    "totalS": 33.549
+  },
+  "tokens": {
+    "prompt": 2246,
+    "completion": 1166,
+    "total": 3412
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import math\nfrom redis._parsers.helpers import _redis_double_to_string\n\ndef test_positive_inf():\n    assert _redis_double_to_string(float('inf')) == 'inf'\n\ndef test_negative_inf():\n    assert _redis_double_to_string(float('-inf')) == '-inf'\n\ndef test_positive_zero():\n    assert _redis_double_to_string(0.0) == '0'\n\ndef test_negative_zero():\n    assert _redis_double_to_string(-0.0) == '-0'\n\ndef test_integral_range_boundaries():\n    assert _redis_double_to_string(2 ** 62) == str(2 ** 62)\n    assert _redis_double_to_string(-2 ** 62) == str(-2 ** 62)\n    assert _redis_double_to_string(12345.0) == '12345'\n\ndef test_simple_decimal_short_frac():\n    assert _redis_double_to_string(3.14) == '3.14'\n    assert _redis_double_to_string(0.1) == '0.1'\n\ndef test_negative_decimal():\n    assert _redis_double_to_string(-1.5) == '-1.5'\n\ndef test_large_integral_outside_range():\n    result = _redis_double_to_string(1e+20)\n    assert float(result) == 1e+20\n\ndef test_small_number_scientific():\n    result = _redis_double_to_string(1e-30)\n    assert float(result) == 1e-30\n    assert 'e' in result\n\ndef test_large_number_scientific():\n    result = _redis_double_to_string(1e+300)\n    assert float(result) == 1e+300\n    assert 'e' in result\n\ndef test_many_fractional_digits():\n    result = _redis_double_to_string(0.00012345678)\n    assert float(result) == 0.00012345678\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      765,
+      421
+    ],
+    "synthTimeS": 13.562
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_format_fpconv_digits'] extracted cleanly; entry decisionNodes 14->5, combined=14.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

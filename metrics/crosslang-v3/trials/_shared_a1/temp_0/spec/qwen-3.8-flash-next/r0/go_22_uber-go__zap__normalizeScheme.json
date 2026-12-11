@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc isSchemeChar(c byte) bool {\n\tswitch {\n\tcase 'a' <= c && c <= 'z':\n\t\treturn true\n\tcase '0' <= c && c <= '9':\n\t\treturn true\n\tcase c == '.' || c == '+' || c == '-':\n\t\treturn true\n\t}\n\treturn false\n}\n\nfunc normalizeScheme(s string) (string, error) {\n\ts = strings.ToLower(s)\n\tif first := s[0]; 'a' > first || 'z' < first {\n\t\treturn \"\", errors.New(\"must start with a letter\")\n\t}\n\tfor i := 1; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif !isSchemeChar(c) {\n\t\t\treturn \"\", fmt.Errorf(\"may not contain %q\", c)\n\t\t}\n\t}\n\treturn s, nil\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 33,
+  "completionTokens": 245,
+  "agentEditS": 2.5737
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef _is_punctuation(char: str) -> bool:\n    return not char.isspace() and not char.isalnum()\n\n\ndef _can_open_emphasis(text: str, start: int, size: int, marker: str) -> bool:\n    previous = text[start - 1] if start > 0 else \"\\n\"\n    next_char = text[start + size] if start + size < len(text) else \"\\n\"\n\n    rules = (\n        (\"underscore_alnum_adjacent\",\n         lambda: marker == \"_\" and previous.isalnum() and next_char.isalnum()),\n        (\"next_is_space\",\n         lambda: next_char.isspace()),\n        (\"punct_after_word_boundary\",\n         lambda: _is_punctuation(next_char)\n         and not previous.isspace()\n         and not _is_punctuation(previous)),\n    )\n\n    for _name, condition in rules:\n        if condition():\n            return False\n    return True\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 431,
+  "completionTokens": 261,
+  "agentEditS": 33.0258
+}

@@ -1,0 +1,53 @@
+{
+  "task": "python_15_lepture__mistune___can_close_emphasis",
+  "language": "python",
+  "group": "python",
+  "repo": "lepture__mistune",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "ok",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 8.54,
+    "inputSynthMs": 0.0,
+    "checkS": 2.392,
+    "agentEditS": 2.783,
+    "totalS": 5.184
+  },
+  "tokens": {
+    "prompt": 440,
+    "completion": 186,
+    "total": 626
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "ok",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

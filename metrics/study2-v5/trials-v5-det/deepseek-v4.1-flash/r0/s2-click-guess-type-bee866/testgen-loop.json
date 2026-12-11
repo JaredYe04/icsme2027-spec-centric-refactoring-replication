@@ -1,0 +1,101 @@
+{
+  "task": "s2-click-guess-type-bee866",
+  "repo": "pallets/click",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=4).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4172.0,
+    "checkS": 4.963,
+    "agentEditS": 34.121,
+    "totalS": 43.256
+  },
+  "tokens": {
+    "prompt": 7210,
+    "completion": 1965,
+    "total": 9175
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.types import _guess_type\n\ndef test_returns_ty_unchanged_when_not_none():\n    sentinel = object\n    assert _guess_type(str, 123) is str\n    assert _guess_type(int, None) is int\n    assert _guess_type(sentinel, (1, 2)) is sentinel\n\ndef test_returns_none_when_both_none():\n    assert _guess_type(None, None) is None\n\ndef test_scalar_default_returns_type():\n    assert _guess_type(None, 123) is int\n    assert _guess_type(None, 1.5) is float\n    assert _guess_type(None, 'x') is str\n    assert _guess_type(None, True) is bool\n\ndef test_empty_tuple_returns_none():\n    assert _guess_type(None, ()) is None\n\ndef test_empty_list_returns_none():\n    assert _guess_type(None, []) is None\n\ndef test_tuple_default_scalar_items_returns_type():\n    assert _guess_type(None, (1, 2, 3)) is int\n    assert _guess_type(None, ('a', 'b')) is str\n\ndef test_list_default_scalar_items_returns_type():\n    assert _guess_type(None, [1, 2]) is int\n\ndef test_tuple_default_single_scalar_item():\n    assert _guess_type(None, (3.14,)) is float\n\ndef test_sequence_of_tuples_returns_tuple_of_types():\n    result = _guess_type(None, [(1, 2), (3, 4)])\n    assert result == (int, int)\n\ndef test_sequence_of_lists_returns_tuple_of_types():\n    result = _guess_type(None, [['a', 'b'], [1, 2]])\n    assert result == (str, str)\n\ndef test_sequence_of_empty_inner_returns_empty_tuple():\n    result = _guess_type(None, [()])\n    assert result == ()\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      168,
+      438
+    ],
+    "synthTimeS": 4.172
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

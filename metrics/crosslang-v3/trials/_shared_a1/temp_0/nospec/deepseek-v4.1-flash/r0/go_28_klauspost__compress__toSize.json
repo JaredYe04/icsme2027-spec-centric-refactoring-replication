@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc toSize(size string) (int, error) {\n\tsize = strings.ToUpper(strings.TrimSpace(size))\n\tfirstLetter := strings.IndexFunc(size, unicode.IsLetter)\n\tif firstLetter == -1 {\n\t\tfirstLetter = len(size)\n\t}\n\n\tbytesString, multiple := size[:firstLetter], size[firstLetter:]\n\tsz, err := strconv.Atoi(bytesString)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\"unable to parse size: %v\", err)\n\t}\n\n\treturn applySizeSuffix(sz, multiple)\n}\n\nfunc applySizeSuffix(sz int, multiple string) (int, error) {\n\tswitch multiple {\n\tcase \"M\", \"MB\", \"MIB\":\n\t\treturn sz * 1 << 20, nil\n\tcase \"K\", \"KB\", \"KIB\":\n\t\treturn sz * 1 << 10, nil\n\tcase \"B\", \"\":\n\t\treturn sz, nil\n\tdefault:\n\t\treturn 0, fmt.Errorf(\"unknown size suffix: %v\", multiple)\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 219,
+  "completionTokens": 310,
+  "agentEditS": 1.7359
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-parso-split-lines-f7d85f",
+  "repo": "davidhalter/parso",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 2891.0,
+    "checkS": 6.42,
+    "agentEditS": 3.577,
+    "totalS": 12.888
+  },
+  "tokens": {
+    "prompt": 2688,
+    "completion": 920,
+    "total": 3608
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom parso.utils import split_lines\n\ndef test_empty_string_no_keepends():\n    result = split_lines('')\n    assert result == ['']\n\ndef test_empty_string_with_keepends():\n    result = split_lines('', keepends=True)\n    assert result == ['']\n\ndef test_single_line_no_keepends():\n    result = split_lines('hello')\n    assert result == ['hello']\n\ndef test_single_line_with_keepends():\n    result = split_lines('hello', keepends=True)\n    assert result == ['hello']\n\ndef test_multiple_lines_newline_no_keepends():\n    result = split_lines('a\\nb\\nc')\n    assert result == ['a', 'b', 'c']\n\ndef test_multiple_lines_newline_with_keepends():\n    result = split_lines('a\\nb\\nc', keepends=True)\n    assert result == ['a\\n', 'b\\n', 'c']\n\ndef test_trailing_newline_with_keepends():\n    result = split_lines('a\\nb\\n', keepends=True)\n    assert result == ['a\\n', 'b\\n', '']\n\ndef test_form_feed_not_split_no_keepends():\n    result = split_lines('a\\x0cb')\n    assert result == ['a\\x0cb']\n\ndef test_form_feed_not_split_with_keepends():\n    result = split_lines('a\\x0cb\\nb', keepends=True)\n    assert result == ['a\\x0cb\\n', 'b']\n\ndef test_crlf_no_keepends():\n    result = split_lines('a\\r\\nb')\n    assert result == ['a', 'b']\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      581,
+      358
+    ],
+    "synthTimeS": 2.891
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

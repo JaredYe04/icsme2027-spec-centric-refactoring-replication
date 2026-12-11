@@ -1,0 +1,71 @@
+{
+  "task": "httpx-normalize-dot-segments",
+  "repo": "encode/httpx",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 83.33,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6032.0,
+    "checkS": 4.25,
+    "agentEditS": 9.459,
+    "totalS": 19.741
+  },
+  "tokens": {
+    "prompt": 2639,
+    "completion": 692,
+    "total": 3331
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom httpx._urlparse import normalize_path\n\ndef test_normalize_path_no_dots_fast_return():\n    assert normalize_path('/path/to/somewhere') == '/path/to/somewhere'\n\ndef test_normalize_path_dot_in_name_fast_return():\n    assert normalize_path('/path/.hidden/file') == '/path/.hidden/file'\n\ndef test_normalize_path_single_dot_segment():\n    assert normalize_path('/path/./to/somewhere') == '/path/to/somewhere'\n\ndef test_normalize_path_double_dot_segment():\n    assert normalize_path('/path/to/somewhere/..') == '/path/to'\n\ndef test_normalize_path_dot_and_double_dot_combined():\n    assert normalize_path('/path/./to/somewhere/..') == '/path/to'\n\ndef test_normalize_path_leading_double_dots_do_not_escape_root():\n    assert normalize_path('/../../path') == '/path'\n\ndef test_normalize_path_trailing_dot():\n    assert normalize_path('/path/to/.') == '/path/to'\n\ndef test_normalize_path_empty_string():\n    assert normalize_path('') == ''\n\ndef test_normalize_path_root_only():\n    assert normalize_path('/') == '/'\n\ndef test_normalize_path_multiple_consecutive_double_dots():\n    assert normalize_path('/a/b/c/../..') == '/a'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      372,
+      298
+    ],
+    "synthTimeS": 6.032
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-rich-cell-len-d540ee",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_measure_cell_width'] extracted cleanly; entry decisionNodes 7->2, combined=7.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7125.0,
+    "checkS": 2.436,
+    "agentEditS": 3.612,
+    "totalS": 13.173
+  },
+  "tokens": {
+    "prompt": 2050,
+    "completion": 1102,
+    "total": 3152
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom rich.cells import _cell_len\n\ndef test_empty_string():\n    assert _cell_len('', 'auto') == 0\n\ndef test_single_ascii_char():\n    assert _cell_len('a', 'auto') == 1\n\ndef test_multiple_ascii_chars():\n    assert _cell_len('hello', 'auto') == 5\n\ndef test_wide_character():\n    text = '世'\n    result = _cell_len(text, 'auto')\n    assert result >= 1\n\ndef test_zwj_only():\n    assert _cell_len('\\u200d', 'auto') == 0\n\ndef test_variation_selector_only():\n    assert _cell_len('️', 'auto') == 0\n\ndef test_mixed_ascii_and_wide():\n    text = 'a😀b'\n    result = _cell_len(text, 'auto')\n    assert result >= 2\n\ndef test_emoji_with_latest_version():\n    text = '😀'\n    result = _cell_len(text, 'latest')\n    assert result >= 1\n",
+    "generatedCount": 10,
+    "keptCount": 8,
+    "tokens": [
+      567,
+      454
+    ],
+    "synthTimeS": 7.125
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_measure_cell_width'] extracted cleanly; entry decisionNodes 7->2, combined=7.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

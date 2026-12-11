@@ -1,0 +1,63 @@
+{
+  "task": "jsts_14_samchon__typia__skipCommentsAndWhitespace",
+  "language": "typescript",
+  "group": "jsts",
+  "repo": "samchon__typia",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 870.45,
+    "inputSynthMs": 180.04,
+    "checkS": 2.217,
+    "agentEditS": 6.391,
+    "totalS": 9.659
+  },
+  "tokens": {
+    "prompt": 952,
+    "completion": 748,
+    "total": 1700
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=8, after=8; stmts before=24, after=25)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

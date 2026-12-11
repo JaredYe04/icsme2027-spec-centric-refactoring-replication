@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc normalizeScheme(s string) (string, error) {\n\ts = strings.ToLower(s)\n\tif !hasValidFirstLetter(s) {\n\t\treturn \"\", errors.New(\"must start with a letter\")\n\t}\n\tif err := validateSchemeTail(s); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn s, nil\n}\n\nfunc hasValidFirstLetter(s string) bool {\n\tfirst := s[0]\n\treturn 'a' <= first && first <= 'z'\n}\n\nfunc validateSchemeTail(s string) error {\n\tfor i := 1; i < len(s); i++ {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase 'a' <= c && c <= 'z':\n\t\t\tcontinue\n\t\tcase '0' <= c && c <= '9':\n\t\t\tcontinue\n\t\tcase c == '.' || c == '+' || c == '-':\n\t\t\tcontinue\n\t\t}\n\t\treturn fmt.Errorf(\"may not contain %q\", c)\n\t}\n\treturn nil\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 253,
+  "completionTokens": 287,
+  "agentEditS": 2.0791
+}

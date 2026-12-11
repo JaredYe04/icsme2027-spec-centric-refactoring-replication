@@ -1,0 +1,91 @@
+{
+  "task": "rb10a-click-make-default-short-help",
+  "repo": "pallets/click",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 58.33,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 11235.0,
+    "checkS": 2.206,
+    "agentEditS": 41.68,
+    "totalS": 55.121
+  },
+  "tokens": {
+    "prompt": 4793,
+    "completion": 2301,
+    "total": 7094
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.utils import _make_default_short_help\n\ndef test_empty_string_returns_empty():\n    assert _make_default_short_help('') == ''\n\ndef test_only_whitespace_returns_empty():\n    assert _make_default_short_help('   \\n\\t  ') == ''\n\ndef test_simple_short_help_returned_unchanged():\n    assert _make_default_short_help('Hello world') == 'Hello world'\n\ndef test_collapses_whitespace_and_newlines():\n    assert _make_default_short_help('Hello   \\n\\t world') == 'Hello world'\n\ndef test_only_first_paragraph_used():\n    assert _make_default_short_help('First para\\n\\nSecond para') == 'First para'\n\ndef test_no_rewrap_marker_removed():\n    assert _make_default_short_help('\\x08 no rewrap marker') == 'no rewrap marker'\n\ndef test_marker_only_returns_empty():\n    assert _make_default_short_help('\\x08') == ''\n\ndef test_sentence_ends_at_period_before_uppercase():\n    assert _make_default_short_help('Short. Longer text continues here') == 'Short.'\n\ndef test_abbreviation_period_not_sentence_end():\n    result = _make_default_short_help('foo vs. bar baz')\n    assert result == 'foo vs. bar baz'\n\ndef test_long_help_truncated_with_placeholder():\n    long_text = ' '.join(['word'] * 30)\n    result = _make_default_short_help(long_text, max_length=20)\n    assert result.endswith('...')\n    assert len(result) <= 20\n\ndef test_max_length_too_small_for_placeholder():\n    long_text = ' '.join(['word'] * 30)\n    assert _make_default_short_help(long_text, max_length=2) == '...'\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      508,
+      414
+    ],
+    "synthTimeS": 11.235
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=5 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=4 [need<=3], after_total=4 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "task": "tomlkit-comment-trail-bulk-scan",
+  "repo": "python-poetry/tomlkit",
+  "category": "flatten_nested_conditionals",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 56.67,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13032.0,
+    "checkS": 3.193,
+    "agentEditS": 18.419,
+    "totalS": 34.644
+  },
+  "tokens": {
+    "prompt": 5643,
+    "completion": 1845,
+    "total": 7488
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom tomlkit.parser import Parser\nfrom tomlkit.exceptions import InvalidControlChar, UnexpectedCharError\n\ndef _make_parser(src: str) -> Parser:\n    p = Parser(src)\n    return p\n\ndef test_empty_source_returns_empty_triple():\n    p = _make_parser('')\n    assert p._parse_comment_trail() == ('', '', '')\n\ndef test_simple_comment_at_start():\n    p = _make_parser('# hello\\n')\n    comment_ws, comment, trail = p._parse_comment_trail()\n    assert comment_ws == ''\n    assert comment == '# hello'\n    assert trail == '\\n'\n\ndef test_no_comment_then_newline():\n    p = _make_parser('\\n')\n    result = p._parse_comment_trail()\n    assert result == ('', '', '\\n')\n\ndef test_leading_spaces_before_comment():\n    p = _make_parser('   # c\\n')\n    comment_ws, comment, trail = p._parse_comment_trail()\n    assert comment_ws == '   '\n    assert comment == '# c'\n    assert trail == '\\n'\n\ndef test_tab_in_comment_prefix():\n    p = _make_parser('\\t# tabbed\\n')\n    comment_ws, comment, trail = p._parse_comment_trail()\n    assert comment_ws == '\\t'\n    assert comment == '# tabbed'\n    assert trail == '\\n'\n\ndef test_unexpected_char_raises():\n    p = _make_parser('x# c\\n')\n    with pytest.raises(UnexpectedCharError):\n        p._parse_comment_trail()\n\ndef test_carriage_return_without_newline_raises():\n    p = _make_parser('\\rX')\n    with pytest.raises(InvalidControlChar):\n        p._parse_comment_trail()\n\ndef test_control_char_in_comment_raises():\n    p = _make_parser('# bad\\x01char\\n')\n    with pytest.raises(InvalidControlChar):\n        p._parse_comment_trail()\n\ndef test_parse_trail_false_skips_trail():\n    p = _make_parser('# hi\\nrest')\n    comment_ws, comment, trail = p._parse_comment_trail(parse_trail=False)\n    assert comment_ws == ''\n    assert comment == '# hi'\n    assert trail == ''\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      630,
+      599
+    ],
+    "synthTimeS": 13.032
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->4, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

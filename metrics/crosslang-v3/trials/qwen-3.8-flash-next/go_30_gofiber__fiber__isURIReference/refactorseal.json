@@ -1,0 +1,53 @@
+{
+  "task": "go_30_gofiber__fiber__isURIReference",
+  "language": "go",
+  "group": "go",
+  "repo": "gofiber__fiber",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 163.38,
+    "inputSynthMs": 5.24,
+    "checkS": 4.771,
+    "agentEditS": 3.194,
+    "totalS": 8.134
+  },
+  "tokens": {
+    "prompt": 14,
+    "completion": 312,
+    "total": 326
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

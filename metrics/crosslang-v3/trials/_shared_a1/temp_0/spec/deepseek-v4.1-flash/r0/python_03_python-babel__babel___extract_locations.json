@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef _extract_locations(line: str) -> list[str]:\n    \"\"\"Extract locations from location comments.\n\n    Locations are extracted while properly handling First Strong\n    Isolate (U+2068) and Pop Directional Isolate (U+2069), used by\n    gettext to enclose filenames with spaces and tabs in their names.\n    \"\"\"\n    if \"\\u2068\" not in line and \"\\u2069\" not in line:\n        return line.lstrip().split()\n\n    locations = []\n    location = \"\"\n    in_filename = False\n    for c in line:\n        if c == \"\\u2068\":\n            if in_filename:\n                raise ValueError(\n                    \"location comment contains more First Strong Isolate \"\n                    \"characters, than Pop Directional Isolate characters\",\n                )\n            in_filename = True\n        elif c == \"\\u2069\":\n            if not in_filename:\n                raise ValueError(\n                    \"location comment contains more Pop Directional Isolate \"\n                    \"characters, than First Strong Isolate characters\",\n                )\n            in_filename = False\n        elif c == \" \" and not in_filename:\n            if location:\n                locations.append(location)\n                location = \"\"\n        else:\n            location += c\n\n    if location:\n        if in_filename:\n            raise ValueError(\n                \"location comment contains more First Strong Isolate \"\n                \"characters, than Pop Directional Isolate characters\",\n            )\n        locations.append(location)\n\n    return locations\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 661,
+  "completionTokens": 390,
+  "agentEditS": 14.5063
+}

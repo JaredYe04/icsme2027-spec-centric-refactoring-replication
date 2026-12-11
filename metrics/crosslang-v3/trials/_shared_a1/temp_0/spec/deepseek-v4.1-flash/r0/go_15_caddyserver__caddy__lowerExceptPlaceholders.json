@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc lowerExceptPlaceholders(s string) string {\n\tvar sb strings.Builder\n\tvar escaped, inPlaceholder bool\n\n\ttype stateAction int\n\tconst (\n\t\tpassthrough stateAction = iota\n\t\tlower\n\t)\n\n\tfor _, ch := range s {\n\t\tif ch == '\\\\' && !escaped {\n\t\t\tescaped = true\n\t\t\tsb.WriteRune(ch)\n\t\t\tcontinue\n\t\t}\n\n\t\tswitch {\n\t\tcase ch == '{' && !escaped:\n\t\t\tinPlaceholder = true\n\t\tcase ch == '}' && inPlaceholder && !escaped:\n\t\t\tinPlaceholder = false\n\t\t}\n\n\t\taction := lower\n\t\tif inPlaceholder {\n\t\t\taction = passthrough\n\t\t}\n\n\t\tswitch action {\n\t\tcase passthrough:\n\t\t\tsb.WriteRune(ch)\n\t\tcase lower:\n\t\t\tsb.WriteRune(unicode.ToLower(ch))\n\t\t}\n\n\t\tescaped = false\n\t}\n\n\treturn sb.String()\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 253,
+  "completionTokens": 1067,
+  "agentEditS": 4.3614
+}

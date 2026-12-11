@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"fmt\"\n)\n\nfunc braceIndices(s string) ([]int, error) {\n\tdecrementLevel := func(level int) (int, error) {\n\t\tlevel--\n\t\tif level < 0 {\n\t\t\treturn level, fmt.Errorf(\"mux: unbalanced braces in %q\", s)\n\t\t}\n\t\treturn level, nil\n\t}\n\n\tvar level, idx int\n\tvar idxs []int\n\tfor i := 0; i < len(s); i++ {\n\t\tswitch s[i] {\n\t\tcase '{':\n\t\t\tif level++; level == 1 {\n\t\t\t\tidx = i\n\t\t\t}\n\t\tcase '}':\n\t\t\tvar err error\n\t\t\tif level, err = decrementLevel(level); err != nil {\n\t\t\t\treturn nil, err\n\t\t\t}\n\t\t\tif level == 0 {\n\t\t\t\tidxs = append(idxs, idx, i+1)\n\t\t\t}\n\t\t}\n\t}\n\tif level != 0 {\n\t\treturn nil, fmt.Errorf(\"mux: unbalanced braces in %q\", s)\n\t}\n\treturn idxs, nil\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 35,
+  "completionTokens": 295,
+  "agentEditS": 2.5135
+}

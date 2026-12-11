@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.function.Consumer;\n\npublic class Solution {\n    public static Boolean toBooleanObject(final Integer value, final Integer trueValue, final Integer falseValue, final Integer nullValue) {\n        if (value == null) {\n            if (trueValue == null) {\n                return Boolean.TRUE;\n            }\n            if (falseValue == null) {\n                return Boolean.FALSE;\n            }\n            if (nullValue == null) {\n                return null;\n            }\n        } else {\n            enum BooleanMatch { TRUE, FALSE, NULL }\n            Map<BooleanMatch, Integer> dispatch = new EnumMap<>(BooleanMatch.class);\n            dispatch.put(BooleanMatch.TRUE, trueValue);\n            dispatch.put(BooleanMatch.FALSE, falseValue);\n            dispatch.put(BooleanMatch.NULL, nullValue);\n\n            for (Map.Entry<BooleanMatch, Integer> entry : dispatch.entrySet()) {\n                if (value.equals(entry.getValue())) {\n                    switch (entry.getKey()) {\n                        case TRUE:  return Boolean.TRUE;\n                        case FALSE: return Boolean.FALSE;\n                        case NULL:  return null;\n                    }\n                }\n            }\n        }\n        throw new IllegalArgumentException(\"The Integer did not match any specified value\");\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 383,
+  "completionTokens": 322,
+  "agentEditS": 5.3265
+}

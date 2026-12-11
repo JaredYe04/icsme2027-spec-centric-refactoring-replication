@@ -1,0 +1,73 @@
+{
+  "task": "python_13_aio-libs__yarl__normalize_file_path",
+  "language": "python",
+  "group": "python",
+  "repo": "aio-libs__yarl",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "ok",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 7.38,
+    "inputSynthMs": 0.0,
+    "checkS": 1.109,
+    "agentEditS": 9.948,
+    "totalS": 11.065
+  },
+  "tokens": {
+    "prompt": 2215,
+    "completion": 2077,
+    "total": 4292
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "ok",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

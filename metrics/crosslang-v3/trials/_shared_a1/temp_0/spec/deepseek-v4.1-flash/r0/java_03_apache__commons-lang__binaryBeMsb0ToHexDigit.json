@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.UUID;\n\npublic class Solution {\n    public static char binaryBeMsb0ToHexDigit(final boolean[] src, final int srcPos) {\n        if (Integer.compareUnsigned(srcPos, src.length) >= 0) {\n            if (src.length == 0) {\n                throw new IllegalArgumentException(\"Cannot convert an empty array.\");\n            }\n            throw new IndexOutOfBoundsException(srcPos + \" is not within array length \" + src.length);\n        }\n        final int pos = src.length - 1 - srcPos;\n        final int nibble;\n        if (3 <= pos) {\n            nibble = (src[pos - 3] ? 8 : 0)\n                   | (src[pos - 2] ? 4 : 0)\n                   | (src[pos - 1] ? 2 : 0)\n                   | (src[pos] ? 1 : 0);\n        } else if (2 <= pos) {\n            nibble = (src[pos - 2] ? 4 : 0)\n                   | (src[pos - 1] ? 2 : 0)\n                   | (src[pos] ? 1 : 0);\n        } else if (1 <= pos) {\n            nibble = (src[pos - 1] ? 2 : 0)\n                   | (src[pos] ? 1 : 0);\n        } else {\n            nibble = src[pos] ? 1 : 0;\n        }\n        return \"0123456789abcdef\".charAt(nibble);\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 136,
+  "completionTokens": 402,
+  "agentEditS": 2.4528
+}

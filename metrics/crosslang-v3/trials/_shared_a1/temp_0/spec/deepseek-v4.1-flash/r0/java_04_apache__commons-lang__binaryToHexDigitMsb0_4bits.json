@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.UUID;\n\npublic class Solution {\n    public static char binaryToHexDigitMsb0_4bits(final boolean[] src, final int srcPos) {\n        if (src.length > Byte.SIZE) {\n            throw new IllegalArgumentException(\"src.length > 8: src.length=\" + src.length);\n        }\n        if (src.length - srcPos < 4) {\n            throw new IllegalArgumentException(\"src.length - srcPos < 4: src.length=\" + src.length + \", srcPos=\" + srcPos);\n        }\n        final boolean b0 = src[srcPos];\n        final boolean b1 = src[srcPos + 1];\n        final boolean b2 = src[srcPos + 2];\n        final boolean b3 = src[srcPos + 3];\n        if (b3 && b2 && b1) {\n            return b0 ? 'f' : '7';\n        }\n        if (b3 && b2) {\n            return b0 ? 'b' : '3';\n        }\n        if (b3 && b1) {\n            return b0 ? 'd' : '5';\n        }\n        if (b3) {\n            return b0 ? '9' : '1';\n        }\n        if (b2 && b1) {\n            return b0 ? 'e' : '6';\n        }\n        if (b2) {\n            return b0 ? 'a' : '2';\n        }\n        if (b1) {\n            return b0 ? 'c' : '4';\n        }\n        return b0 ? '8' : '0';\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 134,
+  "completionTokens": 433,
+  "agentEditS": 5.0771
+}

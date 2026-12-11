@@ -1,0 +1,83 @@
+{
+  "task": "jsts_13_eslint__eslint__getFirstIndex",
+  "language": "javascript",
+  "group": "jsts",
+  "repo": "eslint__eslint",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+    "tests": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 852.27,
+    "inputSynthMs": 0.0,
+    "checkS": 4.939,
+    "agentEditS": 16.637,
+    "totalS": 22.428
+  },
+  "tokens": {
+    "prompt": 2449,
+    "completion": 1065,
+    "total": 3514
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "noop_edit",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

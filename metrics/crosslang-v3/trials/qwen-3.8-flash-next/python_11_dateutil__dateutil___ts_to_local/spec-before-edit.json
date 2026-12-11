@@ -1,0 +1,53 @@
+{
+  "task": "python_11_dateutil__dateutil___ts_to_local",
+  "language": "python",
+  "group": "python",
+  "repo": "dateutil__dateutil",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "ok",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 9.07,
+    "inputSynthMs": 0.0,
+    "checkS": 0.292,
+    "agentEditS": 7.125,
+    "totalS": 7.426
+  },
+  "tokens": {
+    "prompt": 549,
+    "completion": 395,
+    "total": 944
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "ok",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

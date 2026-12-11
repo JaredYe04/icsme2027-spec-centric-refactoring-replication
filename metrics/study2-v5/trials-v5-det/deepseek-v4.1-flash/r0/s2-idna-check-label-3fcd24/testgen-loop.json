@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-check-label-3fcd24",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 77.27,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_check_codepoints'] extracted cleanly; entry decisionNodes 15->7, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6578.0,
+    "checkS": 0.75,
+    "agentEditS": 5.702,
+    "totalS": 13.03
+  },
+  "tokens": {
+    "prompt": 1220,
+    "completion": 1496,
+    "total": 2716
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import check_label\nfrom idna import IDNAError, InvalidCodepoint, InvalidCodepointContext, IDNABidiError\n\ndef test_check_label_valid_ascii():\n    assert check_label('abc') is None\n\ndef test_check_label_valid_unicode():\n    assert check_label('münchen') is None\n\ndef test_check_label_empty_string():\n    with pytest.raises(IDNAError):\n        check_label('')\n\ndef test_check_label_empty_bytes():\n    with pytest.raises(IDNAError):\n        check_label(b'')\n\ndef test_check_label_bytes_decode_error():\n    with pytest.raises(IDNAError):\n        check_label(b'\\xff\\xfe')\n\ndef test_check_label_too_long_bytes_input():\n    with pytest.raises(IDNAError):\n        check_label(b'a' * 1000)\n\ndef test_check_label_disallowed_codepoint():\n    with pytest.raises(InvalidCodepoint):\n        check_label('a\\x00b')\n\ndef test_check_label_leading_hyphen():\n    with pytest.raises(IDNAError):\n        check_label('-abc')\n\ndef test_check_label_trailing_hyphen():\n    with pytest.raises(IDNAError):\n        check_label('abc-')\n\ndef test_check_label_bytearray_input():\n    assert check_label(bytearray('abc'.encode('utf-8'))) is None\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1064,
+      300
+    ],
+    "synthTimeS": 6.578
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_check_codepoints'] extracted cleanly; entry decisionNodes 15->7, combined=15.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

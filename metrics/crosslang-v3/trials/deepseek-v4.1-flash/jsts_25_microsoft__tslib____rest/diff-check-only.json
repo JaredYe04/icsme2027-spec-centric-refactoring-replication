@@ -1,0 +1,53 @@
+{
+  "task": "jsts_25_microsoft__tslib____rest",
+  "language": "javascript",
+  "group": "jsts",
+  "repo": "microsoft__tslib",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 291.82,
+    "checkS": 1.251,
+    "agentEditS": 14.614,
+    "totalS": 16.157
+  },
+  "tokens": {
+    "prompt": 251,
+    "completion": 173,
+    "total": 424
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

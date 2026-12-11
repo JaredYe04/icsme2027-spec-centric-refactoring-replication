@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc isValidJSONPCallback(callback string) bool {\n\tif callback == \"\" {\n\t\treturn true\n\t}\n\tatStart := true\n\tfor i := 0; i < len(callback); i++ {\n\t\tch := callback[i]\n\t\tswitch {\n\t\tcase ch == '.':\n\t\t\tif atStart {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tatStart = true\n\t\tcase isCallbackIdentifierChar(ch):\n\t\t\tatStart = false\n\t\tcase '0' <= ch && ch <= '9':\n\t\t\tif atStart {\n\t\t\t\treturn false\n\t\t\t}\n\t\tdefault:\n\t\t\treturn false\n\t\t}\n\t}\n\treturn !atStart\n}\n\nfunc isCallbackIdentifierChar(ch byte) bool {\n\treturn ch == '_' || ch == '$' || ('a' <= ch && ch <= 'z') || ('A' <= ch && ch <= 'Z')\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 170,
+  "completionTokens": 242,
+  "agentEditS": 2.662
+}

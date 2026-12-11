@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-backoff-iter-1cfe95",
+  "repo": "mahmoud/boltons",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 93.75,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6281.0,
+    "checkS": 1.055,
+    "agentEditS": 5.744,
+    "totalS": 13.081
+  },
+  "tokens": {
+    "prompt": 3050,
+    "completion": 2128,
+    "total": 5178
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.iterutils import backoff_iter\n\ndef test_basic_iteration_with_count():\n    result = list(backoff_iter(1.0, 10.0, count=5))\n    assert result == [1.0, 2.0, 4.0, 8.0, 10.0]\n\ndef test_count_exceeds_steps_repeats_stop():\n    result = list(backoff_iter(1.0, 10.0, count=8))\n    assert result == [1.0, 2.0, 4.0, 8.0, 10.0, 10.0, 10.0, 10.0]\n\ndef test_custom_factor():\n    result = list(backoff_iter(0.25, 100.0, factor=10))\n    assert result == [0.25, 2.5, 25.0, 100.0]\n\ndef test_start_negative_raises():\n    with pytest.raises(ValueError, match='expected start >= 0'):\n        list(backoff_iter(-1.0, 10.0))\n\ndef test_factor_less_than_one_raises():\n    with pytest.raises(ValueError, match='expected factor >= 1.0'):\n        list(backoff_iter(1.0, 10.0, factor=0.5))\n\ndef test_stop_zero_raises():\n    with pytest.raises(ValueError, match='expected stop >= 0'):\n        list(backoff_iter(1.0, 0.0))\n\ndef test_stop_less_than_start_raises():\n    with pytest.raises(ValueError, match='expected stop >= start'):\n        list(backoff_iter(10.0, 1.0))\n\ndef test_count_negative_raises():\n    with pytest.raises(ValueError, match='count must be positive'):\n        list(backoff_iter(1.0, 10.0, count=-1))\n\ndef test_jitter_out_of_range_raises():\n    with pytest.raises(ValueError, match='expected jitter -1 <= j <= 1'):\n        list(backoff_iter(1.0, 10.0, count=3, jitter=2.0))\n\ndef test_repeat_indefinitely_with_stop_clamp():\n    it = backoff_iter(1.0, 4.0, count='repeat')\n    result = [next(it) for _ in range(6)]\n    assert result == [1.0, 2.0, 4.0, 4.0, 4.0, 4.0]\n\ndef test_count_none_auto_calculated():\n    result = list(backoff_iter(1.0, 10.0))\n    assert result == [1.0, 2.0, 4.0, 8.0, 10.0]\n\ndef test_factor_one_count_none_same_start_stop():\n    result = list(backoff_iter(5.0, 5.0, factor=1.0))\n    assert result == [5.0]\n\ndef test_factor_one_count_none_different_start_stop_raises():\n    with pytest.raises(ValueError, match='expected factor > 1.0 when count is None'):\n        list(backoff_iter(1.0, 10.0, factor=1.0))\n\ndef test_start_zero_handling():\n    result = list(backoff_iter(0.0, 4.0, count=4))\n    assert result[0] == 0.0\n    assert result[1] == 1.0\n",
+    "generatedCount": 16,
+    "keptCount": 14,
+    "tokens": [
+      1281,
+      942
+    ],
+    "synthTimeS": 6.281
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

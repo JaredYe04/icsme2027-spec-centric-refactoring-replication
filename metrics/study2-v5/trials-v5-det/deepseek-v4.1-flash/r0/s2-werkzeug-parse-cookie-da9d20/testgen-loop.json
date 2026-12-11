@@ -1,0 +1,91 @@
+{
+  "task": "s2-werkzeug-parse-cookie-da9d20",
+  "repo": "pallets/werkzeug",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_parse_cookie_extract_pairs', '_parse_cookie_header_value', '_parse_cookie_unquote_value'] extracted cleanly; entry decisionNodes 9->2, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 11250.0,
+    "checkS": 10.726,
+    "agentEditS": 49.449,
+    "totalS": 71.425
+  },
+  "tokens": {
+    "prompt": 9149,
+    "completion": 3215,
+    "total": 12364
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import warnings\nimport pytest\nfrom werkzeug.http import parse_cookie\n\ndef test_parse_cookie_none():\n    result = parse_cookie(None)\n    assert dict(result) == {}\n\ndef test_parse_cookie_empty_string():\n    result = parse_cookie('')\n    assert dict(result) == {}\n\ndef test_parse_cookie_simple():\n    result = parse_cookie('a=1; b=2')\n    assert result['a'] == '1'\n    assert result['b'] == '2'\n\ndef test_parse_cookie_no_value():\n    result = parse_cookie('a; b=2')\n    assert result['a'] == ''\n    assert result['b'] == '2'\n\ndef test_parse_cookie_quoted_value():\n    result = parse_cookie('a=\"hello world\"')\n    assert result['a'] == 'hello world'\n\ndef test_parse_cookie_quoted_with_escapes():\n    result = parse_cookie('a=\"\\\\150\\\\151\"')\n    assert result['a'] == 'hi'\n\ndef test_parse_cookie_invalid_chars_skipped():\n    result = parse_cookie('a=1; @@bad@@; b=2')\n    assert result['a'] == '1'\n    assert result['b'] == '2'\n\ndef test_parse_cookie_unicode_double_encoded():\n    value = 'über'.encode().decode('latin1')\n    result = parse_cookie(f'key={value}')\n    assert result['key'] == 'über'\n\ndef test_parse_cookie_wsgi_env_deprecated():\n    with warnings.catch_warnings(record=True) as w:\n        warnings.simplefilter('always')\n        result = parse_cookie({'HTTP_COOKIE': 'a=1'})\n        assert result['a'] == '1'\n        assert any((issubclass(x.category, DeprecationWarning) for x in w))\n\ndef test_parse_cookie_cls_deprecated():\n    from werkzeug.datastructures import ImmutableMultiDict\n    with warnings.catch_warnings(record=True) as w:\n        warnings.simplefilter('always')\n        result = parse_cookie('a=1', cls=ImmutableMultiDict)\n        assert isinstance(result, ImmutableMultiDict)\n        assert result['a'] == '1'\n        assert any((issubclass(x.category, DeprecationWarning) for x in w))\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      858,
+      535
+    ],
+    "synthTimeS": 11.25
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_parse_cookie_unquote_value'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_parse_cookie_unquote_value'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_parse_cookie_extract_pairs', '_parse_cookie_header_value', '_parse_cookie_unquote_value'] extracted cleanly; entry decisionNodes 9->2, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

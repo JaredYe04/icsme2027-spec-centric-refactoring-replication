@@ -1,0 +1,53 @@
+{
+  "task": "java_25_apache__commons-lang__toBooleanObject",
+  "language": "java",
+  "group": "java",
+  "repo": "apache__commons-lang",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 555.18,
+    "checkS": 2.248,
+    "agentEditS": 25.767,
+    "totalS": 28.57
+  },
+  "tokens": {
+    "prompt": 345,
+    "completion": 344,
+    "total": 689
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc emitRepeatSize(offset, length int) int {\n\tfor {\n\t\tswitch {\n\t\tcase length <= 4+4 || (length < 8+4 && offset < 2048):\n\t\t\treturn 2\n\t\tcase length < (1<<8)+4+4:\n\t\t\treturn 3\n\t\tcase length < (1<<16)+(1<<8)+4:\n\t\t\treturn 4\n\t\t}\n\n\t\tconst maxRepeat = (1 << 24) - 1\n\t\tlength -= (1 << 16) - 4\n\t\tleft := 0\n\t\tif length > maxRepeat {\n\t\t\tleft = length - maxRepeat + 4\n\t\t}\n\t\tif left > 0 {\n\t\t\treturn 5 + emitRepeatSize(offset, left)\n\t\t}\n\t\treturn 5\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 439,
+  "completionTokens": 219,
+  "agentEditS": 6.5365
+}

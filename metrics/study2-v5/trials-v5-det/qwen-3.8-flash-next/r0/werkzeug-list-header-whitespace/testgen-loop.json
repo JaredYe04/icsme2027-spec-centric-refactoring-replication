@@ -1,0 +1,71 @@
+{
+  "task": "werkzeug-list-header-whitespace",
+  "repo": "pallets/werkzeug",
+  "category": "extract_decision_helper",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_scan_list_chars'] extracted cleanly; entry decisionNodes 8->1, combined=8.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3531.0,
+    "checkS": 3.811,
+    "agentEditS": 2.908,
+    "totalS": 10.25
+  },
+  "tokens": {
+    "prompt": 2602,
+    "completion": 890,
+    "total": 3492
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from werkzeug.http import parse_list_header\n\ndef test_parse_simple_list():\n    assert parse_list_header('token1, token2, token3') == ['token1', 'token2', 'token3']\n\ndef test_parse_quoted_value():\n    assert parse_list_header('\"quoted value\"') == ['quoted value']\n\ndef test_parse_single_token():\n    assert parse_list_header('token') == ['token']\n\ndef test_parse_empty_values_discarded():\n    assert parse_list_header('a,,b') == ['a', 'b']\n\ndef test_parse_unclosed_quote_returns_empty():\n    assert parse_list_header('\"unclosed') == []\n    assert parse_list_header('a, \"unclosed') == []\n\ndef test_parse_escaped_characters():\n    assert parse_list_header('\"val\\\\\"ue\"') == ['val\"ue']\n    assert parse_list_header('\"val\\\\\\\\path\"') == ['val\\\\path']\n\ndef test_parse_whitespace_stripped():\n    assert parse_list_header('  a ,  b  ,  c  ') == ['a', 'b', 'c']\n\ndef test_parse_trailing_comma():\n    assert parse_list_header('a, b,') == ['a', 'b']\n\ndef test_parse_mixed_quoted_and_unquoted():\n    assert parse_list_header('token, \"quoted value\"') == ['token', 'quoted value']\n    assert parse_list_header('\"first\", second') == ['first', 'second']\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      569,
+      338
+    ],
+    "synthTimeS": 3.531
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_scan_list_chars'] extracted cleanly; entry decisionNodes 8->1, combined=8.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

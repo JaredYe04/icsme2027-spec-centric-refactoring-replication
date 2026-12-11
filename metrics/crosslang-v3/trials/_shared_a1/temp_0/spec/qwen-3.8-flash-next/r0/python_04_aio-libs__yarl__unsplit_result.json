@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\nimport re\n\n_DOT_PREFIXED_AUTHORITY_RE = re.compile(r\"(?:/\\.)*//\")\n\n\ndef needs_dot_prefix(path: str) -> bool:\n    \"\"\"Tell if an authority-less path needs \"/.\" in front when written out.\n\n    A path starting with \"//\" would read as an authority, so str() writes\n    \"/.\" before it and the parsers drop that \"/.\" again. To keep a literal\n    \"/.\" segment in such a place, a path that is \"//...\" behind any number\n    of \"/.\" segments gets the prefix too, e.g. \"/.//a\" is written \"/././/a\".\n    \"\"\"\n    return _DOT_PREFIXED_AUTHORITY_RE.match(path) is not None\n\n\ndef unsplit_result(\n    scheme: str, netloc: str, url: str, query: str, fragment: str\n) -> str:\n    \"\"\"Unsplit a URL without any normalization.\"\"\"\n    if netloc:\n        if url and url[:1] != \"/\":\n            if scheme:\n                return f\"{scheme}://{netloc}/{url}\"\n            return f\"{scheme}:{url}\"\n        if scheme:\n            return f\"{scheme}://{netloc}{url}\"\n        return f\"//{netloc}{url}\"\n    if url[:2] == \"//\" or (url[:3] == \"/./\" and needs_dot_prefix(url)):\n        url = f\"/.{url}\"\n    if scheme:\n        url = f\"{scheme}:{url}\"\n    if query:\n        url = f\"{url}?{query}\"\n    return f\"{url}#{fragment}\" if fragment else url\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 5,
+  "completionTokens": 410,
+  "agentEditS": 2.8526
+}

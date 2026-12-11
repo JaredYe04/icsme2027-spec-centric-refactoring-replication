@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\n\npublic class Solution {\n    private static final int MAX_SANITIZED_NAME_LENGTH = 255;\n\n    public static String sanitize(final String s) {\n        final char[] cs = s.toCharArray();\n        final char[] chars = cs.length <= MAX_SANITIZED_NAME_LENGTH ? cs : Arrays.copyOf(cs, MAX_SANITIZED_NAME_LENGTH);\n        if (cs.length > MAX_SANITIZED_NAME_LENGTH) {\n            Arrays.fill(chars, MAX_SANITIZED_NAME_LENGTH - 3, MAX_SANITIZED_NAME_LENGTH, '.');\n        }\n        final StringBuilder sb = new StringBuilder();\n        for (final char c : chars) {\n            if (Character.isISOControl(c)) {\n                sb.append('?');\n                continue;\n            }\n            final Character.UnicodeBlock block = Character.UnicodeBlock.of(c);\n            if (block == null || block == Character.UnicodeBlock.SPECIALS) {\n                sb.append('?');\n                continue;\n            }\n            sb.append(c);\n        }\n        return sb.toString();\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 212,
+  "completionTokens": 302,
+  "agentEditS": 3.2935
+}

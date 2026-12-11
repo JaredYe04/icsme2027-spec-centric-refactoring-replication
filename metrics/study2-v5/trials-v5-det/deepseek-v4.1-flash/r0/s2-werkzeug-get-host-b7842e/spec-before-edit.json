@@ -1,0 +1,91 @@
+{
+  "task": "s2-werkzeug-get-host-b7842e",
+  "repo": "pallets/werkzeug",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 85.71,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=1).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 0,
+    "answerCheck": "unavailable",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 3.86,
+    "inputSynthMs": 0.0,
+    "checkS": 11.482,
+    "agentEditS": 17.917,
+    "totalS": 29.403
+  },
+  "tokens": {
+    "prompt": 6129,
+    "completion": 4507,
+    "total": 10636
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=2 (total=2).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

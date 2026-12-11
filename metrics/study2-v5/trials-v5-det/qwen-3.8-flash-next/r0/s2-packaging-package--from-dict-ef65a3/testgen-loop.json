@@ -1,0 +1,71 @@
+{
+  "task": "s2-packaging-package--from-dict-ef65a3",
+  "repo": "pypa/packaging",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_validate_distribution_filenames'] extracted cleanly; entry decisionNodes 15->5, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5828.0,
+    "checkS": 2.621,
+    "agentEditS": 6.683,
+    "totalS": 15.132
+  },
+  "tokens": {
+    "prompt": 4334,
+    "completion": 2070,
+    "total": 6404
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.pylock import Package, PackageSdist, PackageWheel, PackageDirectory, PackageVcs, PackageArchive, PylockValidationError\n\ndef test_from_dict_missing_name_raises():\n    d = {'vcs': {'type': 'git', 'url': 'https://github.com/example/pkg'}}\n    with pytest.raises(Exception):\n        Package._from_dict(d)\n\ndef test_from_dict_no_distribution_or_direct_url_raises():\n    d = {'name': 'my-package'}\n    with pytest.raises(PylockValidationError, match='Exactly one of vcs, directory, archive must be set'):\n        Package._from_dict(d)\n",
+    "generatedCount": 10,
+    "keptCount": 2,
+    "tokens": [
+      1065,
+      935
+    ],
+    "synthTimeS": 5.828
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_validate_distribution_filenames'] extracted cleanly; entry decisionNodes 15->5, combined=15.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

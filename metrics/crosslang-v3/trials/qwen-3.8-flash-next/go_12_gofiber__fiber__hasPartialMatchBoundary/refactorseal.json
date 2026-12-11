@@ -1,0 +1,73 @@
+{
+  "task": "go_12_gofiber__fiber__hasPartialMatchBoundary",
+  "language": "go",
+  "group": "go",
+  "repo": "gofiber__fiber",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 145.87,
+    "inputSynthMs": 90.38,
+    "checkS": 13.923,
+    "agentEditS": 15.04,
+    "totalS": 29.199
+  },
+  "tokens": {
+    "prompt": 1080,
+    "completion": 1463,
+    "total": 2543
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "conditional branches not consolidated (ifCount before=5, after=5)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "changed",
+      "mismatches": 1,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

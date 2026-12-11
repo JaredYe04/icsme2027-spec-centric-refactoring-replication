@@ -1,0 +1,53 @@
+{
+  "task": "java_13_apache__commons-compress__matches",
+  "language": "java",
+  "group": "java",
+  "repo": "apache__commons-compress",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 1173.65,
+    "inputSynthMs": 0.0,
+    "checkS": 2.372,
+    "agentEditS": 6.073,
+    "totalS": 9.619
+  },
+  "tokens": {
+    "prompt": 197,
+    "completion": 384,
+    "total": 581
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

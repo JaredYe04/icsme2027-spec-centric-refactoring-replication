@@ -1,0 +1,101 @@
+{
+  "task": "s2-packaging-specifierset-filter-ddc198",
+  "repo": "pypa/packaging",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=3 [need<=3], after_total=7 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 3,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4891.0,
+    "checkS": 11.947,
+    "agentEditS": 37.664,
+    "totalS": 54.501
+  },
+  "tokens": {
+    "prompt": 8894,
+    "completion": 5547,
+    "total": 14441
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.specifiers import SpecifierSet\nfrom packaging.version import Version\n\ndef test_filter_basic_range():\n    \"\"\"Basic filtering with a range specifier.\"\"\"\n    result = list(SpecifierSet('>=1.0').filter(['0.9', '1.0', '1.5', '2.0']))\n    assert result == ['1.0', '1.5', '2.0']\n\ndef test_filter_empty_specifier_set_excludes_prerelease_when_final_present():\n    \"\"\"Empty SpecifierSet excludes prereleases when final releases exist.\"\"\"\n    result = list(SpecifierSet('').filter(['1.0', '1.5a1']))\n    assert result == ['1.0']\n\ndef test_filter_empty_specifier_set_includes_prerelease_when_only_prereleases():\n    \"\"\"Empty SpecifierSet includes prereleases when no final releases exist.\"\"\"\n    result = list(SpecifierSet('').filter(['1.5a1', '2.0b2']))\n    assert result == ['1.5a1', '2.0b2']\n\ndef test_filter_prereleases_true_parameter():\n    \"\"\"prereleases=True allows prereleases to pass through.\"\"\"\n    result = list(SpecifierSet('>=1.0').filter(['0.9', '1.0', '1.5a1'], prereleases=True))\n    assert result == ['1.0', '1.5a1']\n\ndef test_filter_prereleases_false_parameter():\n    \"\"\"prereleases=False excludes prereleases.\"\"\"\n    result = list(SpecifierSet('>=1.0', prereleases=True).filter(['1.0', '1.5a1'], prereleases=False))\n    assert result == ['1.0']\n\ndef test_filter_specifier_set_level_prereleases():\n    \"\"\"prereleases set on SpecifierSet itself is used when parameter is None.\"\"\"\n    result = list(SpecifierSet('>=1.0', prereleases=True).filter(['1.0', '1.5a1']))\n    assert result == ['1.0', '1.5a1']\n\ndef test_filter_with_key_parameter():\n    \"\"\"key parameter extracts version from dict items.\"\"\"\n    items = [{'ver': '1.0'}, {'ver': '0.5'}, {'ver': '2.0'}]\n    result = list(SpecifierSet('>=1.0').filter(items, key=lambda x: x['ver']))\n    assert result == [{'ver': '1.0'}, {'ver': '2.0'}]\n\ndef test_filter_arbitrary_equality():\n    \"\"\"Filtering with === arbitrary equality specifier.\"\"\"\n    result = list(SpecifierSet('===1.0').filter(['0.9', '1.0', '1.0+local']))\n    assert result == ['1.0']\n\ndef test_filter_empty_iterable():\n    \"\"\"Filtering an empty iterable returns empty results.\"\"\"\n    result = list(SpecifierSet('>=1.0').filter([]))\n    assert result == []\n\ndef test_filter_preserves_non_string_items():\n    \"\"\"Filter works with Version objects in the iterable.\"\"\"\n    result = list(SpecifierSet('>=1.0').filter([Version('0.9'), Version('1.0'), Version('2.0')]))\n    assert result == [Version('1.0'), Version('2.0')]\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1161,
+      744
+    ],
+    "synthTimeS": 4.891
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'filter' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'filter' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=5 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=3 [need<=3], after_total=7 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

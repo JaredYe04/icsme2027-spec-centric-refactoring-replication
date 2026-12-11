@@ -1,0 +1,107 @@
+{
+  "llmCallsUsed": 0,
+  "study2Dir": "study2-v5",
+  "elapsedSeconds": 415.36,
+  "tasksEvaluated": 90,
+  "tasksWithSurvivingMutants": 54,
+  "overall": {
+    "survivingMutants": 88,
+    "b3Kills": 28,
+    "rsKills": 67,
+    "b3KillPct": 31.82,
+    "rsKillPct": 76.14,
+    "rsOnlyKills": 42,
+    "b3OnlyKills": 3
+  },
+  "byCohortRegime": {
+    "full": {
+      "survivingMutants": 50,
+      "b3Kills": 24,
+      "rsKills": 41,
+      "b3KillPct": 48.0,
+      "rsKillPct": 82.0,
+      "rsOnlyKills": 19,
+      "b3OnlyKills": 2
+    },
+    "smoke": {
+      "survivingMutants": 38,
+      "b3Kills": 4,
+      "rsKills": 26,
+      "b3KillPct": 10.53,
+      "rsKillPct": 68.42,
+      "rsOnlyKills": 23,
+      "b3OnlyKills": 1
+    }
+  },
+  "byCategory": {
+    "consolidate_dispatch": {
+      "survivingMutants": 38,
+      "b3Kills": 13,
+      "rsKills": 28,
+      "b3KillPct": 34.21,
+      "rsKillPct": 73.68,
+      "rsOnlyKills": 15,
+      "b3OnlyKills": 0
+    },
+    "extract_decision_helper": {
+      "survivingMutants": 29,
+      "b3Kills": 12,
+      "rsKills": 23,
+      "b3KillPct": 41.38,
+      "rsKillPct": 79.31,
+      "rsOnlyKills": 13,
+      "b3OnlyKills": 2
+    },
+    "flatten_nested_conditionals": {
+      "survivingMutants": 21,
+      "b3Kills": 3,
+      "rsKills": 16,
+      "b3KillPct": 14.29,
+      "rsKillPct": 76.19,
+      "rsOnlyKills": 14,
+      "b3OnlyKills": 1
+    }
+  },
+  "byMutantFamily": {
+    "branch_boundary": {
+      "survivingMutants": 27,
+      "b3Kills": 15,
+      "rsKills": 24,
+      "b3KillPct": 55.56,
+      "rsKillPct": 88.89,
+      "rsOnlyKills": 10,
+      "b3OnlyKills": 1
+    },
+    "dispatch_fallback": {
+      "survivingMutants": 42,
+      "b3Kills": 1,
+      "rsKills": 28,
+      "b3KillPct": 2.38,
+      "rsKillPct": 66.67,
+      "rsOnlyKills": 27,
+      "b3OnlyKills": 0
+    },
+    "guard_negation": {
+      "survivingMutants": 19,
+      "b3Kills": 12,
+      "rsKills": 15,
+      "b3KillPct": 63.16,
+      "rsKillPct": 78.95,
+      "rsOnlyKills": 5,
+      "b3OnlyKills": 2
+    }
+  },
+  "crosslangStats": {
+    "dir": "crosslang-v3",
+    "totalTasks": 120,
+    "ordinaryOver50PctRuleTasks": 19,
+    "meanOrdinaryRuleCovPct": 39.07,
+    "rsOver20PctCrashTasks": 4,
+    "meanRsCrashPct": 4.13,
+    "maxRsCrashPct": 80.0,
+    "meanRsRuleLinesCovPct": 84.05,
+    "meanB3RuleLinesCovPct": 63.54,
+    "meanRsDistinctOutcomes": 12.13,
+    "meanB3DistinctOutcomes": 10.32
+  }
+}

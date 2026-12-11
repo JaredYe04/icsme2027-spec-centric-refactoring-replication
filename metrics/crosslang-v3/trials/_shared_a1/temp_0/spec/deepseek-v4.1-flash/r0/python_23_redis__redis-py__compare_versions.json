@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef compare_versions(version1: str, version2: str) -> int:\n    \"\"\"\n    Compare two versions.\n\n    :return: -1 if version1 > version2\n             0 if both versions are equal\n             1 if version1 < version2\n    \"\"\"\n\n    num_versions1 = list(map(int, version1.split(\".\")))\n    num_versions2 = list(map(int, version2.split(\".\")))\n\n    def _equalize_lengths(v1: list[int], v2: list[int]) -> None:\n        if len(v1) > len(v2):\n            v2.extend(0 for _ in range(len(v1) - len(v2)))\n        elif len(v1) < len(v2):\n            v1.extend(0 for _ in range(len(v2) - len(v1)))\n\n    _equalize_lengths(num_versions1, num_versions2)\n\n    for i, ver in enumerate(num_versions1):\n        if num_versions1[i] > num_versions2[i]:\n            return -1\n        elif num_versions1[i] < num_versions2[i]:\n            return 1\n\n    return 0\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 501,
+  "completionTokens": 296,
+  "agentEditS": 28.6638
+}

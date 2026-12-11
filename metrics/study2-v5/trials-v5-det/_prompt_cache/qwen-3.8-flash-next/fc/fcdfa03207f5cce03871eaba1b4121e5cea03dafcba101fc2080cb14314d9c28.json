@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the failing test, I need to trace the bug. The current code replaces param `'a'` → `_V` first (turning `_T` into `_V`), then param `'b'` → `_T` can't find `_V` in `Iterator[_V]` (since it's a standalone arg, not `Iterator[_V]` as a whole container match). The fix is to reverse the rule order for `int` and `slice`.\n\n{\"edits\": [{\"path\": \"translate_pyih.py\", \"before\": \"_XFUNC_SUBST_RULES: dict[str, list[tuple[str, str]]] = {\\n    'None':    [('b', 'a')],\\n    'Set':     [('b', 'bool')],\\n    'Regex':   [('b', '_ReResult | None'), ('a', 'Any')],\\n    'int':     [('a', 'Sequence[_T]'), ('b', '_T')],\\n    'slice':   [('a', 'Sequence[_T]'), ('b', 'Sequence[_T]')],\\n}\", \"after\": \"_XFUNC_SUBST_RULES: dict[str, list[tuple[str, str]]] = {\\n    'None':    [('b', 'a')],\\n    'Set':     [('b', 'bool')],\\n    'Regex':   [('b', '_ReResult | None'), ('a', 'Any')],\\n    'int':     [('b', '_T'), ('a', 'Sequence[_T]')],\\n    'slice':   [('b', 'Sequence[_T]'), ('a', 'Sequence[_T]')],\\n}\"}]}",
+  "promptTokens": 2201,
+  "completionTokens": 367,
+  "latencyS": 2.031
+}

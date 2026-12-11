@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n)\n\nvar excludeContainsDefault = []string{\"compress\", \"zip\", \"snappy\", \"lzma\", \"xz\", \"zstd\", \"brotli\", \"stuffit\"}\nvar excludePrefixDefault = []string{\"video/\", \"audio/\", \"image/jp\"}\n\nvar contentTypeRules = []struct {\n\tmatchType int\n\tvalue     string\n\tresult    bool\n}{\n\t{matchType: 1, value: \"\", result: true},\n}\n\nfunc matchContains(ct, s string) bool {\n\treturn strings.Contains(ct, s)\n}\n\nfunc matchHasPrefix(ct, s string) bool {\n\treturn strings.HasPrefix(ct, s)\n}\n\ntype matcher struct {\n\tfn    func(ct, pattern string) bool\n\tpatterns []string\n\tresult    bool\n}\n\nvar dispatchMatchers = []matcher{\n\t{fn: matchContains, patterns: excludeContainsDefault, result: false},\n\t{fn: matchHasPrefix, patterns: excludePrefixDefault, result: false},\n}\n\nfunc DefaultContentTypeFilter(ct string) bool {\n\tct = strings.TrimSpace(strings.ToLower(ct))\n\tif ct == \"\" {\n\t\treturn true\n\t}\n\tfor _, m := range dispatchMatchers {\n\t\tfor _, pattern := range m.patterns {\n\t\t\tif m.fn(ct, pattern) {\n\t\t\t\treturn m.result\n\t\t\t}\n\t\t}\n\t}\n\treturn true\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 124,
+  "completionTokens": 360,
+  "agentEditS": 3.1571
+}

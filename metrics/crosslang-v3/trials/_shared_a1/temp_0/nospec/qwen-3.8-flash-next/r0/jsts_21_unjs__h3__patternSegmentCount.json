@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const VARIABLE_WIDTH_SEGMENT_RE = /^\\*\\*|^:.*[?*+]$/;\n\nfunction splitSegments(base: string): string[] {\n  return (base.startsWith(\"/\") ? base.slice(1) : base).split(\"/\");\n}\n\nfunction resolveSegmentOutcome(segment: string, depth: number): { readonly status: \"variable-width\" } | { readonly status: \"unbalanced\" } | { readonly status: \"balanced\"; readonly depth: number } {\n  if (VARIABLE_WIDTH_SEGMENT_RE.test(segment)) {\n    return { status: \"variable-width\" };\n  }\n  let currentDepth = depth;\n  for (let i = 0; i < segment.length; i++) {\n    const ch = segment[i];\n    if (ch === \"{\") {\n      currentDepth++;\n    } else if (ch === \"}\") {\n      currentDepth--;\n    }\n  }\n  return currentDepth === 0\n    ? { status: \"balanced\", depth: currentDepth }\n    : { status: \"unbalanced\" };\n}\n\nfunction patternSegmentCount(base: string): number {\n  const segments = splitSegments(base);\n  let depth = 0;\n  for (const segment of segments) {\n    const outcome = resolveSegmentOutcome(segment, depth);\n    switch (outcome.status) {\n      case \"variable-width\":\n        return 0;\n      case \"unbalanced\":\n        return 0;\n      case \"balanced\":\n        depth = outcome.depth;\n        break;\n    }\n  }\n  return segments.length;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 349,
+  "completionTokens": 368,
+  "agentEditS": 5.1243
+}

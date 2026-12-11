@@ -1,0 +1,53 @@
+{
+  "task": "java_07_FasterXML__jackson-databind__isValidJDKIntNumber",
+  "language": "java",
+  "group": "java",
+  "repo": "FasterXML__jackson-databind",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 448.58,
+    "checkS": 2.434,
+    "agentEditS": 2.152,
+    "totalS": 5.035
+  },
+  "tokens": {
+    "prompt": 395,
+    "completion": 223,
+    "total": 618
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef _is_punctuation(char: str) -> bool:\n    return not char.isspace() and not char.isalnum()\n\n\ndef _can_close_emphasis(text: str, start: int, size: int, marker: str) -> bool:\n    previous = text[start - 1] if start > 0 else \"\\n\"\n    next_char = text[start + size] if start + size < len(text) else \"\\n\"\n\n    rules = (\n        (lambda: marker == \"_\" and previous.isalnum() and next_char.isalnum(), False),\n        (lambda: previous.isspace(), False),\n        (\n            lambda: _is_punctuation(previous)\n            and not next_char.isspace()\n            and not _is_punctuation(next_char),\n            False,\n        ),\n        (lambda: True, True),\n    )\n\n    for predicate, result in rules:\n        if predicate():\n            return result\n\n    return True\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 175,
+  "completionTokens": 250,
+  "agentEditS": 25.0868
+}

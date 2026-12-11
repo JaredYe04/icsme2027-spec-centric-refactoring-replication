@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.UUID;\n\npublic class Solution {\n    public static char binaryBeMsb0ToHexDigit(final boolean[] src, final int srcPos) {\n            // JDK 9: Objects.checkIndex(int index, int length)\n            if (Integer.compareUnsigned(srcPos, src.length) >= 0) {\n                // Throw the correct exception\n                if (src.length == 0) {\n                    throw new IllegalArgumentException(\"Cannot convert an empty array.\");\n                }\n                throw new IndexOutOfBoundsException(srcPos + \" is not within array length \" + src.length);\n            }\n            // Little-endian bit 0 position\n            final int pos = src.length - 1 - srcPos;\n            int value = 0;\n            for (int i = 3; i >= 0; i--) {\n                if (pos - i >= 0 && src[pos - i]) {\n                    value |= 1 << i;\n                }\n            }\n            return \"0123456789abcdef\".charAt(value);\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 138,
+  "completionTokens": 281,
+  "agentEditS": 2.0889
+}

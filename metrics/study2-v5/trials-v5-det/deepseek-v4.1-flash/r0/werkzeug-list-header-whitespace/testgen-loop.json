@@ -1,0 +1,71 @@
+{
+  "task": "werkzeug-list-header-whitespace",
+  "repo": "pallets/werkzeug",
+  "category": "extract_decision_helper",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_normalize_list_header_items', '_split_list_header_items'] extracted cleanly; entry decisionNodes 8->1, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5953.0,
+    "checkS": 3.353,
+    "agentEditS": 17.871,
+    "totalS": 27.176
+  },
+  "tokens": {
+    "prompt": 2462,
+    "completion": 1038,
+    "total": 3500
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom werkzeug.http import parse_list_header\n\ndef test_parse_list_header_simple_tokens():\n    assert parse_list_header('token1, token2, token3') == ['token1', 'token2', 'token3']\n\ndef test_parse_list_header_quoted_value():\n    assert parse_list_header('token, \"quoted value\"') == ['token', 'quoted value']\n\ndef test_parse_list_header_empty_values_discarded():\n    assert parse_list_header('a,,b, ,c') == ['a', 'b', 'c']\n\ndef test_parse_list_header_strips_whitespace_and_tabs():\n    assert parse_list_header('  a \\t, \\t b  ') == ['a', 'b']\n\ndef test_parse_list_header_empty_string():\n    assert parse_list_header('') == []\n\ndef test_parse_list_header_only_commas():\n    assert parse_list_header(',,,,') == []\n\ndef test_parse_list_header_unclosed_quote_returns_empty():\n    assert parse_list_header('a, \"unclosed, b') == []\n\ndef test_parse_list_header_escaped_quote():\n    assert parse_list_header('\"a\\\\\"b\"') == ['a\"b']\n\ndef test_parse_list_header_partial_quote_kept():\n    result = parse_list_header('foo\"bar baz\"')\n    assert result == ['foo\"bar baz\"']\n\ndef test_parse_list_header_comma_inside_quotes():\n    assert parse_list_header('\"a,b\", c') == ['a,b', 'c']\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      521,
+      346
+    ],
+    "synthTimeS": 5.953
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_normalize_list_header_items', '_split_list_header_items'] extracted cleanly; entry decisionNodes 8->1, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

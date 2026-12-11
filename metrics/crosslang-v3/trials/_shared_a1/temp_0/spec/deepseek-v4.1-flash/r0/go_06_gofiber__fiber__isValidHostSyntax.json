@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nconst maxLabelLength = 63\n\ntype hostCharKind int\n\nconst (\n\thostCharInvalid hostCharKind = iota\n\thostCharDot\n\thostCharHyphen\n\thostCharAlnum\n)\n\nfunc classifyHostChar(ch byte) hostCharKind {\n\tswitch {\n\tcase ch == '.':\n\t\treturn hostCharDot\n\tcase ch == '-':\n\t\treturn hostCharHyphen\n\tcase ch >= 'a' && ch <= 'z':\n\t\treturn hostCharAlnum\n\tcase ch >= '0' && ch <= '9':\n\t\treturn hostCharAlnum\n\tdefault:\n\t\treturn hostCharInvalid\n\t}\n}\n\nfunc isValidHostSyntax(host string) bool {\n\tif host == \"\" {\n\t\treturn false\n\t}\n\n\tlabelLen := 0\n\tfor i := 0; i < len(host); i++ {\n\t\tch := host[i]\n\n\t\tswitch classifyHostChar(ch) {\n\t\tcase hostCharDot:\n\t\t\tif labelLen == 0 || host[i-1] == '-' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tlabelLen = 0\n\t\t\tcontinue\n\t\tcase hostCharHyphen:\n\t\t\tif labelLen == 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\tcase hostCharAlnum:\n\t\tdefault:\n\t\t\treturn false\n\t\t}\n\n\t\tlabelLen++\n\t\tif labelLen > maxLabelLength {\n\t\t\treturn false\n\t\t}\n\t}\n\n\treturn labelLen != 0 && host[len(host)-1] != '-'\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 157,
+  "completionTokens": 408,
+  "agentEditS": 2.7678
+}

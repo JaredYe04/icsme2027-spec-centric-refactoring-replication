@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function startsWithPrimitive(input: string): boolean {\n  if (input.length === 0) return false;\n  const ch: string = input[0]!;\n  if (ch === '\"') return true;\n  if ((ch >= \"0\" && ch <= \"9\") || ch === \"-\") return true;\n  if (\n    input.startsWith(\"true\") ||\n    input.startsWith(\"false\") ||\n    input.startsWith(\"null\")\n  )\n    return true;\n  if (\n    \"true\".startsWith(input) ||\n    \"false\".startsWith(input) ||\n    (\"null\".startsWith(input) && input.length >= 2)\n  )\n    return true;\n  const lower: string = input.toLowerCase();\n  const BOOLEAN_STRINGS: ReadonlySet<string> = new Set([\n    \"yes\",\n    \"y\",\n    \"on\",\n    \"no\",\n    \"off\",\n  ]);\n  if (BOOLEAN_STRINGS.has(lower)) return true;\n  return false;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 599,
+  "completionTokens": 274,
+  "agentEditS": 18.3711
+}

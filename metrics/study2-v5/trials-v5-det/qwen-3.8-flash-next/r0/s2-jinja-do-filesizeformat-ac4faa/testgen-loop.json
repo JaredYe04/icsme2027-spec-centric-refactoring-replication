@@ -1,0 +1,81 @@
+{
+  "task": "s2-jinja-do-filesizeformat-ac4faa",
+  "repo": "pallets/jinja",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 12 to entry=9 (total=11).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3844.0,
+    "checkS": 3.583,
+    "agentEditS": 7.633,
+    "totalS": 15.06
+  },
+  "tokens": {
+    "prompt": 3656,
+    "completion": 1893,
+    "total": 5549
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom jinja2.filters import do_filesizeformat\n\ndef test_one_byte_exact():\n    assert do_filesizeformat(1) == '1 Byte'\n    assert do_filesizeformat(1.0) == '1 Byte'\n\ndef test_zero_bytes():\n    assert do_filesizeformat(0) == '0 Bytes'\n\ndef test_small_value_below_base():\n    assert do_filesizeformat(100) == '100 Bytes'\n    assert do_filesizeformat(999) == '999 Bytes'\n\ndef test_binary_base_boundary():\n    assert do_filesizeformat(1024, binary=True) == '1.0 KiB'\n\ndef test_decimal_base_boundary():\n    assert do_filesizeformat(1000) == '1.0 kB'\n\ndef test_megabyte_range():\n    assert do_filesizeformat(1500) == '1.5 kB'\n    assert do_filesizeformat(1500000) == '1.5 MB'\n\ndef test_gigabyte_range():\n    assert do_filesizeformat(1500000000) == '1.5 GB'\n\ndef test_terabyte_range():\n    assert do_filesizeformat(1500000000000) == '1.5 TB'\n\ndef test_binary_prefixes():\n    assert do_filesizeformat(1024, binary=True) == '1.0 KiB'\n    assert do_filesizeformat(1048576, binary=True) == '1.0 MiB'\n    assert do_filesizeformat(1073741824, binary=True) == '1.0 GiB'\n\ndef test_extremely_large_value():\n    result = do_filesizeformat(1024 ** 8)\n    assert 'YB' in result\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      541,
+      426
+    ],
+    "synthTimeS": 3.844
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 12 to entry=9 (total=11).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 12 to entry=9 (total=11).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

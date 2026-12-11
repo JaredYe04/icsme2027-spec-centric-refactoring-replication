@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-encode-79aa78",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 59.09,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_prepare_encode_input'] extracted cleanly; entry decisionNodes 15->9, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4078.0,
+    "checkS": 1.622,
+    "agentEditS": 6.497,
+    "totalS": 12.196
+  },
+  "tokens": {
+    "prompt": 4459,
+    "completion": 1565,
+    "total": 6024
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nimport warnings\nfrom idna.core import encode, IDNAError\n\ndef test_encode_simple_ascii():\n    result = encode('example')\n    assert result == b'example'\n\ndef test_encode_multiple_labels():\n    result = encode('www.example.com')\n    assert result == b'www.example.com'\n\ndef test_encode_trailing_dot():\n    result = encode('example.com.')\n    assert result == b'example.com.'\n\ndef test_encode_bytes_input():\n    result = encode(b'example')\n    assert result == b'example'\n\ndef test_encode_non_ascii_bytes_raises():\n    with pytest.raises(IDNAError):\n        encode(b'\\xff\\xfe')\n\ndef test_encode_empty_string_raises():\n    with pytest.raises(IDNAError):\n        encode('')\n\ndef test_encode_unicode_label():\n    result = encode('münchen')\n    assert result == b'xn--mnchen-3ya'\n\ndef test_encode_domain_too_long_input():\n    long_input = 'a' * 10000\n    with pytest.raises(IDNAError):\n        encode(long_input)\n\ndef test_encode_transitional_warns():\n    with warnings.catch_warnings(record=True) as w:\n        warnings.simplefilter('always')\n        encode('example', transitional=True)\n        assert len(w) == 1\n        assert issubclass(w[0].category, DeprecationWarning)\n\ndef test_encode_idempotent_ascii():\n    original = b'example.com'\n    result = encode(original)\n    assert result == original\n\ndef test_encode_empty_label_raises():\n    with pytest.raises(IDNAError):\n        encode('example..com')\n\ndef test_encode_bytearray_input():\n    result = encode(bytearray(b'example'))\n    assert result == b'example'\n\ndef test_encode_non_str_bytes_type_raises():\n    with pytest.raises(IDNAError):\n        encode(12345)\n",
+    "generatedCount": 14,
+    "keptCount": 13,
+    "tokens": [
+      934,
+      550
+    ],
+    "synthTimeS": 4.078
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_prepare_encode_input'] extracted cleanly; entry decisionNodes 15->9, combined=15.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

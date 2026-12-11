@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/werkzeug/http.py\", \"symbol\": \"_prepare_cookie_value\", \"action\": \"replace\", \"code\": \"def _prepare_cookie_value(value: str) -> str:\\n    if not _cookie_no_quote_re.fullmatch(value):\\n        # Work with bytes here, since a UTF-8 character could be multiple bytes.\\n        value = _cookie_slash_re.sub(\\n            lambda m: _cookie_slash_map[m.group()], value.encode()\\n        ).decode(\\\"ascii\\\")\\n        value = f'\\\"{value}\\\"'\\n\\n    return value\"}, {\"path\": \"src/werkzeug/http.py\", \"symbol\": \"_prepare_cookie_domain\", \"action\": \"replace\", \"code\": \"def _prepare_cookie_domain(domain: str | None) -> str | None:\\n    if domain:\\n        domain = domain.partition(\\\":\\\")[0].lstrip(\\\".\\\").encode(\\\"idna\\\").decode(\\\"ascii\\\")\\n    return domain\"}]}",
+  "promptTokens": 180,
+  "completionTokens": 236,
+  "latencyS": 1.719
+}

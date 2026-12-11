@@ -1,0 +1,53 @@
+{
+  "task": "go_15_caddyserver__caddy__lowerExceptPlaceholders",
+  "language": "go",
+  "group": "go",
+  "repo": "caddyserver__caddy",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 168.74,
+    "inputSynthMs": 61.43,
+    "checkS": 3.635,
+    "agentEditS": 7.449,
+    "totalS": 11.314
+  },
+  "tokens": {
+    "prompt": 89,
+    "completion": 548,
+    "total": 637
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

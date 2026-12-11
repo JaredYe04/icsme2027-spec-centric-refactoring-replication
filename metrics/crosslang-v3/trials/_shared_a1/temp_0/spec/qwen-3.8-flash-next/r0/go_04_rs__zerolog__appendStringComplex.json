@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"unicode/utf8\"\n)\n\nconst hexCharacters = \"0123456789abcdef\"\n\nvar noEscapeTable = [256]bool{}\n\nfunc appendStringComplex(dst []byte, s string, i int) []byte {\n\tstart := 0\n\tfor i < len(s) {\n\t\tb := s[i]\n\n\t\tif b >= utf8.RuneSelf {\n\t\t\tr, size := utf8.DecodeRuneInString(s[i:])\n\t\t\tif r == utf8.RuneError && size == 1 {\n\t\t\t\tif start < i {\n\t\t\t\t\tdst = append(dst, s[start:i]...)\n\t\t\t\t}\n\t\t\t\tdst = append(dst, `\\ufffd`...)\n\t\t\t\ti += size\n\t\t\t\tstart = i\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\ti += size\n\t\t\tcontinue\n\t\t}\n\n\t\tif noEscapeTable[b] {\n\t\t\ti++\n\t\t\tcontinue\n\t\t}\n\n\t\tif start < i {\n\t\t\tdst = append(dst, s[start:i]...)\n\t\t}\n\n\t\tswitch b {\n\t\tcase '\"', '\\\\':\n\t\t\tdst = append(dst, '\\\\', b)\n\t\tcase '\\b':\n\t\t\tdst = append(dst, '\\\\', 'b')\n\t\tcase '\\f':\n\t\t\tdst = append(dst, '\\\\', 'f')\n\t\tcase '\\n':\n\t\t\tdst = append(dst, '\\\\', 'n')\n\t\tcase '\\r':\n\t\t\tdst = append(dst, '\\\\', 'r')\n\t\tcase '\\t':\n\t\t\tdst = append(dst, '\\\\', 't')\n\t\tdefault:\n\t\t\tdst = append(dst, '\\\\', 'u', '0', '0', hexCharacters[b>>4], hexCharacters[b&0xF])\n\t\t}\n\n\t\ti++\n\t\tstart = i\n\t}\n\n\tif start < len(s) {\n\t\tdst = append(dst, s[start:]...)\n\t}\n\n\treturn dst\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 126,
+  "completionTokens": 547,
+  "agentEditS": 6.1773
+}

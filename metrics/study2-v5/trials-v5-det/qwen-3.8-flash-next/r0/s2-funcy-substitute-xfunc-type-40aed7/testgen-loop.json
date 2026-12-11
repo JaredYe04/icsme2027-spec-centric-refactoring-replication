@@ -1,0 +1,71 @@
+{
+  "task": "s2-funcy-substitute-xfunc-type-40aed7",
+  "repo": "Suor/funcy",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 12 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6157.0,
+    "checkS": 2.094,
+    "agentEditS": 3.89,
+    "totalS": 12.141
+  },
+  "tokens": {
+    "prompt": 2279,
+    "completion": 1761,
+    "total": 4040
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom unittest.mock import patch\n\ndef _make_call_args():\n    \"\"\"Helper to create standard test arguments.\"\"\"\n    pass\n\ndef test_callable_variant_returns_unchanged():\n    \"\"\"Callable variant should return the type string unchanged (no substitution).\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('Callable[[A], B]', 'Callable', 'A', 'B', False)\n    assert result == 'Callable[[A], B]'\n\ndef test_callable_variant_ignores_b_var_none():\n    \"\"\"Callable variant should return unchanged even when b_var is None.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('Callable[[A], B]', 'Callable', 'A', None, False)\n    assert result == 'Callable[[A], B]'\n\ndef test_none_variant_no_b_var_returns_unchanged():\n    \"\"\"None variant with b_var=None should return the string unchanged.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('list[A]', 'None', 'A', None, False)\n    assert result == 'list[A]'\n\ndef test_mapping_variant_returns_unchanged():\n    \"\"\"Mapping variant should return type string unchanged.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('Mapping[A, B]', 'Mapping', 'A', 'B', False)\n    assert result == 'Mapping[A, B]'\n\ndef test_mapping_variant_ignores_b_var_none():\n    \"\"\"Mapping variant returns unchanged even when b_var is None.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('Mapping[A, B]', 'Mapping', 'A', None, False)\n    assert result == 'Mapping[A, B]'\n\ndef test_default_variant_returns_unchanged():\n    \"\"\"An unrecognized variant should fall through and return unchanged.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('list[A]', 'Unknown', 'A', 'B', False)\n    assert result == 'list[A]'\n\ndef test_int_variant_substitutes_a_with_sequence_t():\n    \"\"\"int variant replaces a_var with 'Sequence[_T]'.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('str[A]', 'int', 'A', 'B', False)\n    assert 'Sequence[_T]' in result\n\ndef test_int_variant_substitutes_b_var():\n    \"\"\"int variant replaces b_var with '_T' when b_var is provided.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('tuple[A, B]', 'int', 'A', 'B', False)\n    assert 'Sequence[_T]' in result\n    assert '_T' in result\n\ndef test_slice_variant_substitutes_both_vars():\n    \"\"\"slice variant replaces both a_var and b_var with 'Sequence[_T]'.\"\"\"\n    from translate_pyih import substitute_xfunc_type\n    result = substitute_xfunc_type('tuple[A, B]', 'slice', 'A', 'B', False)\n    assert 'Sequence[_T]' in result\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      635,
+      1046
+    ],
+    "synthTimeS": 6.157
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 12 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

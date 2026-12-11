@@ -1,0 +1,91 @@
+{
+  "task": "s2-pydash-truncate-4b2331",
+  "repo": "dgilland/pydash",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 3->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 16.85,
+    "inputSynthMs": 0.0,
+    "checkS": 19.239,
+    "agentEditS": 29.101,
+    "totalS": 48.357
+  },
+  "tokens": {
+    "prompt": 7295,
+    "completion": 2075,
+    "total": 9370
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Decision logic dropped excessively (before=8, after_combined=1, need >= 6); preserve full conditional logic while flattening.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 3->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 3->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 3->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

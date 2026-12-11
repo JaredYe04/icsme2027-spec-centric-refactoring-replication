@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc isCanonicalName(name []byte) bool {\n\tif len(name) == 0 {\n\t\treturn true\n\t}\n\n\tif name[0] >= 'a' && name[0] <= 'z' {\n\t\treturn false\n\t}\n\n\tupper := name[0] == '-'\n\n\tfor i := 1; i < len(name); i++ {\n\t\tc := name[i]\n\n\t\tif upper {\n\t\t\tif c >= 'a' && c <= 'z' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t} else {\n\t\t\tif c >= 'A' && c <= 'Z' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\n\t\tupper = c == '-'\n\t}\n\n\treturn true\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 58,
+  "completionTokens": 201,
+  "agentEditS": 2.4255
+}

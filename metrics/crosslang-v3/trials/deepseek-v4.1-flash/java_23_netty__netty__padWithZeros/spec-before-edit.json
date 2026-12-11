@@ -1,0 +1,53 @@
+{
+  "task": "java_23_netty__netty__padWithZeros",
+  "language": "java",
+  "group": "java",
+  "repo": "netty__netty",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 1200.38,
+    "inputSynthMs": 0.0,
+    "checkS": 1.868,
+    "agentEditS": 6.835,
+    "totalS": 9.903
+  },
+  "tokens": {
+    "prompt": 166,
+    "completion": 234,
+    "total": 400
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

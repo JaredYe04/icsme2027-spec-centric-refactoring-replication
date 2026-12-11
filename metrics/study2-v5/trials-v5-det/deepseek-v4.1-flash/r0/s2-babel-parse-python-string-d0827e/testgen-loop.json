@@ -1,0 +1,71 @@
+{
+  "task": "s2-babel-parse-python-string-d0827e",
+  "repo": "python-babel/babel",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 70.0,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9281.0,
+    "checkS": 0.892,
+    "agentEditS": 1.587,
+    "totalS": 11.761
+  },
+  "tokens": {
+    "prompt": 1676,
+    "completion": 738,
+    "total": 2414
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import ast\nimport pytest\nfrom babel.messages.extract import _parse_python_string\n\ndef test_parse_python_string_simple_string():\n    assert _parse_python_string(\"'hello'\", 'utf-8', 0) == 'hello'\n\ndef test_parse_python_string_double_quotes_and_escapes():\n    assert _parse_python_string('\"line\\\\nbreak\"', 'utf-8', 0) == 'line\\nbreak'\n\ndef test_parse_python_string_bytes_returns_none():\n    assert _parse_python_string(\"b'bytes value'\", 'utf-8', 0) is None\n\ndef test_parse_python_string_dynamic_fstring_returns_none():\n    assert _parse_python_string(\"f'hello {name}'\", 'utf-8', 0) is None\n\ndef test_parse_python_string_constant_fstring_joined():\n    assert _parse_python_string(\"f'hello world'\", 'utf-8', 0) == 'hello world'\n\ndef test_parse_python_string_non_constant_expression_returns_none():\n    assert _parse_python_string('1 + 2', 'utf-8', 0) is None\n\ndef test_parse_python_string_empty_string():\n    assert _parse_python_string(\"''\", 'utf-8', 0) == ''\n\ndef test_parse_python_string_numeric_constant_returns_value():\n    assert _parse_python_string('42', 'utf-8', 0) == 42\n\ndef test_parse_python_string_concatenated_literals():\n    assert _parse_python_string(\"'foo' 'bar'\", 'utf-8', 0) == 'foobar'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      426,
+      421
+    ],
+    "synthTimeS": 9.281
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

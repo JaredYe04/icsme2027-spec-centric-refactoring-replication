@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"insert_before\", \"code\": \"    def _carbon_keyword_score(self, text):\\n        \\\"\\\"\\\"Dispatch-table-based keyword scoring for Carbon language detection.\\\"\\\"\\\"\\n        table = {\\n            'forall': 0.1,\\n            'type': 0.1,\\n            'Self': 0.1,\\n            'observe': 0.1,\\n            'package': 0.1,\\n            'library': 0.1,\\n            'choice': 0.1,\\n            'addr': 0.1,\\n            'constraint': 0.1,\\n            'impl': 0.1,\\n        }\\n        result = 0\\n        for keyword, score in table.items():\\n            if keyword in text:\\n                result += score\\n        return result\"}, {\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(text):\\n        return self._carbon_keyword_score(text)\"}]}",
+  "promptTokens": 1074,
+  "completionTokens": 261,
+  "latencyS": 1.718
+}

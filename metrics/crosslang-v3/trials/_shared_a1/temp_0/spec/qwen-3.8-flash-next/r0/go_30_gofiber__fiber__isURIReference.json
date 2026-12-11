@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n\t\"net/url\"\n)\n\nconst uriChars = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%\"\n\nfunc isURIReference(s string) bool {\n\tfor i := range len(s) {\n\t\tif strings.IndexByte(uriChars, s[i]) < 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\n\tif _, err := url.PathUnescape(s); err != nil {\n\t\treturn false\n\t}\n\tu, err := url.Parse(s)\n\tif err != nil || u.User != nil {\n\t\treturn false\n\t}\n\n\thasUserPrefix := strings.HasPrefix(s, \"//\")\n\tisScheme := u.Scheme == \"http\" || u.Scheme == \"https\"\n\n\ttype result int\n\tconst (\n\t\tresultFalse   result = iota\n\t\tresultTrue\n\t\tresultDefault\n\t)\n\n\tvar outcome result\n\tswitch {\n\tcase !isScheme && !hasUserPrefix:\n\t\toutcome = resultTrue\n\tdefault:\n\t\toutcome = resultDefault\n\t}\n\n\tswitch outcome {\n\tcase resultTrue:\n\t\treturn true\n\tdefault:\n\t\treturn u.Hostname() != \"\"\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 14,
+  "completionTokens": 312,
+  "agentEditS": 3.1943
+}

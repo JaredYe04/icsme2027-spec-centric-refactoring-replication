@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\nfrom typing import Any, Callable\n\n\ndef _string_to_value(value: Any) -> Any:\n    if value is None:\n        return \"\"\n\n    def _to_int(v: Any) -> Any:\n        converted = int(v)\n        return converted\n\n    def _to_float(v: Any) -> Any:\n        converted = float(v)\n        if converted == float(v):\n            return converted\n        raise ValueError\n\n    _CONVERSIONS: tuple[Callable[[Any], Any], ...] = (_to_int, _to_float)\n    for conversion in _CONVERSIONS:\n        try:\n            return conversion(value)\n        except (TypeError, ValueError):\n            pass\n\n    lowered = value.lower()\n    _BOOL_LOOKUP: dict[str, bool] = {\n        \"false\": False,\n        \"no\": False,\n        \"off\": False,\n        \"true\": True,\n        \"yes\": True,\n        \"on\": True,\n    }\n    if lowered in _BOOL_LOOKUP:\n        return _BOOL_LOOKUP[lowered]\n    return value\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 375,
+  "completionTokens": 273,
+  "agentEditS": 25.721
+}

@@ -1,0 +1,71 @@
+{
+  "task": "attrs-default-if-none-passthrough",
+  "repo": "python-attrs/attrs",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7719.0,
+    "checkS": 6.502,
+    "agentEditS": 13.339,
+    "totalS": 27.56
+  },
+  "tokens": {
+    "prompt": 1915,
+    "completion": 1078,
+    "total": 2993
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom attr.converters import default_if_none\nfrom attr import Factory\n\ndef test_default_used_for_none():\n    conv = default_if_none(default=42)\n    assert conv(None) == 42\n\ndef test_default_passthrough_non_none():\n    conv = default_if_none(default=42)\n    assert conv(0) == 0\n    assert conv('x') == 'x'\n    assert conv(False) is False\n\ndef test_factory_used_for_none():\n    conv = default_if_none(factory=list)\n    result = conv(None)\n    assert result == []\n    assert conv(None) is not result\n\ndef test_factory_passthrough_non_none():\n    conv = default_if_none(factory=list)\n    marker = object()\n    assert conv(marker) is marker\n\ndef test_neither_default_nor_factory_raises():\n    with pytest.raises(TypeError, match='Must pass either'):\n        default_if_none()\n\ndef test_both_default_and_factory_raises():\n    with pytest.raises(TypeError, match='not both'):\n        default_if_none(default=1, factory=lambda: 2)\n\ndef test_factory_instance_takes_self_raises():\n    with pytest.raises(ValueError, match='takes_self'):\n        default_if_none(default=Factory(lambda self: 1, takes_self=True))\n\ndef test_factory_instance_without_takes_self():\n    conv = default_if_none(default=Factory(list))\n    assert conv(None) == []\n\ndef test_default_none_value_explicitly():\n    conv = default_if_none(default=None)\n    assert conv(None) is None\n    assert conv(5) == 5\n\ndef test_factory_returning_none():\n    conv = default_if_none(factory=lambda: None)\n    assert conv(None) is None\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      558,
+      412
+    ],
+    "synthTimeS": 7.719
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

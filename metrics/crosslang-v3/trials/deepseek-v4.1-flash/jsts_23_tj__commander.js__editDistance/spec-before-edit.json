@@ -1,0 +1,63 @@
+{
+  "task": "jsts_23_tj__commander.js__editDistance",
+  "language": "javascript",
+  "group": "jsts",
+  "repo": "tj__commander.js",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 821.83,
+    "inputSynthMs": 0.0,
+    "checkS": 1.779,
+    "agentEditS": 25.429,
+    "totalS": 28.029
+  },
+  "tokens": {
+    "prompt": 1164,
+    "completion": 960,
+    "total": 2124
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=7, after=7; stmts before=17, after=18)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

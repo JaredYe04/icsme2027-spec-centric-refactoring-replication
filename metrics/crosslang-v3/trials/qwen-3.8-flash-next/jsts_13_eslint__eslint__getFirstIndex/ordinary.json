@@ -1,0 +1,83 @@
+{
+  "task": "jsts_13_eslint__eslint__getFirstIndex",
+  "language": "javascript",
+  "group": "jsts",
+  "repo": "eslint__eslint",
+  "origin": "oss-src",
+  "refactorKind": "guard_clauses",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "ordinary",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": false,
+    "evalAgrees": false,
+    "evalMismatches": 1,
+    "answerCheck": "changed"
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 0.0,
+    "checkS": 6.857,
+    "agentEditS": 17.046,
+    "totalS": 23.903
+  },
+  "tokens": {
+    "prompt": 2236,
+    "completion": 1147,
+    "total": 3383
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "noop_edit",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "ifNestingDepth did not decrease (before=2, after=2)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

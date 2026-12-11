@@ -1,0 +1,81 @@
+{
+  "task": "s2-jinja-urlize-d149b9",
+  "repo": "pallets/jinja",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 53.12,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_urlize_link_word'] extracted cleanly; entry decisionNodes 17->10, combined=17.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6062.0,
+    "checkS": 2.595,
+    "agentEditS": 13.777,
+    "totalS": 22.433
+  },
+  "tokens": {
+    "prompt": 3376,
+    "completion": 3882,
+    "total": 7258
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom jinja2.utils import urlize\n\ndef test_basic_http_url():\n    result = urlize('Visit http://example.com today')\n    assert '<a href=\"http://example.com\">' in result\n\ndef test_basic_https_url():\n    result = urlize('Visit https://example.com today')\n    assert '<a href=\"https://example.com\">' in result\n\ndef test_www_url_gets_https_prefix():\n    result = urlize('Visit www.example.com today')\n    assert '<a href=\"https://www.example.com\">' in result\n\ndef test_trim_url_limit():\n    long_url = 'http://example.com/very/long/path/that/exceeds/limit'\n    result = urlize(long_url, trim_url_limit=20)\n    assert '...' in result\n    assert '<a href=\"http://example.com/very/long/path/that/exceeds/limit\">' in result\n\ndef test_trim_url_limit_no_trimming():\n    short_url = 'http://a.com'\n    result = urlize(short_url, trim_url_limit=100)\n    assert '<a href=\"http://a.com\">http://a.com</a>' in result\n\ndef test_email_detection():\n    result = urlize('Contact user@example.com now')\n    assert '<a href=\"mailto:user@example.com\">user@example.com</a>' in result\n\ndef test_mailto_scheme():\n    result = urlize('Contact mailto:user@example.com now')\n    assert '<a href=\"mailto:user@example.com\">user@example.com</a>' in result\n\ndef test_rel_and_target_attributes():\n    result = urlize('http://example.com', rel='nofollow', target='_blank')\n    assert 'rel=\"nofollow\"' in result\n    assert 'target=\"_blank\"' in result\n\ndef test_trailing_punctuation_excluded_from_url():\n    result = urlize('Visit http://example.com.')\n    assert 'href=\"http://example.com\"' in result\n    assert '.' in result\n\ndef test_extra_schemes():\n    result = urlize('ftp://files.example.com/data', extra_schemes=['ftp://'])\n    assert '<a href=\"ftp://files.example.com/data\"' in result\n\ndef test_empty_string():\n    result = urlize('')\n    assert result == ''\n\ndef test_no_url_text_unchanged():\n    result = urlize('Hello world, no links here')\n    assert result == 'Hello world, no links here'\n\ndef test_html_escaping():\n    result = urlize(\"Check <script>alert('xss')</script> http://example.com\")\n    assert '<script>' not in result\n    assert '&lt;script&gt;' in result\n    assert '<a href=\"http://example.com\">' in result\n\ndef test_trailing_comma_excluded():\n    result = urlize('See http://example.com, ok')\n    assert 'href=\"http://example.com\"' in result\n    assert ',' in result\n\ndef test_no_trim_when_limit_none():\n    url = 'http://example.com/a-very-long-url-path'\n    result = urlize(url, trim_url_limit=None)\n    assert f'>{url}</a>' in result\n\ndef test_rel_not_set_when_none():\n    result = urlize('http://example.com')\n    assert 'rel=' not in result\n\ndef test_target_not_set_when_none():\n    result = urlize('http://example.com')\n    assert 'target=' not in result\n\ndef test_leading_parenthesis_handled():\n    result = urlize('(http://example.com) end')\n    assert 'http://example.com' in result\n    assert '(' in result\n",
+    "generatedCount": 18,
+    "keptCount": 18,
+    "tokens": [
+      1309,
+      795
+    ],
+    "synthTimeS": 6.062
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_is_email_middle'] are trivial (max decisionNodes=0; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_urlize_link_word'] extracted cleanly; entry decisionNodes 17->10, combined=17.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

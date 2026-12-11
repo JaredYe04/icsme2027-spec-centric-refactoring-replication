@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"bytes\"\n)\n\nfunc findMultilineBasicStringEnd(b []byte, i int) int {\n\tfor {\n\t\tj := bytes.IndexAny(b[i:], \"\\\"\\\\\")\n\t\tif j < 0 {\n\t\t\treturn -1\n\t\t}\n\t\ti += j\n\n\t\tif b[i] == '\\\\' {\n\t\t\ti += 2\n\t\t\tif i > len(b) {\n\t\t\t\treturn -1\n\t\t\t}\n\t\t\tcontinue\n\t\t}\n\n\t\tj = i\n\t\tfor j < len(b) && b[j] == '\"' {\n\t\t\tj++\n\t\t}\n\t\tif j-i >= 3 {\n\t\t\treturn i\n\t\t}\n\t\ti = j\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 223,
+  "completionTokens": 206,
+  "agentEditS": 3.589
+}

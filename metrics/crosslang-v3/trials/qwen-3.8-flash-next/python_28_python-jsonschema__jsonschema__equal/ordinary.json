@@ -1,0 +1,63 @@
+{
+  "task": "python_28_python-jsonschema__jsonschema__equal",
+  "language": "python",
+  "group": "python",
+  "repo": "python-jsonschema__jsonschema",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "ordinary",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "ok",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 0.0,
+    "checkS": 2.111,
+    "agentEditS": 17.382,
+    "totalS": 19.492
+  },
+  "tokens": {
+    "prompt": 1506,
+    "completion": 1307,
+    "total": 2813
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "conditional branches not consolidated (ifCount before=4, after=5)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "ok",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

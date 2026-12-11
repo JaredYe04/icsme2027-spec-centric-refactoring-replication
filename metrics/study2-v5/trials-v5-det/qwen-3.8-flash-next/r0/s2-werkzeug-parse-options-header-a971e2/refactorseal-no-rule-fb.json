@@ -1,0 +1,61 @@
+{
+  "task": "s2-werkzeug-parse-options-header-a971e2",
+  "repo": "pallets/werkzeug",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 95.24,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal-no-rule-fb",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": true,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->1, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": false,
+    "devPytestSilentRegression": true,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 21.93,
+    "inputSynthMs": 4921.26,
+    "checkS": 13.829,
+    "agentEditS": 13.959,
+    "totalS": 32.731
+  },
+  "tokens": {
+    "prompt": 3334,
+    "completion": 1727,
+    "total": 5061
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->1, if 3->1).",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

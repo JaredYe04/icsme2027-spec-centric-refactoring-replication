@@ -1,0 +1,91 @@
+{
+  "task": "dateutil-relativedelta-negative-microsecond-carry",
+  "repo": "dateutil/dateutil",
+  "category": "consolidate_dispatch",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 91.67,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7844.0,
+    "checkS": 3.812,
+    "agentEditS": 20.514,
+    "totalS": 32.17
+  },
+  "tokens": {
+    "prompt": 7314,
+    "completion": 1374,
+    "total": 8688
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom dateutil.relativedelta import relativedelta\n\ndef test_fix_microseconds_positive_overflow():\n    rd = relativedelta(microseconds=2500000)\n    assert rd.microseconds == 500000\n    assert rd.seconds == 2\n\ndef test_fix_microseconds_negative_overflow():\n    rd = relativedelta(microseconds=-2500000)\n    assert rd.microseconds == -500000\n    assert rd.seconds == -2\n\ndef test_fix_seconds_overflow():\n    rd = relativedelta(seconds=125)\n    assert rd.seconds == 5\n    assert rd.minutes == 2\n\ndef test_fix_minutes_overflow():\n    rd = relativedelta(minutes=130)\n    assert rd.minutes == 10\n    assert rd.hours == 2\n\ndef test_fix_hours_overflow():\n    rd = relativedelta(hours=50)\n    assert rd.hours == 2\n    assert rd.days == 2\n\ndef test_fix_months_overflow():\n    rd = relativedelta(months=14)\n    assert rd.months == 2\n    assert rd.years == 1\n\ndef test_fix_months_negative_overflow():\n    rd = relativedelta(months=-14)\n    assert rd.months == -2\n    assert rd.years == -1\n\ndef test_fix_has_time_when_absolute_set():\n    rd = relativedelta(hours=1)\n    assert rd._has_time == 1\n\ndef test_fix_has_time_when_relative_seconds_set():\n    rd = relativedelta(seconds=30)\n    assert rd._has_time == 1\n\ndef test_fix_no_time_when_only_days_and_years():\n    rd = relativedelta(days=3, years=2)\n    assert rd._has_time == 0\n    assert rd.days == 3\n    assert rd.years == 2\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      559,
+      434
+    ],
+    "synthTimeS": 7.844
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=2).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=2).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

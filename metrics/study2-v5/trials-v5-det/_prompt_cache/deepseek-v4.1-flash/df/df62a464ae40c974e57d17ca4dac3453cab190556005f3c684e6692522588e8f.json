@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/attr/_make.py\", \"symbol\": \"_determine_attrs_eq_order\", \"action\": \"replace\", \"code\": \"def _determine_attrs_eq_order(cmp, eq, order, default_eq):\\n    \\\"\\\"\\\"\\n    Validate the combination of *cmp*, *eq*, and *order*. Derive the effective\\n    values of eq and order.  If *eq* is None, set it to *default_eq*.\\n    \\\"\\\"\\\"\\n    for handler in _ATTRS_EQ_ORDER_HANDLERS:\\n        result = handler(cmp, eq, order, default_eq)\\n        if result is not None:\\n            return result\\n\\n    return _resolve_eq_order(eq, order, default_eq)\\n\"}]}",
+  "promptTokens": 1829,
+  "completionTokens": 177,
+  "latencyS": 9.578
+}

@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"boltons/strutils.py\", \"symbol\": \"pluralize\", \"action\": \"replace\", \"code\": \"def pluralize(word):\\n    \\\"\\\"\\\"Semi-intelligently converts an English *word* from singular form to\\n    plural, preserving case pattern.\\n\\n    >>> pluralize('friend')\\n    'friends'\\n    >>> pluralize('enemy')\\n    'enemies'\\n    >>> pluralize('Sheep')\\n    'Sheep'\\n    \\\"\\\"\\\"\\n    orig_word, word = word, word.strip().lower()\\n    if not word or word in _IRR_P2S:\\n        return orig_word\\n    irr_plural = _IRR_S2P.get(word)\\n    if irr_plural:\\n        plural = irr_plural\\n    else:\\n        rule = _select_plural_rule(word)\\n        plural = rule(word)\\n    return _match_case(orig_word, plural)\\n\"}]}\n```",
+  "promptTokens": 3638,
+  "completionTokens": 215,
+  "latencyS": 1.813
+}

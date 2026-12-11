@@ -1,0 +1,71 @@
+{
+  "task": "click-wrap-text-hyphens",
+  "repo": "pallets/click",
+  "category": "extract_decision_helper",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 6.25,
+  "coverageBin": "<50%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_parse_text_paragraphs', '_flush'] extracted cleanly; entry decisionNodes 6->3, combined=8.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4250.0,
+    "checkS": 4.261,
+    "agentEditS": 5.132,
+    "totalS": 13.643
+  },
+  "tokens": {
+    "prompt": 2231,
+    "completion": 1639,
+    "total": 3870
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.formatting import wrap_text\n\ndef test_wrap_text_empty_string():\n    result = wrap_text('')\n    assert result == ''\n\ndef test_wrap_text_single_word_exceeding_width():\n    result = wrap_text('supercalifragilisticexpialidocious', width=10)\n    assert result == 'supercalifragilisticexpialidocious'\n\ndef test_wrap_text_respects_width():\n    text = 'hello world foo bar baz'\n    result = wrap_text(text, width=11)\n    lines = result.splitlines()\n    for line in lines:\n        assert len(line) <= 11\n    assert ' '.join(lines) == text\n\ndef test_wrap_text_initial_indent():\n    text = 'hello world'\n    result = wrap_text(text, width=10, initial_indent='  ')\n    lines = result.splitlines()\n    assert lines[0].startswith('  ')\n\ndef test_wrap_text_subsequent_indent():\n    text = 'aaa bbb ccc ddd'\n    result = wrap_text(text, width=7, subsequent_indent='    ')\n    lines = result.splitlines()\n    assert len(lines) > 1\n    for line in lines[1:]:\n        assert line.startswith('    ')\n\ndef test_wrap_text_expandtabs():\n    result = wrap_text('\\thello')\n    assert '\\t' not in result\n    assert 'hello' in result\n\ndef test_wrap_text_preserve_paragraphs_basic():\n    text = 'first paragraph\\n\\nsecond paragraph'\n    result = wrap_text(text, width=80, preserve_paragraphs=True)\n    assert '\\n\\n' in result\n    assert 'first paragraph' in result\n    assert 'second paragraph' in result\n\ndef test_wrap_text_preserve_paragraphs_with_no_rewrap_marker():\n    text = 'normal text here\\n\\n\\x08preformatted\\n  lines'\n    result = wrap_text(text, width=20, preserve_paragraphs=True)\n    assert 'preformatted' in result\n    assert 'normal text' in result or 'normal' in result\n\ndef test_wrap_text_preserve_paragraphs_indentation():\n    text = '  indented start\\n  continues here'\n    result = wrap_text(text, width=10, preserve_paragraphs=True)\n    assert '  ' in result\n\ndef test_wrap_text_does_not_break_on_hyphens():\n    text = 'well-known-function'\n    result = wrap_text(text, width=10)\n    assert 'well-known-function' in result\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      954,
+      561
+    ],
+    "synthTimeS": 4.25
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_parse_text_paragraphs', '_flush'] extracted cleanly; entry decisionNodes 6->3, combined=8.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

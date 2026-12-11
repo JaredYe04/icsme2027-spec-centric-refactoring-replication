@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\nfrom math import ceil\n\n\ndef _compute_distributed(\n    ratio: int, total_ratio: int, total_remaining: int, minimum: int\n) -> int:\n    if total_ratio > 0:\n        return max(minimum, ceil(ratio * total_remaining / total_ratio))\n    return total_remaining\n\n\ndef ratio_distribute(\n    total: int, ratios: list[int], minimums: list[int] | None = None\n) -> list[int]:\n    \"\"\"Distribute an integer total in to parts based on ratios.\n\n    Args:\n        total (int): The total to divide.\n        ratios (list[int]): A list of integer ratios.\n        minimums (list[int]): List of minimum values for each slot.\n\n    Returns:\n        list[int]: A list of integers guaranteed to sum to total.\n    \"\"\"\n    if minimums:\n        ratios = [ratio if _min else 0 for ratio, _min in zip(ratios, minimums)]\n    total_ratio = sum(ratios)\n    assert total_ratio > 0, \"Sum of ratios must be > 0\"\n\n    total_remaining = total\n    distributed_total: list[int] = []\n    append = distributed_total.append\n    if minimums is None:\n        _minimums = [0] * len(ratios)\n    else:\n        _minimums = minimums\n    for ratio, minimum in zip(ratios, _minimums):\n        distributed = _compute_distributed(ratio, total_ratio, total_remaining, minimum)\n        append(distributed)\n        total_ratio -= ratio\n        total_remaining -= distributed\n    return distributed_total\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 182,
+  "completionTokens": 406,
+  "agentEditS": 3.5793
+}

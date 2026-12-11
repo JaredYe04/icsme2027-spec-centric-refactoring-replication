@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.charset.Charset;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\n\npublic class Solution {\n\n    private static void swapHalfWords(final byte[] ret) {\n        for (int pos = 0; pos < ret.length; pos += 2) {\n            byte tmp = ret[pos];\n            ret[pos] = ret[pos + 1];\n            ret[pos + 1] = tmp;\n        }\n    }\n\n    public static byte[] long2byteArray(final long number, final int length, final boolean swapHalfWord) {\n            final byte[] ret = new byte[length];\n            int pos = 0;\n            long tmp_number;\n            if (length % 2 != 0 || length < 2) {\n                throw new UnsupportedOperationException();\n            }\n            tmp_number = number;\n            for (pos = length - 1; pos >= 0; pos--) {\n                ret[pos] = (byte) (tmp_number & 0xFF);\n                tmp_number >>= 8;\n            }\n            if (!swapHalfWord) {\n                swapHalfWords(ret);\n            }\n            return ret;\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 55,
+  "completionTokens": 298,
+  "agentEditS": 4.0445
+}

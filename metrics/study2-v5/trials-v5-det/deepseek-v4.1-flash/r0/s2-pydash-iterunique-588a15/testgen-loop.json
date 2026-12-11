@@ -1,0 +1,71 @@
+{
+  "task": "s2-pydash-iterunique-588a15",
+  "repo": "dgilland/pydash",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->3, if 4->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 17969.0,
+    "checkS": 2.824,
+    "agentEditS": 6.552,
+    "totalS": 27.345
+  },
+  "tokens": {
+    "prompt": 1311,
+    "completion": 919,
+    "total": 2230
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pydash.arrays import iterunique\n\ndef test_iterunique_none_returns_empty():\n    assert list(iterunique(None)) == []\n\ndef test_iterunique_empty_list():\n    assert list(iterunique([])) == []\n\ndef test_iterunique_hashable_default():\n    assert list(iterunique([1, 2, 1, 3, 2, 4])) == [1, 2, 3, 4]\n\ndef test_iterunique_unhashable_default():\n    result = list(iterunique([[1], [2], [1], [3]]))\n    assert result == [[1], [2], [3]]\n\ndef test_iterunique_mixed_hashable_unhashable():\n    result = list(iterunique([1, [1], 1, [1], 2]))\n    assert result == [1, [1], 2]\n\ndef test_iterunique_with_iteratee():\n    items = [{'a': 1}, {'a': 2}, {'a': 1}, {'a': 3}]\n    result = list(iterunique(items, iteratee='a'))\n    assert result == [{'a': 1}, {'a': 2}, {'a': 3}]\n\ndef test_iterunique_with_comparator():\n\n    def cmp(a, b):\n        return a.lower() == b.lower()\n    result = list(iterunique(['a', 'A', 'b', 'B', 'c'], comparator=cmp))\n    assert result == ['a', 'b', 'c']\n\ndef test_iterunique_comparator_with_iteratee():\n\n    def cmp(a, b):\n        return a == b\n    items = [{'v': 1}, {'v': 1}, {'v': 2}]\n    result = list(iterunique(items, comparator=cmp, iteratee='v'))\n    assert result == [{'v': 1}, {'v': 2}]\n\ndef test_iterunique_is_generator_lazy():\n    gen = iterunique([1, 1, 2])\n    assert next(gen) == 1\n    assert next(gen) == 2\n\ndef test_iterunique_custom_comparator_no_duplicates():\n\n    def cmp(a, b):\n        return abs(a - b) < 2\n    result = list(iterunique([1, 2, 5, 6, 10], comparator=cmp))\n    assert result == [1, 5, 10]\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      431,
+      533
+    ],
+    "synthTimeS": 17.969
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->3, if 4->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

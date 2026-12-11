@@ -1,0 +1,81 @@
+{
+  "task": "s2-pygments-carbonlexer-analyse-text-99f7a8",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 70.0,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 10 to entry=0 (total=0).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4000.0,
+    "checkS": 9.225,
+    "agentEditS": 4.878,
+    "totalS": 18.103
+  },
+  "tokens": {
+    "prompt": 3651,
+    "completion": 912,
+    "total": 4563
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from pygments.lexers.carbon import CarbonLexer\n\ndef test_empty_string():\n    assert CarbonLexer.analyse_text('') == 0\n\ndef test_no_keywords():\n    assert CarbonLexer.analyse_text('hello world foo bar') == 0\n\ndef test_single_keyword_forall():\n    assert abs(CarbonLexer.analyse_text('forall') - 0.1) < 1e-09\n\ndef test_single_keyword_type():\n    assert abs(CarbonLexer.analyse_text('type') - 0.1) < 1e-09\n\ndef test_single_keyword_Self():\n    assert abs(CarbonLexer.analyse_text('Self') - 0.1) < 1e-09\n\ndef test_single_keyword_observe():\n    assert abs(CarbonLexer.analyse_text('observe') - 0.1) < 1e-09\n\ndef test_single_keyword_package():\n    assert abs(CarbonLexer.analyse_text('package') - 0.1) < 1e-09\n\ndef test_single_keyword_addr():\n    assert abs(CarbonLexer.analyse_text('addr') - 0.1) < 1e-09\n\ndef test_all_keywords_sum():\n    text = 'forall type Self observe package library choice addr constraint impl'\n    expected = 1.0\n    assert abs(CarbonLexer.analyse_text(text) - expected) < 1e-09\n\ndef test_duplicate_keyword_counted_once():\n    text = 'forall forall forall'\n    assert abs(CarbonLexer.analyse_text(text) - 0.1) < 1e-09\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      395,
+      356
+    ],
+    "synthTimeS": 4.0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 10 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 10 to entry=0 (total=0).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "task": "packaging-letter-version-preview-alias",
+  "repo": "pypa/packaging",
+  "category": "consolidate_dispatch",
+  "origin": "historical",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3219.0,
+    "checkS": 2.518,
+    "agentEditS": 4.285,
+    "totalS": 10.022
+  },
+  "tokens": {
+    "prompt": 1776,
+    "completion": 889,
+    "total": 2665
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.version import _parse_letter_version\n\ndef test_letter_with_number():\n    result = _parse_letter_version('a', '1')\n    assert result == ('a', 1)\n\ndef test_letter_none_number_defaults_to_zero():\n    result = _parse_letter_version('a', None)\n    assert result == ('a', 0)\n\ndef test_letter_uppercase_normalized():\n    result = _parse_letter_version('ALPHA', '2')\n    assert result == ('a', 2)\n\ndef test_alpha_normalized_to_a():\n    result = _parse_letter_version('alpha', None)\n    assert result == ('a', 0)\n\ndef test_beta_normalized_to_b():\n    result = _parse_letter_version('beta', '3')\n    assert result == ('b', 3)\n\ndef test_pre_normalized_to_rc():\n    result = _parse_letter_version('pre', None)\n    assert result == ('rc', 0)\n\ndef test_preview_normalized_to_rc():\n    result = _parse_letter_version('preview', '1')\n    assert result == ('rc', 1)\n\ndef test_rev_normalized_to_post():\n    result = _parse_letter_version('rev', '4')\n    assert result == ('post', 4)\n\ndef test_r_normalized_to_post():\n    result = _parse_letter_version('r', None)\n    assert result == ('post', 0)\n\ndef test_number_without_letter_implicit_post():\n    result = _parse_letter_version(None, '5')\n    assert result == ('post', 5)\n\ndef test_both_none_returns_none():\n    result = _parse_letter_version(None, None)\n    assert result is None\n\ndef test_letter_with_bytes_number():\n    result = _parse_letter_version('rc', b'2')\n    assert result == ('rc', 2)\n\ndef test_letter_with_int_number():\n    result = _parse_letter_version('a', 3)\n    assert result == ('a', 3)\n\ndef test_empty_letter_string_is_falsy():\n    result = _parse_letter_version('', None)\n    assert result is None\n\ndef test_c_letter_stays_as_rc():\n    result = _parse_letter_version('c', '1')\n    assert result == ('rc', 1)\n",
+    "generatedCount": 15,
+    "keptCount": 15,
+    "tokens": [
+      479,
+      501
+    ],
+    "synthTimeS": 3.219
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

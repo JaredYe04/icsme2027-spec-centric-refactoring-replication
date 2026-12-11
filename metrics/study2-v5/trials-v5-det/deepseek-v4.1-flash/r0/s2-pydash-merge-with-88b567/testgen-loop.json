@@ -1,0 +1,71 @@
+{
+  "task": "s2-pydash-merge-with-88b567",
+  "repo": "dgilland/pydash",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_merge_resolve_value'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 14891.0,
+    "checkS": 4.553,
+    "agentEditS": 8.509,
+    "totalS": 27.953
+  },
+  "tokens": {
+    "prompt": 2084,
+    "completion": 1129,
+    "total": 3213
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom collections import OrderedDict\nfrom pydash.objects import _merge_with\n\ndef test_merge_with_basic_dict_merge():\n    obj = {'a': 1}\n    result = _merge_with(obj, {'b': 2}, {'c': 3})\n    assert result == {'a': 1, 'b': 2, 'c': 3}\n    assert result is obj\n\ndef test_merge_with_nested_mappings_merge_recursively():\n    obj = {'a': {'b': 1}}\n    result = _merge_with(obj, {'a': {'c': 2}})\n    assert result == {'a': {'b': 1, 'c': 2}}\n\ndef test_merge_with_nested_lists_merge_recursively():\n    obj = {'a': [{'x': 1}]}\n    result = _merge_with(obj, {'a': [{'y': 2}]})\n    assert result == {'a': [{'x': 1, 'y': 2}]}\n\ndef test_merge_with_no_sources_returns_obj():\n    obj = {'a': 1}\n    result = _merge_with(obj)\n    assert result is obj\n    assert result == {'a': 1}\n\ndef test_merge_with_non_dict_obj():\n\n    class Holder:\n        pass\n    holder = Holder()\n    result = _merge_with(holder, {'a': 1})\n    assert result is holder\n    assert getattr(holder, 'a') == 1\n\ndef test_merge_with_iteratee_returning_value_overrides():\n    calls = []\n\n    def iteratee(obj_value, src_value, key, obj, source):\n        calls.append((obj_value, src_value, key))\n        return src_value * 10\n    obj = {'a': 1}\n    result = _merge_with(obj, {'a': 2}, iteratee=iteratee)\n    assert result == {'a': 20}\n    assert calls == [(1, 2, 'a')]\n\ndef test_merge_with_iteratee_returning_none_falls_back():\n\n    def iteratee(obj_value, src_value, key, obj, source):\n        return None\n    obj = {'a': 1}\n    result = _merge_with(obj, {'a': 2}, iteratee=iteratee)\n    assert result == {'a': 2}\n\ndef test_merge_with_custom_setter():\n    set_calls = []\n\n    def setter(obj, key, value):\n        set_calls.append((key, value))\n        obj[key] = value\n    obj = {}\n    result = _merge_with(obj, {'a': 1, 'b': 2}, _setter=setter)\n    assert result == {'a': 1, 'b': 2}\n    assert set_calls == [('a', 1), ('b', 2)]\n\ndef test_merge_with_overwrites_scalar_values():\n    obj = {'a': 1, 'b': 'old'}\n    result = _merge_with(obj, {'a': 5, 'b': 'new'})\n    assert result == {'a': 5, 'b': 'new'}\n\ndef test_merge_with_odict_and_mapping_types():\n    obj = OrderedDict([('a', 1)])\n    result = _merge_with(obj, OrderedDict([('b', {'c': 2})]))\n    assert result == {'a': 1, 'b': {'c': 2}}\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      409,
+      749
+    ],
+    "synthTimeS": 14.891
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_merge_resolve_value'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

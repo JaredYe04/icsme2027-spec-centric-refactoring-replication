@@ -1,0 +1,91 @@
+{
+  "task": "s2-werkzeug-uri-to-iri-0f5048",
+  "repo": "pallets/werkzeug",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 90.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3766.0,
+    "checkS": 9.824,
+    "agentEditS": 8.892,
+    "totalS": 22.482
+  },
+  "tokens": {
+    "prompt": 9672,
+    "completion": 2212,
+    "total": 11884
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom werkzeug.urls import uri_to_iri\n\ndef test_basic_unquoting():\n    assert uri_to_iri('http://example.com/p%C3%A5th') == 'http://example.com/påth'\n\ndef test_query_unquoting():\n    assert uri_to_iri('http://example.com?q=%C3%A8ry') == 'http://example.com?q=èry'\n\ndef test_fragment_unquoting():\n    assert uri_to_iri('http://example.com#frag%20ment') == 'http://example.com#frag%20ment'\n\ndef test_punycode_domain_decoding():\n    result = uri_to_iri('http://xn--n3h.net/')\n    assert result == 'http://☃.net/'\n\ndef test_invalid_utf8_left_quoted():\n    result = uri_to_iri('http://example.com?q=%DF')\n    assert '%DF' in result\n\ndef test_preserves_username_and_password():\n    result = uri_to_iri('http://user:pass@example.com/path')\n    assert 'user:pass@' in result\n    assert result == 'http://user:pass@example.com/path'\n\ndef test_preserves_port():\n    result = uri_to_iri('http://example.com:8080/path')\n    assert result == 'http://example.com:8080/path'\n\ndef test_port_zero_preserved():\n    result = uri_to_iri('http://example.com:0/path')\n    assert result == 'http://example.com:0/path'\n\ndef test_empty_uri():\n    result = uri_to_iri('')\n    assert result == ''\n\ndef test_full_url_example_from_docstring():\n    result = uri_to_iri('http://xn--n3h.net/p%C3%A5th?q=%C3%A8ry%DF')\n    assert result == 'http://☃.net/påth?q=èry%DF'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      665,
+      453
+    ],
+    "synthTimeS": 3.766
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

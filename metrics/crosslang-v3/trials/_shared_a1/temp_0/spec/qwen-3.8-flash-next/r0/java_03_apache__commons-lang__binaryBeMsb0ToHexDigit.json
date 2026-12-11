@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "public class Solution {\n    private static final char[] HEX_DIGITS = {\n        '0', '1', '2', '3', '4', '5', '6', '7',\n        '8', '9', 'a', 'b', 'c', 'd', 'e', 'f'\n    };\n\n    public static char binaryBeMsb0ToHexDigit(final boolean[] src, final int srcPos) {\n        if (Integer.compareUnsigned(srcPos, src.length) >= 0) {\n            if (src.length == 0) {\n                throw new IllegalArgumentException(\"Cannot convert an empty array.\");\n            }\n            throw new IndexOutOfBoundsException(srcPos + \" is not within array length \" + src.length);\n        }\n        final int pos = src.length - 1 - srcPos;\n        int nibble = 0;\n        if (3 <= pos && src[pos - 3]) nibble |= 0x8;\n        if (2 <= pos && src[pos - 2]) nibble |= 0x4;\n        if (1 <= pos && src[pos - 1]) nibble |= 0x2;\n        if (src[pos]) nibble |= 0x1;\n        return HEX_DIGITS[nibble];\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 438,
+  "completionTokens": 293,
+  "agentEditS": 6.6832
+}

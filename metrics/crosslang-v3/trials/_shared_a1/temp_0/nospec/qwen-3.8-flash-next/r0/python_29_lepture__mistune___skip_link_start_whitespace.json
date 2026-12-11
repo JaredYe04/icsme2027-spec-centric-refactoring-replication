@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef _skip_link_start_whitespace(src: str, pos: int) -> int:\n    while pos < len(src) and src[pos] in \" \\t\":\n        pos += 1\n    if pos >= len(src) or src[pos] not in \"\\n\\r\":\n        return pos\n    if src[pos] == \"\\r\" and pos + 1 < len(src) and src[pos + 1] == \"\\n\":\n        pos += 2\n    else:\n        pos += 1\n    while pos < len(src) and src[pos] in \" \\t\":\n        pos += 1\n    return pos\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 283,
+  "completionTokens": 158,
+  "agentEditS": 2.3165
+}

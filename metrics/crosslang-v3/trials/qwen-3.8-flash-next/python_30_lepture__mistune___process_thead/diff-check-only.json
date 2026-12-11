@@ -1,0 +1,53 @@
+{
+  "task": "python_30_lepture__mistune___process_thead",
+  "language": "python",
+  "group": "python",
+  "repo": "lepture__mistune",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "ok",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 221.81,
+    "checkS": 2.32,
+    "agentEditS": 5.793,
+    "totalS": 8.334
+  },
+  "tokens": {
+    "prompt": 685,
+    "completion": 686,
+    "total": 1371
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "ok",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

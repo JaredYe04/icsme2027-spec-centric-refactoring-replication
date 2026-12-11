@@ -1,0 +1,81 @@
+{
+  "task": "s2-boltons-singularize-04b06a",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 64.29,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=3 (total=6).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4031.0,
+    "checkS": 1.57,
+    "agentEditS": 7.676,
+    "totalS": 13.278
+  },
+  "tokens": {
+    "prompt": 7052,
+    "completion": 1849,
+    "total": 8901
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.strutils import singularize\n\ndef test_irregular_words():\n    assert singularize('FEET') == 'FOOT'\n    assert singularize('children') == 'child'\n    assert singularize('mice') == 'mouse'\n    assert singularize('geese') == 'goose'\n    assert singularize('teeth') == 'tooth'\n\ndef test_ies_to_y():\n    assert singularize('Activities') == 'Activity'\n    assert singularize('chances') == 'chance'\n    assert singularize('cities') == 'city'\n    assert singularize('berries') == 'berry'\n\ndef test_double_s_stays():\n    assert singularize('Glass') == 'Glass'\n    assert singularize('boss') == 'boss'\n    assert singularize('kiss') == 'kiss'\n    assert singularize('Glasses') == 'Glass'\n\ndef test_already_singular():\n    assert singularize('cat') == 'cat'\n    assert singularize('dog') == 'dog'\n    assert singularize('house') == 'house'\n\ndef test_case_preservation():\n    assert singularize('CATS') == 'CAT'\n    assert singularize('Feet') == 'Foot'\n    assert singularize('FEET') == 'FOOT'\n    assert singularize('cities') == 'city'\n    assert singularize('Cities') == 'City'\n\ndef test_two_letter_words():\n    assert singularize('as') == 'a'\n    assert singularize('is') == 'i'\n\ndef test_regular_plural():\n    assert singularize('dogs') == 'dog'\n    assert singularize('cats') == 'cat'\n    assert singularize('trees') == 'tree'\n    assert singularize('phones') == 'phone'\n",
+    "generatedCount": 10,
+    "keptCount": 7,
+    "tokens": [
+      574,
+      592
+    ],
+    "synthTimeS": 4.031
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=3 (total=6).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=3 (total=6).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

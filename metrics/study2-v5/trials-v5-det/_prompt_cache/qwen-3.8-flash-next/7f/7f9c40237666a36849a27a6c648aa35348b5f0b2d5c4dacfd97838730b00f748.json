@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the issue, the previous attempt broke the method signature (missing `self` parameter) and also had an incorrect `if` condition (using `all()` for a tuple when the original used `and`, which can short-circuit differently for edge cases). I need to fix both problems while keeping the dispatch-table/registry structure.\n\n{\"edits\": [{\"path\": \"pygments/lexers/unicon.py\", \"symbol\": \"UcodeLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(self, text):\\n        \\\"\\\"\\\"endsuspend and endrepeat are unique to this language, and\\n        \\\\\\\\self, /self doesn't seem to get used anywhere else either.\\\"\\\"\\\"\\n        result = 0\\n        for primary, weight, secondary in self._analyse_rules:\\n            if primary in text and (\\n                secondary is None or (s in text for s in secondary)\\n            ):\\n                result += weight\\n        return result\"}]}",
+  "promptTokens": 3854,
+  "completionTokens": 212,
+  "latencyS": 1.75
+}

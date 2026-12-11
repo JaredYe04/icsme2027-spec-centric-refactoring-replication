@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"src/jinja2/filters.py\", \"symbol\": \"_filesizeformat_impl\", \"action\": \"replace\", \"code\": \"def _filesizeformat_impl(value: str | float | int, binary: bool = False) -> str:\\n    \\\"\\\"\\\"Implementation helper for do_filesizeformat.\\\"\\\"\\\"\\n    bytes = float(value)\\n    base = 1024 if binary else 1000\\n    prefixes = (\\n        _FILESIZE_BINARY_PREFIXES if binary else _FILESIZE_DECIMAL_PREFIXES\\n    )\\n\\n    # Dispatch table: map predicate to handler, preserving precedence.\\n    rules = {\\n        \\\"exact\\\": (lambda v: v == 1, lambda v: \\\"1 Byte\\\"),\\n        \\\"sub_unit\\\": (lambda v: v < base, lambda v: f\\\"{int(v)} Bytes\\\"),\\n    }\\n\\n    for predicate, handler in rules.values():\\n        if predicate(bytes):\\n            return handler(bytes)\\n\\n    # Scale-based range lookup\\n    unit = base\\n    prefix = \\\"\\\"\\n    for i, prefix in enumerate(prefixes):\\n        unit = base ** (i + 2)\\n        if bytes < unit:\\n            break\\n\\n    return f\\\"{base * bytes / unit:.1f} {prefix}\\\"\"}]}\n```",
+  "promptTokens": 1967,
+  "completionTokens": 298,
+  "latencyS": 2.344
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-namedlist-cd2dac",
+  "repo": "mahmoud/boltons",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 80.77,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_validate_namedlist_field_names'] extracted cleanly; entry decisionNodes 17->5, combined=17.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 12984.0,
+    "checkS": 0.778,
+    "agentEditS": 30.909,
+    "totalS": 44.671
+  },
+  "tokens": {
+    "prompt": 3109,
+    "completion": 1903,
+    "total": 5012
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.namedutils import namedlist\n\ndef test_basic_creation_and_access():\n    Point = namedlist('Point', ['x', 'y'])\n    p = Point(11, y=22)\n    assert p[0] + p[1] == 33\n    assert p.x + p.y == 33\n    assert list(p) == [11, 22]\n\ndef test_docstring_and_repr():\n    Point = namedlist('Point', ['x', 'y'])\n    assert Point.__doc__ == 'Point(x, y)'\n    assert repr(Point(1, 2)) == 'Point(x=1, y=2)'\n\ndef test_asdict_and_replace():\n    Point = namedlist('Point', ['x', 'y'])\n    p = Point(11, 22)\n    d = p._asdict()\n    assert d['x'] == 11\n    assert Point(**d) == p\n    p2 = p._replace(x=100)\n    assert p2.x == 100\n    assert p2.y == 22\n    assert p.x == 11\n\ndef test_field_names_from_string():\n    Point = namedlist('Point', 'x y')\n    p = Point(1, 2)\n    assert p.x == 1 and p.y == 2\n    Point2 = namedlist('Point2', 'a,b,c')\n    p2 = Point2(1, 2, 3)\n    assert p2[2] == 3\n\ndef test_empty_field_names():\n    Empty = namedlist('Empty', [])\n    e = Empty()\n    assert len(e) == 0\n    assert list(e) == []\n\ndef test_invalid_keyword_field_name():\n    with pytest.raises(ValueError):\n        namedlist('Point', ['class'])\n\ndef test_invalid_starting_digit():\n    with pytest.raises(ValueError):\n        namedlist('Point', ['1x'])\n\ndef test_invalid_duplicate_field_names():\n    with pytest.raises(ValueError):\n        namedlist('Point', ['x', 'x'])\n\ndef test_invalid_underscore_field_name():\n    with pytest.raises(ValueError):\n        namedlist('Point', ['_x'])\n\ndef test_rename_directive():\n    Point = namedlist('Point', ['x', 'x', 'class', '_y'], rename=True)\n    p = Point(1, 2, 3, 4)\n    assert p[0] == 1\n    assert p[3] == 4\n    assert list(p) == [1, 2, 3, 4]\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1272,
+      575
+    ],
+    "synthTimeS": 12.984
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_validate_namedlist_field_names'] extracted cleanly; entry decisionNodes 17->5, combined=17.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

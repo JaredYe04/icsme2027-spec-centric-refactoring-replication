@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the problem, I need to:\n1. Fix the `_BF_RULES` table to include the `'[-]' in text` fallback as a rule entry (fixing the 0.0 vs 0.5 bug)\n2. Make `_BF_RULES` accessible as a class attribute via proper name mangling\n3. Keep total branches ≤ 4 with ≤ 3 in `analyse_text`\n\nThe bug: rule 3 (`'[-]' in text`) is missing from the loop table, so it falls through to `return 0.0` instead of `return 0.5`.\n\n{\"edits\": [{\"path\": \"pygments/lexers/esoteric.py\", \"symbol\": \"BrainfuckLexer._count_char_classes\", \"action\": \"replace\", \"code\": \"    def _count_char_classes(self, text):\\n        counts = {'pm': 0, 'gl': 0}\\n        for c in text:\\n            cls = self._BF_CHAR_CLASS.get(c)\\n            if cls:\\n                counts[cls] += 1\\n        return counts\\n\\n    _BF_RULES = (\\n        ('pm', 1.0),\\n        ('gl', 1.0),\\n        (None, 0.5),\\n    )\"}]}",
+  "promptTokens": 1407,
+  "completionTokens": 279,
+  "latencyS": 1.766
+}

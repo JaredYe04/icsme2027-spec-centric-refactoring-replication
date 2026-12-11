@@ -1,0 +1,81 @@
+{
+  "task": "s2-funcy-substitute-xpred-type-94d64f",
+  "repo": "Suor/funcy",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 90.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9594.0,
+    "checkS": 6.125,
+    "agentEditS": 11.074,
+    "totalS": 26.793
+  },
+  "tokens": {
+    "prompt": 3242,
+    "completion": 870,
+    "total": 4112
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom translate_pyih import substitute_xpred_type\n\ndef test_callable_variant_leaves_a_unchanged():\n    assert substitute_xpred_type('Container[A]', 'Callable', 'A') == 'Container[A]'\n\ndef test_none_variant_leaves_a_unchanged():\n    assert substitute_xpred_type('Container[A]', 'None', 'A') == 'Container[A]'\n\ndef test_set_variant_leaves_a_unchanged():\n    assert substitute_xpred_type('Set[A]', 'Set', 'A') == 'Set[A]'\n\ndef test_mapping_variant_leaves_a_unchanged():\n    assert substitute_xpred_type('Mapping[A, Any]', 'Mapping', 'A') == 'Mapping[A, Any]'\n\ndef test_regex_variant_substitutes_str():\n    assert substitute_xpred_type('Container[A]', 'Regex', 'A') == 'Container[str]'\n\ndef test_int_variant_substitutes_sequence_any():\n    assert substitute_xpred_type('Container[A]', 'int', 'A') == 'Container[Sequence[Any]]'\n\ndef test_slice_variant_substitutes_sequence_any():\n    assert substitute_xpred_type('Container[A]', 'slice', 'A') == 'Container[Sequence[Any]]'\n\ndef test_unknown_variant_returns_input_unchanged():\n    assert substitute_xpred_type('Container[A]', 'unknown', 'A') == 'Container[A]'\n\ndef test_partial_word_not_replaced_by_word_boundary():\n    assert substitute_xpred_type('Container[AB]', 'Regex', 'A') == 'Container[AB]'\n\ndef test_multiple_occurrences_all_replaced():\n    assert substitute_xpred_type('Tuple[A, A]', 'int', 'A') == 'Tuple[Sequence[Any], Sequence[Any]]'\n\ndef test_empty_string_input_returns_empty():\n    assert substitute_xpred_type('', 'Regex', 'A') == ''\n\ndef test_custom_var_name_substituted():\n    assert substitute_xpred_type('Box[T]', 'Regex', 'T') == 'Box[str]'\n",
+    "generatedCount": 12,
+    "keptCount": 12,
+    "tokens": [
+      414,
+      441
+    ],
+    "synthTimeS": 9.594
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "task": "s2-pydash-is-equal-with-6dd77c",
+  "repo": "dgilland/pydash",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=4).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3719.0,
+    "checkS": 19.617,
+    "agentEditS": 15.502,
+    "totalS": 38.838
+  },
+  "tokens": {
+    "prompt": 4673,
+    "completion": 3161,
+    "total": 7834
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pydash.predicates import is_equal_with\n\ndef test_no_customizer_equal():\n    assert is_equal_with([1, 2, 3], [1, 2, 3], None) is True\n\ndef test_no_customizer_not_equal():\n    assert is_equal_with('a', 'A', None) is False\n\ndef test_customizer_case_insensitive():\n    assert is_equal_with('a', 'A', lambda a, b: a.lower() == b.lower()) is True\n\ndef test_customizer_returns_none_falls_back_to_equality():\n    assert is_equal_with(1, 1, lambda a, b: None) is True\n\ndef test_customizer_returns_true():\n    assert is_equal_with(1, 2, lambda a, b: True) is True\n\ndef test_customizer_returns_false():\n    assert is_equal_with(1, 1, lambda a, b: False) is False\n\ndef test_customizer_with_lists_different_elements():\n    result = is_equal_with([1, 2], [1, 3], lambda a, b: None)\n    assert result is False\n\ndef test_customizer_with_dicts_same_keys():\n    result = is_equal_with({'a': 1}, {'a': 1}, lambda a, b: None)\n    assert result is True\n\ndef test_customizer_with_dicts_different_length():\n    result = is_equal_with({'a': 1, 'b': 2}, {'a': 1}, lambda a, b: None)\n    assert result is False\n\ndef test_customizer_different_types_no_customizer():\n    result = is_equal_with(1, '1', None)\n    assert result is False\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      644,
+      434
+    ],
+    "synthTimeS": 3.719
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=3 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=3 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

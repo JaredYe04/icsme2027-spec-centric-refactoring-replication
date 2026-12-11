@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc multiplier(multiple string) (int64, error) {\n\tswitch multiple {\n\tcase \"T\", \"TB\", \"TIB\":\n\t\treturn 1 << 40, nil\n\tcase \"G\", \"GB\", \"GIB\":\n\t\treturn 1 << 30, nil\n\tcase \"M\", \"MB\", \"MIB\":\n\t\treturn 1 << 20, nil\n\tcase \"K\", \"KB\", \"KIB\":\n\t\treturn 1 << 10, nil\n\tcase \"B\", \"\":\n\t\treturn 1, nil\n\tdefault:\n\t\treturn 0, fmt.Errorf(\"unknown size suffix: %v\", multiple)\n\t}\n}\n\nfunc toSize(size string) (int64, error) {\n\tif len(size) == 0 {\n\t\treturn 0, nil\n\t}\n\tsize = strings.ToUpper(strings.TrimSpace(size))\n\tfirstLetter := strings.IndexFunc(size, unicode.IsLetter)\n\tif firstLetter == -1 {\n\t\tfirstLetter = len(size)\n\t}\n\n\tbytesString, multiple := size[:firstLetter], size[firstLetter:]\n\tsz, err := strconv.ParseInt(bytesString, 10, 64)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\"unable to parse size: %v\", err)\n\t}\n\n\tif sz < 0 {\n\t\treturn 0, errors.New(\"negative size given\")\n\t}\n\tm, err := multiplier(multiple)\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\treturn sz * m, nil\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 486,
+  "completionTokens": 425,
+  "agentEditS": 3.8338
+}

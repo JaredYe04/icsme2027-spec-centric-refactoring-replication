@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the error, the helper `_apply_optional_first` is called but never defined. I need to add it while keeping the 3-branch total threshold.\n\n```json\n{\"edits\": [{\"path\": \"src/jinja2/filters.py\", \"symbol\": \"_join_indented_lines\", \"action\": \"insert_after\", \"code\": \"def _apply_optional_first(rv: str, indention: str, first: bool) -> str:\\n    \\\"\\\"\\\"Prepend *indention* to *rv* when *first* is ``True``.\\\"\\\"\\\"\\n    return indention + rv if first else rv\"}]}\n```",
+  "promptTokens": 2173,
+  "completionTokens": 136,
+  "latencyS": 1.906
+}

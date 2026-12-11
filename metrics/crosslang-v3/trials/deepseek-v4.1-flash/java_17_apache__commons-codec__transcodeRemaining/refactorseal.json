@@ -1,0 +1,53 @@
+{
+  "task": "java_17_apache__commons-codec__transcodeRemaining",
+  "language": "java",
+  "group": "java",
+  "repo": "apache__commons-codec",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 1213.32,
+    "inputSynthMs": 115.64,
+    "checkS": 2.972,
+    "agentEditS": 35.594,
+    "totalS": 39.895
+  },
+  "tokens": {
+    "prompt": 1022,
+    "completion": 782,
+    "total": 1804
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

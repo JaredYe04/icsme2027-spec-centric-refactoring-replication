@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc isDotSegmentBoundary(c byte) bool {\n\treturn c == '/' || c == '\\\\' || c == '?' || c == '#'\n}\n\nfunc DotSegments(s string) int {\n\tcount := 0\n\n\tdots := 0\n\tfor i := 0; i < len(s); i++ {\n\t\tc := s[i]\n\t\tif c == '%' && i+2 < len(s) {\n\t\t\tswitch hi, lo := s[i+1], s[i+2]|0x20; {\n\t\t\tcase hi == '2' && lo == 'e':\n\t\t\t\tc, i = '.', i+2\n\t\t\tcase hi == '2' && lo == 'f', hi == '5' && lo == 'c':\n\t\t\t\tc, i = '/', i+2\n\t\t\t}\n\t\t}\n\t\tswitch {\n\t\tcase isDotSegmentBoundary(c):\n\t\t\tif dots == 1 || dots == 2 {\n\t\t\t\tcount++\n\t\t\t}\n\t\t\tdots = 0\n\t\tcase c == '.' && dots >= 0:\n\t\t\tdots++\n\t\tdefault:\n\t\t\tdots = -1\n\t\t}\n\t}\n\tif dots == 1 || dots == 2 {\n\t\tcount++\n\t}\n\treturn count\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 38,
+  "completionTokens": 335,
+  "agentEditS": 3.6409
+}

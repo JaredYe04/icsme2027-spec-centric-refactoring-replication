@@ -1,0 +1,67 @@
+{
+  "benchmark": "study2-v5-option1-90",
+  "generatedWithLLM": false,
+  "gatherStats": {
+    "rawUnique": 354,
+    "eligibleStatic": 213,
+    "excludedV5Floor": 139,
+    "excludedStudy3Overlap": 2
+  },
+  "auditRejects": {
+    "spec_or_rules": 29,
+    "pytest_failed": 18,
+    "non_det_seeds": 38
+  },
+  "auditedDeterministicPool": 128,
+  "familyEligibility": {
+    "consolidate_dispatch": 91,
+    "flatten_nested_conditionals": 39,
+    "extract_decision_helper": 88
+  },
+  "familyMutSurvivedEligibility": {
+    "consolidate_dispatch": 38,
+    "flatten_nested_conditionals": 17,
+    "extract_decision_helper": 41
+  },
+  "preflightRejects": {
+    "ordinary_probe_failed": 3,
+    "probe_timeout_heavy": 7
+  },
+  "finalCounts": {
+    "totalTasks": 90,
+    "categories": {
+      "consolidate_dispatch": 32,
+      "flatten_nested_conditionals": 28,
+      "extract_decision_helper": 30
+    },
+    "cohorts": {
+      "cohort_a_full": 45,
+      "cohort_b_smoke": 45
+    },
+    "testRegimes": {
+      "full": 45,
+      "smoke": 45
+    },
+    "cohortsByCategory": {
+      "consolidate_dispatch": {
+        "cohort_a_full": 16,
+        "cohort_b_smoke": 16
+      },
+      "flatten_nested_conditionals": {
+        "cohort_a_full": 14,
+        "cohort_b_smoke": 14
+      },
+      "extract_decision_helper": {
+        "cohort_a_full": 15,
+        "cohort_b_smoke": 15
+      }
+    },
+    "distinctRepos": 24,
+    "mutationSurvivedCount": 48,
+    "liveMutantGe2Count": 38,
+    "meanRuleCoveragePct": 73.22,
+    "minEvalObs": 27,
+    "medianEvalObs": 32,
+    "zeroInputTasks": 0
+  }
+}

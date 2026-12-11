@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc isValidJSONPCallback(callback string) bool {\n\tif callback == \"\" {\n\t\treturn true\n\t}\n\n\tisValidSegment := func(ch byte, atStart bool) (bool, bool) {\n\t\tswitch {\n\t\tcase ch == '.':\n\t\t\treturn !atStart, true\n\t\tcase ch == '_' || ch == '$' || ('a' <= ch && ch <= 'z') || ('A' <= ch && ch <= 'Z'):\n\t\t\treturn false, false\n\t\tcase '0' <= ch && ch <= '9':\n\t\t\treturn atStart, false\n\t\tdefault:\n\t\t\treturn false, false\n\t\t}\n\t}\n\n\tatStart := true\n\tfor i := 0; i < len(callback); i++ {\n\t\tnewAtStart, invalid := isValidSegment(callback[i], atStart)\n\t\tif invalid {\n\t\t\treturn false\n\t\t}\n\t\tatStart = newAtStart\n\t}\n\treturn !atStart\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 9,
+  "completionTokens": 246,
+  "agentEditS": 2.2114
+}

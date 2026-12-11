@@ -1,0 +1,71 @@
+{
+  "task": "s2-tomlkit-item-b3ed5e",
+  "repo": "python-poetry/tomlkit",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 95.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->2, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 12562.0,
+    "checkS": 1.503,
+    "agentEditS": 25.673,
+    "totalS": 39.737
+  },
+  "tokens": {
+    "prompt": 4815,
+    "completion": 2452,
+    "total": 7267
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import datetime\nimport pytest\nfrom tomlkit.exceptions import ConvertError\nfrom tomlkit.items import AoT, Array, Bool, Date, DateTime, Float, InlineTable, Integer, Item, String, Table, Time, item\n\ndef test_item_returns_existing_item():\n    existing = Integer(5, None, '5')\n    assert item(existing) is existing\n\ndef test_item_bool_and_int_and_float():\n    assert isinstance(item(True), Bool)\n    assert isinstance(item(1), Integer)\n    assert isinstance(item(1.5), Float)\n\ndef test_item_int_zero_and_negative():\n    assert isinstance(item(0), Integer)\n    z = item(-7)\n    assert isinstance(z, Integer)\n    assert z == -7\n\ndef test_item_string_from_raw():\n    s = item('hello')\n    assert isinstance(s, String)\n    assert isinstance(s, Item)\n\ndef test_item_datetime_types():\n    dt = datetime.datetime(2020, 1, 2, 3, 4, 5)\n    d = datetime.date(2020, 1, 2)\n    t = datetime.time(3, 4, 5)\n    assert isinstance(item(dt), DateTime)\n    assert isinstance(item(d), Date)\n    assert isinstance(item(t), Time)\n\ndef test_item_dict_creates_table():\n    t = item({'a': 1, 'b': 2})\n    assert isinstance(t, Table)\n    assert 'a' in t\n    assert 'b' in t\n\ndef test_item_dict_sort_keys_true():\n    t = item({'b': 1, 'a': 2}, _sort_keys=True)\n    assert isinstance(t, Table)\n    assert list(t.keys()) == ['a', 'b']\n\ndef test_item_dict_with_array_parent_returns_inline_table():\n    arr = Array([], None)\n    t = item({'a': 1}, _parent=arr)\n    assert isinstance(t, InlineTable)\n\ndef test_item_empty_list_returns_array():\n    a = item([])\n    assert isinstance(a, Array)\n    assert len(a) == 0\n\ndef test_item_list_of_dicts_with_table_parent_returns_aot():\n    parent = Table(None, None, False) if False else None\n    a = item([{'a': 1}, {'b': 2}])\n    assert isinstance(a, AoT)\n\ndef test_item_tuple_and_scalar_list():\n    a = item((1, 2, 3))\n    assert isinstance(a, Array)\n    b = item([1, 2, 3])\n    assert isinstance(b, Array)\n\ndef test_item_unsupported_type_raises_convert_error():\n\n    class Unsupported:\n        pass\n    with pytest.raises(ConvertError):\n        item(Unsupported())\n\ndef test_item_custom_encoder_returning_non_item_raises(monkeypatch):\n    from tomlkit import items as items_mod\n\n    def bad_encoder(value):\n        return 'not an item'\n    monkeypatch.setattr(items_mod, 'CUSTOM_ENCODERS', [bad_encoder])\n    with pytest.raises(ConvertError):\n        item(object())\n",
+    "generatedCount": 13,
+    "keptCount": 13,
+    "tokens": [
+      1485,
+      703
+    ],
+    "synthTimeS": 12.562
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->2, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

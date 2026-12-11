@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n)\n\nfunc ld(s, t string, ignoreCase bool) int {\n\tif ignoreCase {\n\t\ts = strings.ToLower(s)\n\t\tt = strings.ToLower(t)\n\t}\n\td := make([][]int, len(s)+1)\n\tfor i := range d {\n\t\td[i] = make([]int, len(t)+1)\n\t\td[i][0] = i\n\t}\n\tfor j := range d[0] {\n\t\td[0][j] = j\n\t}\n\tfor j := 1; j <= len(t); j++ {\n\t\tfor i := 1; i <= len(s); i++ {\n\t\t\tif s[i-1] == t[j-1] {\n\t\t\t\td[i][j] = d[i-1][j-1]\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tmin := d[i-1][j]\n\t\t\tif d[i][j-1] < min {\n\t\t\t\tmin = d[i][j-1]\n\t\t\t}\n\t\t\tif d[i-1][j-1] < min {\n\t\t\t\tmin = d[i-1][j-1]\n\t\t\t}\n\t\t\td[i][j] = min + 1\n\t\t}\n\n\t}\n\treturn d[len(s)][len(t)]\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 252,
+  "completionTokens": 341,
+  "agentEditS": 3.3158
+}

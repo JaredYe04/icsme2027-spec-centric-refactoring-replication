@@ -1,0 +1,53 @@
+{
+  "task": "go_03_gofiber__fiber__quotedParamEnd",
+  "language": "go",
+  "group": "go",
+  "repo": "gofiber__fiber",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 165.74,
+    "inputSynthMs": 0.0,
+    "checkS": 11.327,
+    "agentEditS": 13.553,
+    "totalS": 25.046
+  },
+  "tokens": {
+    "prompt": 505,
+    "completion": 322,
+    "total": 827
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const ONLY_WILDCARD_REG_EXP_STR = '[^]*'\nconst TAIL_WILDCARD_REG_EXP_STR = '(?:|/[^]*)'\nconst LABEL_REG_EXP_STR = '[^/]+'\n\nfunction compareKey(a: string, b: string): number {\n  if (a.length === 1) {\n    return b.length === 1 ? (a < b ? -1 : 1) : -1\n  }\n  if (b.length === 1) {\n    return 1\n  }\n\n  const isWildcardA = a === ONLY_WILDCARD_REG_EXP_STR || a === TAIL_WILDCARD_REG_EXP_STR\n  const isWildcardB = b === ONLY_WILDCARD_REG_EXP_STR || b === TAIL_WILDCARD_REG_EXP_STR\n\n  type Branch = { test: () => boolean; result: () => number }\n  const branches: Branch[] = [\n    {\n      test: () => isWildcardA,\n      result: () => (b === ONLY_WILDCARD_REG_EXP_STR ? -1 : 1),\n    },\n    {\n      test: () => isWildcardB,\n      result: () => -1,\n    },\n    {\n      test: () => a === LABEL_REG_EXP_STR,\n      result: () => 1,\n    },\n    {\n      test: () => b === LABEL_REG_EXP_STR,\n      result: () => -1,\n    },\n  ]\n\n  for (const branch of branches) {\n    if (branch.test()) {\n      return branch.result()\n    }\n  }\n\n  return a.length === b.length ? (a < b ? -1 : 1) : b.length - a.length\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 432,
+  "completionTokens": 428,
+  "agentEditS": 26.1029
+}

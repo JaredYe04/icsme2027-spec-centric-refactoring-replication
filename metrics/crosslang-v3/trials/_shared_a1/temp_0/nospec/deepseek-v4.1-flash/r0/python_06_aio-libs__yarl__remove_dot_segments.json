@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef remove_dot_segments(path: str) -> str:\n    \"\"\"Section 5.2.4.\"\"\"\n    out: list[str] = []\n    while path:\n        if path.startswith(\"../\"):\n            path = path[3:]\n            continue\n        if path.startswith((\"./\", \"/./\")):\n            path = path[2:]\n            continue\n        if path == \"/.\":\n            path = \"/\"\n            continue\n        if path.startswith(\"/../\") or path == \"/..\":\n            path = \"/\" + path[4:]\n            if out:\n                out.pop()\n            continue\n        if path in (\".\", \"..\"):\n            path = \"\"\n            continue\n        end = path.find(\"/\", 1)\n        end = len(path) if end == -1 else end\n        out.append(path[:end])\n        path = path[end:]\n    return \"\".join(out)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 187,
+  "completionTokens": 262,
+  "agentEditS": 2.9491
+}

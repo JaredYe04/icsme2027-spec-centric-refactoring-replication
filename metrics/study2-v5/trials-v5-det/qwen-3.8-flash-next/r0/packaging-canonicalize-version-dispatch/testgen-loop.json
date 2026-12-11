@@ -1,0 +1,71 @@
+{
+  "task": "packaging-canonicalize-version-dispatch",
+  "repo": "pypa/packaging",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_build_version_parts', '_parse_version_or_none'] extracted cleanly; entry decisionNodes 9->1, combined=10.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3328.0,
+    "checkS": 5.853,
+    "agentEditS": 4.443,
+    "totalS": 13.625
+  },
+  "tokens": {
+    "prompt": 2293,
+    "completion": 1069,
+    "total": 3362
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.version import Version\nfrom packaging.utils import canonicalize_version\n\ndef test_string_input_basic():\n    assert canonicalize_version('1.2.3') == '1.2.3'\n\ndef test_strip_trailing_zero_true():\n    assert canonicalize_version('1.2.0') == '1.2'\n    assert canonicalize_version('1.0.0') == '1'\n\ndef test_strip_trailing_zero_false():\n    assert canonicalize_version('1.2.0', strip_trailing_zero=False) == '1.2.0'\n    assert canonicalize_version('1.0.0', strip_trailing_zero=False) == '1.0.0'\n\ndef test_epoch_present():\n    assert canonicalize_version('3!1.0') == '3!1'\n\ndef test_pre_release():\n    assert canonicalize_version('1.2.3a1') == '1.2.3a1'\n\ndef test_post_release():\n    assert canonicalize_version('1.2.3.post1') == '1.2.3.post1'\n\ndef test_dev_release():\n    assert canonicalize_version('1.2.3.dev4') == '1.2.3.dev4'\n\ndef test_local_segment():\n    assert canonicalize_version('1.2.3+local') == '1.2.3+local'\n\ndef test_version_object_input():\n    v = Version('2.0.0')\n    assert canonicalize_version(v) == '2'\n\ndef test_invalid_version_string_returned_as_is():\n    assert canonicalize_version('not-a-version') == 'not-a-version'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      512,
+      366
+    ],
+    "synthTimeS": 3.328
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_build_version_parts', '_parse_version_or_none'] extracted cleanly; entry decisionNodes 9->1, combined=10.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

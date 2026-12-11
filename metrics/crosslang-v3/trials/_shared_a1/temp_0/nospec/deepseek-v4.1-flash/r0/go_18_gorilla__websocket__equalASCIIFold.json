@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"unicode/utf8\"\n)\n\nfunc equalASCIIFold(s, t string) bool {\n\tfor s != \"\" && t != \"\" {\n\t\tsr, size := utf8.DecodeRuneInString(s)\n\t\ts = s[size:]\n\t\ttr, size := utf8.DecodeRuneInString(t)\n\t\tt = t[size:]\n\t\tif sr != tr {\n\t\t\tsr = foldASCII(sr)\n\t\t\ttr = foldASCII(tr)\n\t\t\tif sr != tr {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t}\n\treturn s == t\n}\n\nfunc foldASCII(r rune) rune {\n\tswitch {\n\tcase 'A' <= r && r <= 'Z':\n\t\treturn r + 'a' - 'A'\n\tdefault:\n\t\treturn r\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 165,
+  "completionTokens": 231,
+  "agentEditS": 1.8378
+}

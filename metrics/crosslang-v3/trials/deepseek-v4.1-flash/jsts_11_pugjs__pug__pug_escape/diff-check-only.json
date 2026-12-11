@@ -1,0 +1,53 @@
+{
+  "task": "jsts_11_pugjs__pug__pug_escape",
+  "language": "javascript",
+  "group": "jsts",
+  "repo": "pugjs__pug",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 122.0,
+    "checkS": 10.853,
+    "agentEditS": 2.699,
+    "totalS": 13.673
+  },
+  "tokens": {
+    "prompt": 238,
+    "completion": 292,
+    "total": 530
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\":[{\"path\":\"translate_pyih.py\",\"symbol\":\"substitute_xpred_type\",\"action\":\"replace\",\"code\":\"_XPRED_SUBSTITUTIONS = {\\n    'Callable': None,\\n    'None': None,\\n    'Set': None,\\n    'Mapping': None,\\n    'Regex': 'str',\\n    'int': 'Sequence[Any]',\\n    'slice': 'Sequence[Any]',\\n}\\n\\n\\ndef _apply_xpred_substitution(type_str: str, replacement, a_var: str) -> str:\\n    if replacement is None:\\n        return type_str\\n    return re.sub(r'\\\\b' + re.escape(a_var) + r'\\\\b', replacement, type_str)\\n\\n\\ndef substitute_xpred_type(type_str: str, variant: str, a_var: str) -> str:\\n    \\\"\\\"\\\"Substitute A type var in type strings for XPred variants.\\n\\n    For predicates, the element type is preserved but the input constraint changes.\\n    \\\"\\\"\\\"\\n    return _apply_xpred_substitution(type_str, _XPRED_SUBSTITUTIONS.get(variant), a_var)\\n\"}]}",
+  "promptTokens": 842,
+  "completionTokens": 264,
+  "latencyS": 7.547
+}

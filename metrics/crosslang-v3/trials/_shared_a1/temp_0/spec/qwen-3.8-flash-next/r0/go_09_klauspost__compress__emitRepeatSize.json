@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc emitRepeatSize(offset, length int) int {\n\ttype sizeRule struct {\n\t\tmatches func(offset, length int) bool\n\t\tresult  func(offset, length int) int\n\t}\n\n\trules := []sizeRule{\n\t\t{\n\t\t\tmatches: func(offset, length int) bool {\n\t\t\t\treturn length <= 4+4 || (length < 8+4 && offset < 2048)\n\t\t\t},\n\t\t\tresult: func(offset, length int) int {\n\t\t\t\treturn 2\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tmatches: func(offset, length int) bool {\n\t\t\t\treturn length < (1<<8)+4+4\n\t\t\t},\n\t\t\tresult: func(offset, length int) int {\n\t\t\t\treturn 3\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tmatches: func(offset, length int) bool {\n\t\t\t\treturn length < (1<<16)+(1<<8)+4\n\t\t\t},\n\t\t\tresult: func(offset, length int) int {\n\t\t\t\treturn 4\n\t\t\t},\n\t\t},\n\t\t{\n\t\t\tmatches: func(offset, length int) bool {\n\t\t\t\tconst maxRepeat = (1 << 24) - 1\n\t\t\t\tadj := length - ((1 << 16) - 4)\n\t\t\t\tleft := 0\n\t\t\t\tif adj > maxRepeat {\n\t\t\t\t\tleft = adj - maxRepeat + 4\n\t\t\t\t}\n\t\t\t\treturn left > 0\n\t\t\t},\n\t\t\tresult: func(offset, length int) int {\n\t\t\t\tconst maxRepeat = (1 << 24) - 1\n\t\t\t\tadj := length - ((1 << 16) - 4)\n\t\t\t\tleft := 0\n\t\t\t\tif adj > maxRepeat {\n\t\t\t\t\tleft = adj - maxRepeat + 4\n\t\t\t\t}\n\t\t\t\treturn 5 + emitRepeatSize(offset, left)\n\t\t\t},\n\t\t},\n\t}\n\n\tfor _, rule := range rules {\n\t\tif rule.matches(offset, length) {\n\t\t\treturn rule.result(offset, length)\n\t\t}\n\t}\n\n\treturn 5\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 31,
+  "completionTokens": 583,
+  "agentEditS": 4.9996
+}

@@ -1,0 +1,101 @@
+{
+  "task": "s2-funcy-parse-pyih-30953c",
+  "repo": "Suor/funcy",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 85.71,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_process_func_group', '_process_non_func_node'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 0,
+    "answerCheck": "unavailable",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5860.0,
+    "checkS": 364.97,
+    "agentEditS": 29.823,
+    "totalS": 400.653
+  },
+  "tokens": {
+    "prompt": 10988,
+    "completion": 6164,
+    "total": 17152
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom translate_pyih import parse_pyih\n\ndef test_empty_source():\n    result = parse_pyih('')\n    assert result == []\n\ndef test_comment_only():\n    source = '# hello world'\n    result = parse_pyih(source)\n    assert len(result) == 1\n    assert result[0]['kind'] == 'verbatim'\n    assert result[0]['text'] == '# hello world'\n\ndef test_simple_function_no_xfunc():\n    source = 'def foo(x: int) -> str:\\n    pass'\n    result = parse_pyih(source)\n    assert len(result) == 1\n    assert result[0]['kind'] == 'func_group'\n    assert result[0]['name'] == 'foo'\n    assert len(result[0]['overloads']) == 1\n    ov = result[0]['overloads'][0]\n    assert ov['name'] == 'foo'\n    assert ov['xfunc_param'] is None\n    assert ov['xfunc_kind'] is None\n    assert ov['return_type'] == 'str'\n    assert ov['coll_var'] is None\n    assert ov['coll_types'] is None\n\ndef test_verbatim_before_and_after_function():\n    source = '# header\\ndef foo():\\n    pass\\n# footer'\n    result = parse_pyih(source)\n    kinds = [item['kind'] for item in result]\n    assert 'verbatim' in kinds\n    assert 'func_group' in kinds\n\ndef test_trailing_newlines_ignored():\n    source = 'def foo():\\n    pass\\n\\n\\n'\n    result = parse_pyih(source)\n    func_groups = [item for item in result if item['kind'] == 'func_group']\n    assert len(func_groups) == 1\n    for item in result:\n        if item['kind'] == 'verbatim':\n            assert item['text'].strip() != ''\n\ndef test_multiple_consecutive_same_name_overloads():\n    source = 'def foo(x: int) -> str:\\n    pass\\ndef foo(x: float) -> int:\\n    pass'\n    result = parse_pyih(source)\n    func_groups = [item for item in result if item['kind'] == 'func_group']\n    assert len(func_groups) == 1\n    assert func_groups[0]['name'] == 'foo'\n    assert len(func_groups[0]['overloads']) == 2\n\ndef test_different_name_functions_not_grouped():\n    source = 'def foo():\\n    pass\\ndef bar():\\n    pass'\n    result = parse_pyih(source)\n    func_groups = [item for item in result if item['kind'] == 'func_group']\n    assert len(func_groups) == 2\n    assert func_groups[0]['name'] == 'foo'\n    assert func_groups[1]['name'] == 'bar'\n\ndef test_multiple_functions_interleaved_with_comments():\n    source = 'import os\\ndef foo():\\n    pass\\n# a comment\\ndef bar():\\n    pass\\n'\n    result = parse_pyih(source)\n    kinds = [item['kind'] for item in result]\n    assert kinds == ['verbatim', 'func_group', 'verbatim', 'func_group']\n    assert 'import os' in result[0]['text']\n    assert '# a comment' in result[2]['text']\n",
+    "generatedCount": 10,
+    "keptCount": 8,
+    "tokens": [
+      1017,
+      1068
+    ],
+    "synthTimeS": 5.86
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Caller 'parse_pyih' is unchanged.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_process_func_group'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_process_non_func_node'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_process_func_group', '_process_non_func_node'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import operator as _operator\n\n_BOOL_DISPATCH = {\n    \"true\": _operator.methodcaller('__bool__') and (lambda: True),\n    \"false\": lambda: False,\n}\n\ndef validate_bool(val):\n    if val is None:\n        return\n\n    if isinstance(val, bool):\n        return val\n    if not isinstance(val, str):\n        raise TypeError(\"Invalid type for casting: %s\" % val)\n\n    key = val.lower().strip()\n    if key not in _BOOL_DISPATCH:\n        raise ValueError(\"Invalid boolean: %s\" % val)\n    return _BOOL_DISPATCH[key]()\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 250,
+  "completionTokens": 147,
+  "agentEditS": 1.9347
+}

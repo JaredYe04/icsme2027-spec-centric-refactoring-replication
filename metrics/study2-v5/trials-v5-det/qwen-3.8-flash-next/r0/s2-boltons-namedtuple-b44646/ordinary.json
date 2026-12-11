@@ -1,0 +1,61 @@
+{
+  "task": "s2-boltons-namedtuple-b44646",
+  "repo": "mahmoud/boltons",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 80.77,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "ordinary",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_validate_field_names'] extracted cleanly; entry decisionNodes 17->6, combined=22.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 0,
+    "answerCheck": "unavailable",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 0.0,
+    "checkS": 0.608,
+    "agentEditS": 6.726,
+    "totalS": 7.334
+  },
+  "tokens": {
+    "prompt": 1871,
+    "completion": 1420,
+    "total": 3291
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_validate_field_names'] extracted cleanly; entry decisionNodes 17->6, combined=22.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

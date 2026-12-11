@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function startsWithPrimitive(input: string): boolean {\n  if (input.length === 0) return false;\n  const ch: string = input[0]!;\n\n  const singleCharPrimitive: Record<string, boolean> = {\n    '\"': true,\n    \"-\": true,\n  };\n  if (singleCharPrimitive[ch]) return true;\n  if (ch >= \"0\" && ch <= \"9\") return true;\n\n  const fullKeywords: string[] = [\"true\", \"false\", \"null\"];\n  if (fullKeywords.some((kw) => input.startsWith(kw))) return true;\n\n  const partialKeywords: string[] = [\"true\", \"false\", \"null\"];\n  if (\n    partialKeywords.some(\n      (kw) => kw.startsWith(input) && (kw !== \"null\" || input.length >= 2),\n    )\n  )\n    return true;\n\n  const lower: string = input.toLowerCase();\n  const booleanVariants: Record<string, boolean> = {\n    yes: true,\n    y: true,\n    on: true,\n    no: true,\n    off: true,\n  };\n  if (booleanVariants[lower]) return true;\n\n  return false;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 389,
+  "completionTokens": 304,
+  "agentEditS": 19.5971
+}

@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"dateutil/relativedelta.py\", \"symbol\": \"relativedelta._fix\", \"action\": \"replace\", \"code\": \"    _fix_rules = (\\n        ('microseconds', 999999, 'seconds'),\\n        ('seconds', 59, 'minutes'),\\n        ('minutes', 59, 'hours'),\\n        ('hours', 23, 'days'),\\n        ('months', 11, 'years'),\\n    )\\n\\n    @staticmethod\\n    def _fix_overflow(value, limit, lower_attr, upper_attr, obj):\\n        if abs(value) > limit:\\n            s = value // abs(value)\\n            div, mod = divmod(value * s, limit + 1)\\n            setattr(obj, lower_attr, mod * s)\\n            setattr(obj, upper_attr, getattr(obj, upper_attr) + div * s)\\n\\n    def _fix(self):\\n        for lower_attr, limit, upper_attr in self._fix_rules:\\n            self._fix_overflow(getattr(self, lower_attr), limit, lower_attr, upper_attr, self)\\n        self._has_time = int(bool(\\n            self.hours or self.minutes or self.seconds or self.microseconds\\n            or self.hour is not None or self.minute is not None\\n            or self.second is not None or self.microsecond is not None\\n        ))\"}]}",
+  "promptTokens": 1918,
+  "completionTokens": 332,
+  "latencyS": 1.547
+}

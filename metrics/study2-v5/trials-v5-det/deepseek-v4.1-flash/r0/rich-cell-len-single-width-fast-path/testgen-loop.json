@@ -1,0 +1,81 @@
+{
+  "task": "rich-cell-len-single-width-fast-path",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 0.0,
+  "coverageBin": "<50%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_truncate_to_cell_width'] extracted cleanly; entry decisionNodes 9->5, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7984.0,
+    "checkS": 1.593,
+    "agentEditS": 20.891,
+    "totalS": 30.468
+  },
+  "tokens": {
+    "prompt": 4150,
+    "completion": 1146,
+    "total": 5296
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom rich.cells import set_cell_size\n\ndef test_set_cell_size_single_cell_exact():\n    assert set_cell_size('hello', 5) == 'hello'\n\ndef test_set_cell_size_single_cell_pad():\n    assert set_cell_size('hi', 5) == 'hi   '\n\ndef test_set_cell_size_single_cell_truncate():\n    assert set_cell_size('hello world', 5) == 'hello'\n\ndef test_set_cell_size_single_cell_zero():\n    assert set_cell_size('abc', 0) == ''\n\ndef test_set_cell_size_single_cell_negative():\n    assert set_cell_size('abc', -3) == ''\n\ndef test_set_cell_size_wide_total_zero():\n    assert set_cell_size('日本語', 0) == ''\n\ndef test_set_cell_size_wide_total_negative():\n    assert set_cell_size('日本語', -1) == ''\n\ndef test_set_cell_size_wide_exact():\n    assert set_cell_size('日本語', 6) == '日本語'\n\ndef test_set_cell_size_wide_pad():\n    assert set_cell_size('日', 5) == '日   '\n\ndef test_set_cell_size_wide_truncate_odd_boundary():\n    result = set_cell_size('日本語', 3)\n    assert result == '日 '\n\ndef test_set_cell_size_wide_truncate_mid():\n    assert set_cell_size('日本語', 4) == '日本'\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      415,
+      340
+    ],
+    "synthTimeS": 7.984
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Caller 'set_cell_size' is unchanged.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_truncate_to_cell_width'] extracted cleanly; entry decisionNodes 9->5, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

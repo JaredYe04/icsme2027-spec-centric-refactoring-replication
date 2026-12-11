@@ -1,0 +1,91 @@
+{
+  "task": "s2-packaging-decompose-dev0-gap-36383a",
+  "repo": "pypa/packaging",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 26,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 746.38,
+    "checkS": 22.584,
+    "agentEditS": 15.983,
+    "totalS": 39.314
+  },
+  "tokens": {
+    "prompt": 7940,
+    "completion": 4240,
+    "total": 12180
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=5 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+      "tests": false,
+      "answerCheck": "changed",
+      "mismatches": 16,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=2 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=3).",
+      "tests": false,
+      "answerCheck": "changed",
+      "mismatches": 19,
+      "armAccepted": false
+    }
+  ]
+}

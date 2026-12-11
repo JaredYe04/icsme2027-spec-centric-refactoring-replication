@@ -1,0 +1,81 @@
+{
+  "task": "s2-jmespath-lexer-tokenize-42b767",
+  "repo": "jmespath/jmespath.py",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 72.73,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->3, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5110.0,
+    "checkS": 3.63,
+    "agentEditS": 24.676,
+    "totalS": 33.416
+  },
+  "tokens": {
+    "prompt": 6949,
+    "completion": 2855,
+    "total": 9804
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom jmespath.lexer import Lexer, LexerError\n\ndef _tokenize(expr):\n    \"\"\"Helper to collect all tokens from an expression.\"\"\"\n    lexer = Lexer()\n    return list(lexer.tokenize(expr))\n\ndef test_simple_tokens():\n    tokens = _tokenize('.')\n    types = [t['type'] for t in tokens]\n    assert types == ['dot', 'eof']\n    assert tokens[0]['value'] == '.'\n    assert tokens[0]['start'] == 0\n    assert tokens[0]['end'] == 1\n\ndef test_unquoted_identifier():\n    tokens = _tokenize('foo')\n    types = [t['type'] for t in tokens]\n    assert types == ['unquoted_identifier', 'eof']\n    assert tokens[0]['value'] == 'foo'\n    assert tokens[0]['start'] == 0\n    assert tokens[0]['end'] == 3\n\ndef test_flatten_and_filter_and_lbracket():\n    tokens = _tokenize('[]')\n    assert tokens[0]['type'] == 'flatten'\n    assert tokens[0]['value'] == '[]'\n    tokens = _tokenize('[?')\n    assert tokens[0]['type'] == 'filter'\n    assert tokens[0]['value'] == '[?'\n    tokens = _tokenize('[*]')\n    assert tokens[0]['type'] == 'lbracket'\n    assert tokens[0]['value'] == '['\n    assert tokens[1]['type'] == 'star'\n\ndef test_number_token():\n    tokens = _tokenize('123')\n    types = [t['type'] for t in tokens]\n    assert types == ['number', 'eof']\n    assert tokens[0]['value'] == 123\n    assert tokens[0]['start'] == 0\n    assert tokens[0]['end'] == 3\n\ndef test_negative_number():\n    tokens = _tokenize('-42')\n    assert tokens[0]['type'] == 'number'\n    assert tokens[0]['value'] == -42\n\ndef test_negative_number_alone_raises_error():\n    with pytest.raises(LexerError) as exc_info:\n        _tokenize('-')\n    assert 'Unknown token' in str(exc_info.value)\n\ndef test_comparison_operators():\n    tokens = _tokenize('<=')\n    assert tokens[0]['type'] == 'lte'\n    tokens = _tokenize('<')\n    assert tokens[0]['type'] == 'lt'\n    tokens = _tokenize('>=')\n    assert tokens[0]['type'] == 'gte'\n    tokens = _tokenize('>')\n    assert tokens[0]['type'] == 'gt'\n\ndef test_equality_and_inequality():\n    tokens = _tokenize('==')\n    assert tokens[0]['type'] == 'eq'\n    tokens = _tokenize('!=')\n    assert tokens[0]['type'] == 'ne'\n    tokens = _tokenize('!')\n    assert tokens[0]['type'] == 'not'\n\ndef test_single_equals_at_eof_raises_error():\n    with pytest.raises(LexerError) as exc_info:\n        _tokenize('=')\n    assert \"Unknown token '='\" in str(exc_info.value)\n\ndef test_unknown_token_raises_error():\n    with pytest.raises(LexerError) as exc_info:\n        _tokenize('~')\n    assert 'Unknown token' in str(exc_info.value)\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1093,
+      813
+    ],
+    "synthTimeS": 5.11
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 3->2).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

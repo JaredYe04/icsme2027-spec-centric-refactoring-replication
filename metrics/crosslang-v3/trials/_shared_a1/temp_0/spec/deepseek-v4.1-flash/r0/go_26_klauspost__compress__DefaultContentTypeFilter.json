@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n)\n\nvar excludeContainsDefault = []string{\"compress\", \"zip\", \"snappy\", \"lzma\", \"xz\", \"zstd\", \"brotli\", \"stuffit\"}\nvar excludePrefixDefault = []string{\"video/\", \"audio/\", \"image/jp\"}\n\n// contentFilters is an ordered lookup of exclusion rules. The first matching\n// rule determines the result. A nil entry means \"not excluded by this rule\".\ntype contentRule struct {\n\tmatches func(string) bool\n}\n\nfunc buildContentRules() []contentRule {\n\tcontainsRules := make([]contentRule, 0, len(excludeContainsDefault)+len(excludePrefixDefault))\n\tfor _, s := range excludeContainsDefault {\n\t\tsub := s\n\t\tcontainsRules = append(containsRules, contentRule{matches: func(ct string) bool { return strings.Contains(ct, sub) }})\n\t}\n\tfor _, p := range excludePrefixDefault {\n\t\tprefix := p\n\t\tcontainsRules = append(containsRules, contentRule{matches: func(ct string) bool { return strings.HasPrefix(ct, prefix) }})\n\t}\n\treturn containsRules\n}\n\nvar contentRules = buildContentRules()\n\nfunc DefaultContentTypeFilter(ct string) bool {\n\tct = strings.TrimSpace(strings.ToLower(ct))\n\tif ct == \"\" {\n\t\treturn true\n\t}\n\tfor _, rule := range contentRules {\n\t\tif rule.matches(ct) {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn true\n}\n\nvar _ = map[bool]struct{}{true: {}, false: {}}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 227,
+  "completionTokens": 400,
+  "agentEditS": 2.474
+}

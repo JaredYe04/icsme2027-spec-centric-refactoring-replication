@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.lang.reflect.Method;\nimport java.time.Duration;\nimport java.util.regex.Pattern;\n\npublic class Solution {\n    private static final char ESCAPE_CHAR = '\\\\';\n    private static final char SEPARATOR_CHAR = ',';\n\n    private enum ParseState {\n        FIELD,\n        ESCAPE\n    }\n\n    public static String[] parseStringArray(String value)\n       {\n          if (value == null || value.isEmpty()) {\n             return new String[0];\n          }\n\n          var resultList = new ArrayList<String>();\n          var state = ParseState.FIELD;\n          var currentField = new StringBuilder();\n          for (var c : value.toCharArray())\n          {\n             switch (state) {\n                case ESCAPE:\n                   currentField.append(c);\n                   state = ParseState.FIELD;\n                   break;\n                case FIELD:\n                default:\n                   if (c == ESCAPE_CHAR) {\n                      state = ParseState.ESCAPE;\n                   }\n                   else if (c == SEPARATOR_CHAR) {\n                      resultList.add(currentField.toString());\n                      currentField.setLength(0);\n                   }\n                   else {\n                      currentField.append(c);\n                   }\n                   break;\n             }\n          }\n\n          if (state == ParseState.ESCAPE) {\n             throw new IllegalArgumentException(String.format(\"Unterminated escape sequence in property value: %s\", value));\n          }\n\n          resultList.add(currentField.toString());\n          return resultList.toArray(new String[0]);\n       }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 433,
+  "completionTokens": 405,
+  "agentEditS": 16.0887
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n)\n\nvar excludeContainsDefault = []string{\"compress\", \"zip\", \"snappy\", \"lzma\", \"xz\", \"zstd\", \"brotli\", \"stuffit\"}\nvar excludePrefixDefault = []string{\"video/\", \"audio/\", \"image/jp\"}\n\nfunc DefaultContentTypeFilter(ct string) bool {\n\tct = strings.TrimSpace(strings.ToLower(ct))\n\tif ct == \"\" {\n\t\treturn true\n\t}\n\n\treturn !isExcludedContentType(ct)\n}\n\nfunc isExcludedContentType(ct string) bool {\n\tfor _, s := range excludeContainsDefault {\n\t\tif strings.Contains(ct, s) {\n\t\t\treturn true\n\t\t}\n\t}\n\n\tfor _, prefix := range excludePrefixDefault {\n\t\tif strings.HasPrefix(ct, prefix) {\n\t\t\treturn true\n\t\t}\n\t}\n\n\treturn false\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 317,
+  "completionTokens": 221,
+  "agentEditS": 2.2314
+}

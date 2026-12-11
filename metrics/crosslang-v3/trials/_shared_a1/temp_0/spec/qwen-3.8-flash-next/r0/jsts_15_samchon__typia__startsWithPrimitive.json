@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function startsWithPrimitive(input: string): boolean {\n  if (input.length === 0) return false;\n  const ch: string = input[0]!;\n\n  // ── single-character dispatch: quote, digit range, or minus ──\n  if (ch === '\"' || ch === \"-\") return true;\n  if (ch >= \"0\" && ch <= \"9\") return true;\n\n  // ── keyword tables ──\n  const KEYWORDS = [\"true\", \"false\", \"null\"] as const;\n  const BOOLEAN_WORDS = new Set([\"yes\", \"y\", \"on\", \"no\", \"off\"]);\n\n  const lower: string = input.toLowerCase();\n\n  type Check = (input: string, lower: string, ch: string, len: number) => boolean;\n\n  const CHECKS: readonly Check[] = [\n    // Rule 4 – input starts with a full keyword\n    (inp) => KEYWORDS.some((kw) => inp.startsWith(kw)),\n\n    // Rule 5 – input is a prefix of a keyword (\"null\" needs ≥ 2 chars)\n    (inp, _lower, _ch, len) =>\n      KEYWORDS.some((kw) => kw.startsWith(inp) && (kw !== \"null\" || len >= 2)),\n\n    // Rule 6 – case-insensitive boolean string variant\n    (_inp, l) => BOOLEAN_WORDS.has(l),\n  ] as const;\n\n  for (const check of CHECKS) {\n    if (check(input, lower, ch, input.length)) return true;\n  }\n\n  return false;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 256,
+  "completionTokens": 384,
+  "agentEditS": 4.0254
+}

@@ -1,0 +1,61 @@
+{
+  "task": "s2-boltons-spooledstringio-seek-44a859",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 92.86,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=5).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 10,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 35.24,
+    "inputSynthMs": 0.0,
+    "checkS": 0.818,
+    "agentEditS": 25.208,
+    "totalS": 26.062
+  },
+  "tokens": {
+    "prompt": 2037,
+    "completion": 415,
+    "total": 2452
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=5).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

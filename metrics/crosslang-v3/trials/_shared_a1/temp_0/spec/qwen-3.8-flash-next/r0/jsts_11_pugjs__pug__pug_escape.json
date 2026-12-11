@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "var pug_match_html = /[\"&<>]/;\n\nfunction getHtmlEscape(charCode) {\n  switch (charCode) {\n    case 34: return '&quot;';\n    case 38: return '&amp;';\n    case 60: return '&lt;';\n    case 62: return '&gt;';\n    default: return null;\n  }\n}\n\nfunction pug_escape(_html) {\n  var html = '' + _html;\n  var regexResult = pug_match_html.exec(html);\n  if (!regexResult) return _html;\n\n  var result = '';\n  var i, lastIndex, escape;\n  for (i = regexResult.index, lastIndex = 0; i < html.length; i++) {\n    escape = getHtmlEscape(html.charCodeAt(i));\n    if (escape === null) continue;\n    if (lastIndex !== i) result += html.substring(lastIndex, i);\n    lastIndex = i + 1;\n    result += escape;\n  }\n  if (lastIndex !== i) return result + html.substring(lastIndex, i);\n  else return result;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 502,
+  "completionTokens": 266,
+  "agentEditS": 5.0859
+}

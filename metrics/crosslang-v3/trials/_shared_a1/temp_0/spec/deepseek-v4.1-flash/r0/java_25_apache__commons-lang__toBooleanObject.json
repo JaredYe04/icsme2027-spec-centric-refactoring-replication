@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.function.Consumer;\n\npublic class Solution {\n    public static Boolean toBooleanObject(final Integer value, final Integer trueValue, final Integer falseValue, final Integer nullValue) {\n        if (value == null) {\n            // Null input: dispatch on which target is null, preserving precedence trueValue, falseValue, nullValue.\n            final int nullIdx = (trueValue == null) ? 0 : (falseValue == null) ? 1 : (nullValue == null) ? 2 : -1;\n            switch (nullIdx) {\n                case 0: return Boolean.TRUE;\n                case 1: return Boolean.FALSE;\n                case 2: return null;\n                default: break;\n            }\n        } else {\n            final int matchIdx = value.equals(trueValue) ? 0\n                    : value.equals(falseValue) ? 1\n                    : value.equals(nullValue) ? 2\n                    : -1;\n            switch (matchIdx) {\n                case 0: return Boolean.TRUE;\n                case 1: return Boolean.FALSE;\n                case 2: return null;\n                default: break;\n            }\n        }\n        throw new IllegalArgumentException(\"The Integer did not match any specified value\");\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 554,
+  "completionTokens": 349,
+  "agentEditS": 27.1641
+}

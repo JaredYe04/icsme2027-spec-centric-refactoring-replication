@@ -1,0 +1,61 @@
+{
+  "task": "s2-rich-cell-len-d540ee",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "diff-check-only",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": true,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_cell_len_with_special', '_apply_special_override', '_is_special_override'] extracted cleanly; entry decisionNodes 7->2, combined=8.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": false,
+    "devPytestSilentRegression": true,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 1,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 2503.16,
+    "checkS": 5.938,
+    "agentEditS": 24.786,
+    "totalS": 33.227
+  },
+  "tokens": {
+    "prompt": 1434,
+    "completion": 819,
+    "total": 2253
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_cell_len_with_special', '_apply_special_override', '_is_special_override'] extracted cleanly; entry decisionNodes 7->2, combined=8.",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\ndef _expand_leading_tabs(line: str, start_column: int = 0) -> str:\n    column = start_column\n    parts = []\n    index = 0\n    while index < len(line):\n        c = line[index]\n        if c == \" \":\n            parts.append(\" \")\n            column += 1\n        elif c == \"\\t\":\n            size = 4 - column % 4\n            parts.append(\" \" * size)\n            column += size\n        else:\n            break\n        index += 1\n    return \"\".join(parts) + line[index:]\n\ndef _strip_continuation_indent(line: str, columns: int) -> str:\n    width = 0\n    index = 0\n    while index < len(line) and width < columns:\n        char = line[index]\n        if char == \" \":\n            width += 1\n        elif char == \"\\t\":\n            width += 4 - width % 4\n        else:\n            break\n        index += 1\n\n    if width < columns:\n        return \"\"\n\n    prefix = \" \" * (width - columns)\n\n    remaining = line[index:]\n    if index < len(line) and line[index] == \" \":\n        if \"\\t\" not in remaining:\n            return prefix + remaining\n    elif index == len(line) or line[index] != \"\\t\":\n        return prefix + line[index:]\n\n    return prefix + _expand_leading_tabs(remaining, width)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 475,
+  "completionTokens": 365,
+  "agentEditS": 3.2786
+}

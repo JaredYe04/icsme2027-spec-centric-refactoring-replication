@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function getConnectionHeaderTokens(value: string | string[] | number | undefined): string[] {\n\tif (value === undefined) {\n\t\treturn [];\n\t}\n\n\tconst extractTokens = (input: string | string[] | number): string[] => {\n\t\tconst values = Array.isArray(input) ? input : [input];\n\t\tconst tokens: string[] = [];\n\n\t\tfor (const item of values) {\n\t\t\tfor (const token of String(item).split(',')) {\n\t\t\t\tconst normalizedToken = token.trim().toLowerCase();\n\n\t\t\t\tif (normalizedToken.length > 0) {\n\t\t\t\t\ttokens.push(normalizedToken);\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\treturn tokens;\n\t};\n\n\treturn extractTokens(value);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 323,
+  "completionTokens": 209,
+  "agentEditS": 6.222
+}

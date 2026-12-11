@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-decode-543a90",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 65.0,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_decode_label', '_decode_prepare'] extracted cleanly; entry decisionNodes 16->6, combined=16.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9187.0,
+    "checkS": 1.323,
+    "agentEditS": 3.664,
+    "totalS": 14.175
+  },
+  "tokens": {
+    "prompt": 4531,
+    "completion": 1632,
+    "total": 6163
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import decode\nfrom idna import IDNAError\n\ndef test_decode_basic_ascii():\n    assert decode('example.com') == 'example.com'\n\ndef test_decode_punycode_label():\n    assert decode('xn--bcher-kva.example') == 'bücher.example'\n\ndef test_decode_bytes_input():\n    assert decode(b'example.com') == 'example.com'\n\ndef test_decode_invalid_ascii_bytes_raises():\n    with pytest.raises(IDNAError):\n        decode(b'\\xff\\xfe')\n\ndef test_decode_invalid_type_raises():\n    with pytest.raises(IDNAError):\n        decode(12345)\n\ndef test_decode_empty_domain_raises():\n    with pytest.raises(IDNAError):\n        decode('')\n\ndef test_decode_empty_label_raises():\n    with pytest.raises(IDNAError):\n        decode('example..com')\n\ndef test_decode_trailing_dot_preserved():\n    assert decode('example.com.') == 'example.com.'\n\ndef test_decode_strict_rejects_unicode_dots():\n    assert decode('example。com') == 'example.com'\n    with pytest.raises(IDNAError):\n        decode('example。com', strict=True)\n\ndef test_decode_display_passthrough_invalid_xn_label():\n    invalid = 'xn--notvalid!!'\n    assert decode(invalid, display=True) == invalid.lower()\n    with pytest.raises(IDNAError):\n        decode(invalid)\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      880,
+      383
+    ],
+    "synthTimeS": 9.187
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_decode_label', '_decode_prepare'] extracted cleanly; entry decisionNodes 16->6, combined=16.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

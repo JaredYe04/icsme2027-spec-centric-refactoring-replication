@@ -1,0 +1,71 @@
+{
+  "task": "packaging-canonicalize-version-dispatch",
+  "repo": "pypa/packaging",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_format_release_segment', '_parse_version_or_legacy'] extracted cleanly; entry decisionNodes 9->6, combined=10.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7015.0,
+    "checkS": 6.895,
+    "agentEditS": 11.628,
+    "totalS": 25.538
+  },
+  "tokens": {
+    "prompt": 2224,
+    "completion": 1191,
+    "total": 3415
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.utils import canonicalize_version\nfrom packaging.version import Version\n\ndef test_canonicalize_version_strips_trailing_zeros_by_default():\n    assert canonicalize_version('1.0.0') == '1'\n    assert canonicalize_version('1.2.0.0') == '1.2'\n    assert canonicalize_version('2.0') == '2'\n\ndef test_canonicalize_version_no_strip():\n    assert canonicalize_version('1.0.0', strip_trailing_zero=False) == '1.0.0'\n    assert canonicalize_version('1.2.0', strip_trailing_zero=False) == '1.2.0'\n\ndef test_canonicalize_version_with_epoch():\n    assert canonicalize_version('1!1.0') == '1!1'\n    assert canonicalize_version('2!1.2.0') == '2!1.2'\n\ndef test_canonicalize_version_with_prerelease():\n    assert canonicalize_version('1.0a1') == '1a1'\n    assert canonicalize_version('1.0rc2') == '1rc2'\n    assert canonicalize_version('1.0.0b3') == '1b3'\n\ndef test_canonicalize_version_with_post_and_dev():\n    assert canonicalize_version('1.0.post1') == '1.post1'\n    assert canonicalize_version('1.0.dev1') == '1.dev1'\n    assert canonicalize_version('1.0.post2.dev3') == '1.post2.dev3'\n\ndef test_canonicalize_version_with_local():\n    assert canonicalize_version('1.0+abc') == '1+abc'\n    assert canonicalize_version('1.0.0+abc.1') == '1+abc.1'\n\ndef test_canonicalize_version_all_components():\n    assert canonicalize_version('1!2.0.0rc1.post2.dev3+local.4') == '1!2rc1.post2.dev3+local.4'\n\ndef test_canonicalize_version_invalid_string_returns_input():\n    assert canonicalize_version('not a version!!') == 'not a version!!'\n    assert canonicalize_version('') == ''\n\ndef test_canonicalize_version_accepts_version_object():\n    result = canonicalize_version(Version('1.0.0'))\n    assert result == '1'\n    result_no_strip = canonicalize_version(Version('1.0.0'), strip_trailing_zero=False)\n    assert result_no_strip == '1.0.0'\n\ndef test_canonicalize_version_single_zero_release():\n    assert canonicalize_version('0') == '0'\n    assert canonicalize_version('0.0') == '0'\n    assert canonicalize_version('0.0.0', strip_trailing_zero=False) == '0.0.0'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      485,
+      633
+    ],
+    "synthTimeS": 7.015
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_format_release_segment', '_parse_version_or_legacy'] extracted cleanly; entry decisionNodes 9->6, combined=10.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

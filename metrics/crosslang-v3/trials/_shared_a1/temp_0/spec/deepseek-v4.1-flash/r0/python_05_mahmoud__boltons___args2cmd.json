@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def _args2cmd(args, sep=' '):\n    # see strutils\n    result = []\n    needquote = False\n\n    def _process_arg(arg):\n        bs_buf = []\n        parts = []\n\n        needquote = (\" \" in arg) or (\"\\t\" in arg) or not arg\n        if needquote:\n            parts.append('\"')\n\n        for c in arg:\n            if c == '\\\\':\n                bs_buf.append(c)\n            elif c == '\"':\n                parts.append('\\\\' * len(bs_buf) * 2)\n                bs_buf = []\n                parts.append('\\\\\"')\n            else:\n                if bs_buf:\n                    parts.extend(bs_buf)\n                    bs_buf = []\n                parts.append(c)\n\n        if bs_buf:\n            parts.extend(bs_buf)\n\n        if needquote:\n            parts.extend(bs_buf)\n            parts.append('\"')\n\n        return needquote, parts\n\n    for arg in args:\n        if result:\n            result.append(' ')\n\n        needquote, parts = _process_arg(arg)\n        result.extend(parts)\n\n    return ''.join(result)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 201,
+  "completionTokens": 302,
+  "agentEditS": 3.3313
+}

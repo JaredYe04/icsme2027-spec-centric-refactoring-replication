@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.IOException;\nimport java.nio.charset.Charset;\n\npublic class Solution {\n\n    private static boolean isReplaceableChar(char c) {\n        return c == '\\n' || c == '\\r' || c == '\\t';\n    }\n\n    public static String cleanName(String name) {\n        int len = name.length();\n        StringBuilder sb = null;\n\n        int start = 0;\n        int end = len;\n\n        // Trim leading whitespace\n        while (start < end && Character.isWhitespace(name.charAt(start))) {\n            start++;\n        }\n\n        // Trim trailing whitespace\n        while (end > start && Character.isWhitespace(name.charAt(end - 1))) {\n            end--;\n        }\n\n        for (int i = start; i < end; i++) {\n            char c = name.charAt(i);\n\n            if (isReplaceableChar(c)) {\n                if (sb == null) {\n                    sb = new StringBuilder(len);\n                    sb.append(name, start, i);\n                }\n                if (c != '\\n') {\n                    sb.append(' ');\n                }\n            } else if (sb != null) {\n                sb.append(c);\n            }\n        }\n\n        // If no replacements were needed, return the trimmed slice\n        return sb == null ? name.substring(start, end) : sb.toString();\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 589,
+  "completionTokens": 347,
+  "agentEditS": 3.7221
+}

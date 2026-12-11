@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/click/utils.py\", \"symbol\": \"_make_default_short_help\", \"action\": \"insert_before\", \"code\": \"def _process_help_words(help: str) -> list[str]:\\n    \\\"\\\"\\\"Extract and pre-process the first paragraph of help text.\\n\\n    :meta private:\\n    \\\"\\\"\\\"\\n    words = help.partition(\\\"\\\\n\\\\n\\\")[0].split()\\n    return words[1:] if words and words[0] == \\\"\\\\b\\\" else words\"}, {\"path\": \"src/click/utils.py\", \"symbol\": \"_make_default_short_help\", \"action\": \"replace\", \"code\": \"def _make_default_short_help(help: str, max_length: int = 45) -> str:\\n    \\\"\\\"\\\"Returns a condensed version of help string.\\n\\n    :meta private:\\n    \\\"\\\"\\\"\\n    words = _process_help_words(help)\\n    return _truncate_text(words, max_length)\"}]}",
+  "promptTokens": 1564,
+  "completionTokens": 215,
+  "latencyS": 1.687
+}

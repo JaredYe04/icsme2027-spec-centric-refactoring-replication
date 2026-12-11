@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/packaging/ranges.py\", \"before\": \"    guard_result = _pick(\\n        [\\n            (lambda: len(lower_trim) > diff + 1, lambda: True),\\n            (lambda: span > budget, lambda: True),\\n        ],\\n        False,\\n    )\", \"after\": \"    guard_result = _pick(\\n        [\\n            (lambda: len(lower_trim) > diff + 1, lambda: True),\\n            (lambda: len(lower_trim) > diff, lambda: True),\\n            (lambda: span > budget, lambda: True),\\n        ],\\n        False,\\n    )\"}]}",
+  "promptTokens": 2207,
+  "completionTokens": 155,
+  "latencyS": 2.656
+}

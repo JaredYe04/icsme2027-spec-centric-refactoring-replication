@@ -1,0 +1,81 @@
+{
+  "task": "s2-funcy-parse-pyih-30953c",
+  "repo": "Suor/funcy",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 85.71,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_emit_nonfunction_verbatim', '_scan_overload_group'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 16578.0,
+    "checkS": 2.479,
+    "agentEditS": 31.21,
+    "totalS": 50.267
+  },
+  "tokens": {
+    "prompt": 8601,
+    "completion": 3377,
+    "total": 11978
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import ast\nimport pytest\nfrom translate_pyih import parse_pyih\n\ndef test_empty_source_returns_empty_list():\n    assert parse_pyih('') == []\n\ndef test_only_whitespace_returns_no_items():\n    assert parse_pyih('\\n\\n   \\n') == []\n\ndef test_single_verbatim_comment():\n    src = '# just a comment\\n'\n    items = parse_pyih(src)\n    assert len(items) == 1\n    assert items[0]['kind'] == 'verbatim'\n    assert items[0]['text'] == '# just a comment'\n\ndef test_single_function_group_no_overloads_metadata():\n    src = \"def foo(x: int) -> str:\\n    return ''\\n\"\n    items = parse_pyih(src)\n    groups = [it for it in items if it['kind'] == 'func_group']\n    assert len(groups) == 1\n    assert groups[0]['name'] == 'foo'\n    assert len(groups[0]['overloads']) == 1\n    ov = groups[0]['overloads'][0]\n    assert ov['name'] == 'foo'\n    assert ('x', 'int') in ov['params']\n    assert ov['return_type'] == 'str'\n    assert ov['xfunc_param'] is None\n    assert ov['xfunc_kind'] is None\n\ndef test_verbatim_before_and_after_function():\n    src = 'a = 1\\n\\ndef foo() -> None:\\n    pass\\n\\nb = 2\\n'\n    items = parse_pyih(src)\n    kinds = [it['kind'] for it in items]\n    assert kinds.count('verbatim') >= 1\n    assert kinds.count('func_group') == 1\n\ndef test_multiple_overloads_grouped():\n    src = 'def foo(x: int) -> int:\\n    ...\\ndef foo(x: str) -> str:\\n    ...\\n'\n    items = parse_pyih(src)\n    groups = [it for it in items if it['kind'] == 'func_group']\n    assert len(groups) == 1\n    assert len(groups[0]['overloads']) == 2\n\ndef test_distinct_function_names_split_groups():\n    src = 'def foo(x: int) -> int:\\n    ...\\ndef bar(y: str) -> str:\\n    ...\\n'\n    items = parse_pyih(src)\n    groups = [it for it in items if it['kind'] == 'func_group']\n    assert len(groups) == 2\n    names = {g['name'] for g in groups}\n    assert names == {'foo', 'bar'}\n\ndef test_invalid_syntax_raises_syntax_error():\n    with pytest.raises(SyntaxError):\n        parse_pyih('def foo(:\\n    pass\\n')\n\ndef test_overload_dict_has_expected_keys():\n    src = 'def foo(a: int) -> None:\\n    pass\\n'\n    items = parse_pyih(src)\n    ov = items[0]['overloads'][0]\n    for key in ('name', 'params', 'return_type', 'xfunc_param', 'xfunc_kind', 'xfunc_a', 'xfunc_b', 'coll_var', 'coll_types', 'xfunc_skip'):\n        assert key in ov\n\ndef test_trailing_verbatim_after_function_captured():\n    src = 'def foo() -> None:\\n    pass\\n\\n# trailing comment\\n'\n    items = parse_pyih(src)\n    assert any((it['kind'] == 'verbatim' and 'trailing' in it['text'] for it in items))\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1000,
+      829
+    ],
+    "synthTimeS": 16.578
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_append_verbatim_if_present'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_emit_nonfunction_verbatim', '_scan_overload_group'] extracted cleanly; entry decisionNodes 7->4, combined=7.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"errors\"\n\t\"fmt\"\n\t\"strings\"\n)\n\nfunc isValidSchemeName(s string) error {\n\tif first := s[0]; 'a' > first || 'z' < first {\n\t\treturn errors.New(\"must start with a letter\")\n\t}\n\tfor i := 1; i < len(s); i++ {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase 'a' <= c && c <= 'z':\n\t\t\tcontinue\n\t\tcase '0' <= c && c <= '9':\n\t\t\tcontinue\n\t\tcase c == '.' || c == '+' || c == '-':\n\t\t\tcontinue\n\t\t}\n\t\treturn fmt.Errorf(\"may not contain %q\", c)\n\t}\n\treturn nil\n}\n\nfunc normalizeScheme(s string) (string, error) {\n\ts = strings.ToLower(s)\n\tif err := isValidSchemeName(s); err != nil {\n\t\treturn \"\", err\n\t}\n\treturn s, nil\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 329,
+  "completionTokens": 254,
+  "agentEditS": 3.8639
+}

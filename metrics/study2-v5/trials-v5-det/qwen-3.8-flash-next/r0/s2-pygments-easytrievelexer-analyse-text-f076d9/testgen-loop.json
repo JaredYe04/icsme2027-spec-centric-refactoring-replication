@@ -1,0 +1,71 @@
+{
+  "task": "s2-pygments-easytrievelexer-analyse-text-f076d9",
+  "repo": "pygments/pygments",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 76.09,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 8->3, if 7->3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4485.0,
+    "checkS": 5.159,
+    "agentEditS": 6.178,
+    "totalS": 15.821
+  },
+  "tokens": {
+    "prompt": 4008,
+    "completion": 1276,
+    "total": 5284
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from pygments.lexers.scripting import EasytrieveLexer\n\ndef test_empty_string():\n    lexer = EasytrieveLexer()\n    result = lexer.analyse_text('')\n    assert 0.0 <= result <= 1.0\n\ndef test_none_of_the_keywords():\n    lexer = EasytrieveLexer()\n    result = lexer.analyse_text(\"x = 1 + 2\\nprint('hello')\\n\")\n    assert result == 0.0\n\ndef test_job_and_proc_and_endproc():\n    lexer = EasytrieveLexer()\n    text = 'JOB TESTJOB\\nPROC\\nEND-PROC\\n'\n    result = lexer.analyse_text(text)\n    assert 0.0 <= result <= 1.0\n\ndef test_job_only():\n    lexer = EasytrieveLexer()\n    text = 'JOB TESTJOB\\n'\n    result = lexer.analyse_text(text)\n    assert 0.0 <= result <= 1.0\n\ndef test_job_with_file_and_report():\n    lexer = EasytrieveLexer()\n    text = 'JOB TESTJOB\\nFILE F1 RECORD 80\\nREPORT RPT1\\n'\n    result = lexer.analyse_text(text)\n    assert 0.0 <= result <= 1.0\n\ndef test_leading_empty_and_comment_lines_removed():\n    lexer = EasytrieveLexer()\n    text = '\\n\\nJOB TESTJOB\\n'\n    result = lexer.analyse_text(text)\n    assert 0.0 <= result <= 1.0\n",
+    "generatedCount": 10,
+    "keptCount": 6,
+    "tokens": [
+      845,
+      623
+    ],
+    "synthTimeS": 4.485
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 8->3, if 7->3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

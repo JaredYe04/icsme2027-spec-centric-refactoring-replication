@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const parseNoProxyEntry = (entry) => {\n  let entryHost = entry;\n  let entryPort = 0;\n\n  if (entryHost.charAt(0) === '[') {\n    const bracketIndex = entryHost.indexOf(']');\n\n    if (bracketIndex === -1) {\n      // fall through to non-bracket parsing\n    } else {\n      const host = entryHost.slice(1, bracketIndex);\n      const rest = entryHost.slice(bracketIndex + 1);\n\n      if (rest.charAt(0) === ':' && /^\\d+$/.test(rest.slice(1))) {\n        entryPort = Number.parseInt(rest.slice(1), 10);\n      }\n\n      return [host, entryPort];\n    }\n  }\n\n  const firstColon = entryHost.indexOf(':');\n  const lastColon = entryHost.lastIndexOf(':');\n\n  if (\n    firstColon !== -1 &&\n    firstColon === lastColon &&\n    /^\\d+$/.test(entryHost.slice(lastColon + 1))\n  ) {\n    entryPort = Number.parseInt(entryHost.slice(lastColon + 1), 10);\n    entryHost = entryHost.slice(0, lastColon);\n  }\n\n  return [entryHost, entryPort];\n};\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 250,
+  "completionTokens": 324,
+  "agentEditS": 2.3955
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const ONLY_WILDCARD_REG_EXP_STR = '[^]*'\nconst TAIL_WILDCARD_REG_EXP_STR = '(?:|/[^]*)'\nconst LABEL_REG_EXP_STR = '[^/]+'\n\nfunction compareKey(a: string, b: string): number {\n  type Rule = (a: string, b: string) => number | undefined\n  const rules: Rule[] = [\n    (a, b) => (a.length === 1 && b.length === 1 ? (a < b ? -1 : 1) : undefined),\n    (a, b) => (a.length === 1 && b.length !== 1 ? -1 : undefined),\n    (a, b) => (b.length === 1 && a.length !== 1 ? 1 : undefined),\n    (a, b) =>\n      (a === ONLY_WILDCARD_REG_EXP_STR || a === TAIL_WILDCARD_REG_EXP_STR) &&\n      b === ONLY_WILDCARD_REG_EXP_STR\n        ? -1\n        : undefined,\n    (a, b) =>\n      (a === ONLY_WILDCARD_REG_EXP_STR || a === TAIL_WILDCARD_REG_EXP_STR) &&\n      b !== ONLY_WILDCARD_REG_EXP_STR\n        ? 1\n        : undefined,\n    (a, b) => (b === ONLY_WILDCARD_REG_EXP_STR || b === TAIL_WILDCARD_REG_EXP_STR ? -1 : undefined),\n    (a, b) => (a === LABEL_REG_EXP_STR ? 1 : undefined),\n    (a, b) => (a !== LABEL_REG_EXP_STR && b === LABEL_REG_EXP_STR ? -1 : undefined),\n    (a, b) => (a.length === b.length ? (a < b ? -1 : 1) : undefined),\n    (a, b) => (a.length !== b.length ? b.length - a.length : undefined),\n  ]\n  for (const rule of rules) {\n    const res = rule(a, b)\n    if (res !== undefined) {\n      return res\n    }\n  }\n  // unreachable: last rule covers all remaining cases\n  throw new Error('unreachable')\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 141,
+  "completionTokens": 537,
+  "agentEditS": 5.8788
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\nfrom typing import Any, Callable, Optional\n\n# Lookup table mapping lowercase strings to boolean values.\n_BOOL_CONVERSIONS: dict[str, bool] = {\n    \"false\": False,\n    \"no\": False,\n    \"off\": False,\n    \"true\": True,\n    \"yes\": True,\n    \"on\": True,\n}\n\n# Ordered list of numeric conversion functions tried during value parsing.\n_NUMERIC_CONVERSIONS: tuple[Callable[[str], int | float], ...] = (\n    int,\n    float,\n)\n\n\ndef _string_to_value(value: Any) -> Any:\n    if value is None:\n        return \"\"\n    for conversion in _NUMERIC_CONVERSIONS:\n        try:\n            converted = conversion(value)\n            if conversion is int or converted == float(value):\n                return converted\n        except (TypeError, ValueError):\n            pass\n    lowered = value.lower()\n    if lowered in _BOOL_CONVERSIONS:\n        return _BOOL_CONVERSIONS[lowered]\n    return value\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 272,
+  "completionTokens": 247,
+  "agentEditS": 2.8682
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n)\n\nfunc trimWindowsEscapedTrailingDotSpace(s string) string {\n\tfor len(s) > 0 {\n\t\tc := s[len(s)-1]\n\t\tif c == '.' || c == ' ' {\n\t\t\ts = s[:len(s)-1]\n\t\t\tcontinue\n\t\t}\n\t\tif len(s) < 3 {\n\t\t\treturn s\n\t\t}\n\t\ttail := s[len(s)-3:]\n\t\tif !strings.EqualFold(tail, \"%2e\") && tail != \"%20\" {\n\t\t\treturn s\n\t\t}\n\t\ts = s[:len(s)-3]\n\t}\n\treturn s\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 138,
+  "completionTokens": 181,
+  "agentEditS": 1.4047
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"bytes\"\n)\n\nfunc quotedParamEnd(b []byte, open int) int {\n\tend := bytes.IndexByte(b[open+1:], '\"')\n\tif end < 0 {\n\t\treturn -1\n\t}\n\tend += open + 1\n\n\t// Count trailing backslashes to determine if the quote is escaped.\n\tescaped := false\n\tfor j := end - 1; j > open && b[j] == '\\\\'; j-- {\n\t\tescaped = !escaped\n\t}\n\n\t// If the first closing quote was escaped, scan forward for an\n\t// unescaped closing quote.\n\tif escaped {\n\t\tend++\n\t\tfor end < len(b) {\n\t\t\tswitch b[end] {\n\t\t\tcase '\\\\':\n\t\t\t\tend++\n\t\t\tcase '\"':\n\t\t\t\tgoto found\n\t\t\tdefault:\n\t\t\t}\n\t\t\tend++\n\t\t}\n\t\treturn -1\n\tfound:\n\t}\n\n\t// Advance past the (now validated) closing quote.\n\tend++\n\tif end == len(b) {\n\t\treturn -1\n\t}\n\n\t// After the closing quote, locate the parameter delimiter.\n\tswitch {\n\tcase b[end] == ';':\n\t\treturn end\n\tdefault:\n\t\tif semi := bytes.IndexByte(b[end:], ';'); semi >= 0 {\n\t\t\treturn end + semi\n\t\t}\n\t\treturn -1\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 395,
+  "completionTokens": 377,
+  "agentEditS": 2.8914
+}

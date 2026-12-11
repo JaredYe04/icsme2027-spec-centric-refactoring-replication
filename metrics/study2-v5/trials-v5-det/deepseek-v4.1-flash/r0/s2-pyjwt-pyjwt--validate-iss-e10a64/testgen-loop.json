@@ -1,0 +1,71 @@
+{
+  "task": "s2-pyjwt-pyjwt--validate-iss-e10a64",
+  "repo": "jpadilla/pyjwt",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7547.0,
+    "checkS": 3.837,
+    "agentEditS": 4.43,
+    "totalS": 15.814
+  },
+  "tokens": {
+    "prompt": 1178,
+    "completion": 829,
+    "total": 2007
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom jwt.api_jwt import PyJWT\nfrom jwt.exceptions import InvalidIssuerError, MissingRequiredClaimError\n\ndef _make_jwt():\n    return PyJWT()\n\ndef test_validate_iss_none_returns_early():\n    jwt = _make_jwt()\n    assert jwt._validate_iss({}, None) is None\n\ndef test_validate_iss_missing_claim_raises():\n    jwt = _make_jwt()\n    with pytest.raises(MissingRequiredClaimError):\n        jwt._validate_iss({}, 'expected-issuer')\n\ndef test_validate_iss_non_string_payload_issuer_raises():\n    jwt = _make_jwt()\n    with pytest.raises(InvalidIssuerError):\n        jwt._validate_iss({'iss': 12345}, 'expected-issuer')\n\ndef test_validate_iss_matching_string():\n    jwt = _make_jwt()\n    assert jwt._validate_iss({'iss': 'my-issuer'}, 'my-issuer') is None\n\ndef test_validate_iss_mismatched_string_raises():\n    jwt = _make_jwt()\n    with pytest.raises(InvalidIssuerError):\n        jwt._validate_iss({'iss': 'other-issuer'}, 'my-issuer')\n\ndef test_validate_iss_container_match():\n    jwt = _make_jwt()\n    assert jwt._validate_iss({'iss': 'issuer-a'}, ['issuer-a', 'issuer-b']) is None\n\ndef test_validate_iss_container_no_match_raises():\n    jwt = _make_jwt()\n    with pytest.raises(InvalidIssuerError):\n        jwt._validate_iss({'iss': 'issuer-c'}, ('issuer-a', 'issuer-b'))\n\ndef test_validate_iss_container_set_match():\n    jwt = _make_jwt()\n    assert jwt._validate_iss({'iss': 'x'}, {'x', 'y'}) is None\n\ndef test_validate_iss_invalid_container_type_raises():\n    jwt = _make_jwt()\n    with pytest.raises(InvalidIssuerError):\n        jwt._validate_iss({'iss': 'some-issuer'}, 42)\n\ndef test_validate_iss_empty_strings():\n    jwt = _make_jwt()\n    assert jwt._validate_iss({'iss': ''}, '') is None\n    with pytest.raises(InvalidIssuerError):\n        jwt._validate_iss({'iss': ''}, 'non-empty')\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      353,
+      576
+    ],
+    "synthTimeS": 7.547
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

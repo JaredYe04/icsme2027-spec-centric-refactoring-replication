@@ -1,0 +1,71 @@
+{
+  "task": "s2-attrs-matches-re-c0a2b6",
+  "repo": "python-attrs/attrs",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 8390.0,
+    "checkS": 5.086,
+    "agentEditS": 14.875,
+    "totalS": 28.351
+  },
+  "tokens": {
+    "prompt": 1532,
+    "completion": 1117,
+    "total": 2649
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import re\nimport pytest\nfrom attr.validators import matches_re\n\ndef test_matches_re_fullmatch_default_success():\n    v = matches_re('\\\\d+')\n    v(None, None, '12345')\n\ndef test_matches_re_invalid_func_raises_value_error():\n    with pytest.raises(ValueError) as exc:\n        matches_re('\\\\d+', func=re.findall)\n    assert 'func' in str(exc.value)\n\ndef test_matches_re_flags_with_precompiled_pattern_raises_type_error():\n    pat = re.compile('\\\\d+')\n    with pytest.raises(TypeError):\n        matches_re(pat, flags=re.IGNORECASE)\n\ndef test_matches_re_flags_applied_with_string_pattern():\n    v = matches_re('[a-z]+', flags=re.IGNORECASE)\n    v(None, None, 'HeLLo')\n",
+    "generatedCount": 10,
+    "keptCount": 4,
+    "tokens": [
+      553,
+      537
+    ],
+    "synthTimeS": 8.39
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

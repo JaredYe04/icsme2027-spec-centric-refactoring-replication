@@ -1,0 +1,71 @@
+{
+  "task": "s2-rich-cell-len-d540ee",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_cell_len_with_special', '_apply_special_override', '_is_special_override'] extracted cleanly; entry decisionNodes 7->2, combined=8.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": false,
+    "devPytestSilentRegression": true,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 1,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 12625.0,
+    "checkS": 2.528,
+    "agentEditS": 24.786,
+    "totalS": 39.939
+  },
+  "tokens": {
+    "prompt": 1971,
+    "completion": 1152,
+    "total": 3123
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom rich.cells import _cell_len\n\ndef test_empty_string():\n    assert _cell_len('', 'auto') == 0\n\ndef test_ascii_single_cell():\n    assert _cell_len('hello', 'auto') == 5\n\ndef test_ascii_with_spaces():\n    assert _cell_len('a b c', 'auto') == 5\n\ndef test_cjk_wide_characters():\n    assert _cell_len('你好', 'auto') == 4\n\ndef test_mixed_wide_and_narrow():\n    assert _cell_len('a你b', 'auto') == 4\n\ndef test_zero_width_joiner_emoji():\n    result = _cell_len('👨\\u200d👩\\u200d👧', 'auto')\n    assert result >= 2\n\ndef test_variation_selector_16():\n    result = _cell_len('❤️', 'auto')\n    assert result >= 1\n\ndef test_latest_unicode_version():\n    assert _cell_len('abc', 'latest') == 3\n\ndef test_combining_characters():\n    assert _cell_len('é', 'auto') == 1\n\ndef test_only_variation_selector():\n    assert _cell_len('️', 'auto') == 0\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      537,
+      333
+    ],
+    "synthTimeS": 12.625
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_cell_len_with_special', '_apply_special_override', '_is_special_override'] extracted cleanly; entry decisionNodes 7->2, combined=8.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

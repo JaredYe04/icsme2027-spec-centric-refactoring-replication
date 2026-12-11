@@ -1,0 +1,71 @@
+{
+  "task": "s2-tomlkit-parse-rfc3339-fcc07e",
+  "repo": "python-poetry/tomlkit",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 93.75,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->2, if 4->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13141.0,
+    "checkS": 5.735,
+    "agentEditS": 19.928,
+    "totalS": 38.804
+  },
+  "tokens": {
+    "prompt": 2762,
+    "completion": 1461,
+    "total": 4223
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom datetime import datetime, date, time, timezone, timedelta\nfrom tomlkit._utils import parse_rfc3339\n\ndef test_parse_rfc3339_datetime_with_z():\n    result = parse_rfc3339('1979-05-27T07:32:00Z')\n    assert result == datetime(1979, 5, 27, 7, 32, 0, tzinfo=timezone.utc)\n    assert result.tzinfo is not None\n\ndef test_parse_rfc3339_datetime_with_positive_offset():\n    result = parse_rfc3339('1979-05-27T07:32:00+01:30')\n    assert result == datetime(1979, 5, 27, 7, 32, 0, tzinfo=timezone(timedelta(hours=1, minutes=30)))\n\ndef test_parse_rfc3339_datetime_with_negative_offset():\n    result = parse_rfc3339('1979-05-27T07:32:00-05:00')\n    assert result == datetime(1979, 5, 27, 7, 32, 0, tzinfo=timezone(timedelta(hours=-5)))\n\ndef test_parse_rfc3339_datetime_with_fraction():\n    result = parse_rfc3339('1979-05-27T07:32:00.999999Z')\n    assert result.microsecond == 999999\n    assert result.second == 0\n\ndef test_parse_rfc3339_datetime_short_fraction_padded():\n    result = parse_rfc3339('1979-05-27T07:32:00.5Z')\n    assert result.microsecond == 500000\n\ndef test_parse_rfc3339_datetime_without_timezone():\n    result = parse_rfc3339('1979-05-27T07:32:00')\n    assert result == datetime(1979, 5, 27, 7, 32, 0)\n    assert result.tzinfo is None\n\ndef test_parse_rfc3339_datetime_no_seconds():\n    result = parse_rfc3339('1979-05-27T07:32Z')\n    assert result == datetime(1979, 5, 27, 7, 32, 0, tzinfo=timezone.utc)\n\ndef test_parse_rfc3339_date_only():\n    result = parse_rfc3339('1979-05-27')\n    assert result == date(1979, 5, 27)\n    assert not isinstance(result, datetime)\n\ndef test_parse_rfc3339_time_only():\n    result = parse_rfc3339('07:32:00')\n    assert result == time(7, 32, 0)\n    assert not isinstance(result, datetime)\n\ndef test_parse_rfc3339_time_with_fraction():\n    result = parse_rfc3339('07:32:00.123')\n    assert result == time(7, 32, 0, 123000)\n\ndef test_parse_rfc3339_invalid_raises():\n    with pytest.raises(ValueError):\n        parse_rfc3339('not a valid timestamp')\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      638,
+      719
+    ],
+    "synthTimeS": 13.141
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->2, if 4->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

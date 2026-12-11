@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def validate_bool(val):\n    if val is None:\n        return None\n\n    if isinstance(val, bool):\n        return val\n\n    if not isinstance(val, str):\n        raise TypeError(\"Invalid type for casting: %s\" % val)\n\n    normalized = val.lower().strip()\n    dispatch = {\n        \"true\": True,\n        \"false\": False,\n    }\n    if normalized in dispatch:\n        return dispatch[normalized]\n\n    raise ValueError(\"Invalid boolean: %s\" % val)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 243,
+  "completionTokens": 130,
+  "agentEditS": 1.6815
+}

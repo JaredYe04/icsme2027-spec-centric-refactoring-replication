@@ -1,0 +1,71 @@
+{
+  "task": "rich-cell-len-single-width-fast-path",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 0.0,
+  "coverageBin": "<50%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_binary_search_truncate', '_fit_single_cell_widths'] extracted cleanly; entry decisionNodes 9->4, combined=10.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3672.0,
+    "checkS": 0.651,
+    "agentEditS": 2.601,
+    "totalS": 6.925
+  },
+  "tokens": {
+    "prompt": 2199,
+    "completion": 1040,
+    "total": 3239
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom rich.cells import set_cell_size\n\ndef test_short_ascii_string_padding():\n    result = set_cell_size('hi', 10)\n    assert result == 'hi' + ' ' * 8\n\ndef test_truncate_ascii_string():\n    assert set_cell_size('hello world', 5) == 'hello'\n\ndef test_exact_ascii_no_change():\n    assert set_cell_size('hello', 5) == 'hello'\n\ndef test_wide_cjk_padding():\n    result = set_cell_size('你好', 10)\n    assert result == '你好' + ' ' * 6\n\ndef test_wide_char_at_boundary_gets_replaced_with_space():\n    result = set_cell_size('你好', 1)\n    assert result == ' '\n\ndef test_total_zero_returns_empty():\n    assert set_cell_size('你好', 0) == ''\n\ndef test_empty_string():\n    assert set_cell_size('', 0) == ''\n    assert set_cell_size('', 5) == '     '\n\ndef test_single_char_no_padding():\n    assert set_cell_size('a', 1) == 'a'\n\ndef test_mixed_width_text():\n    result = set_cell_size('a你b', 7)\n    assert result == 'a你b' + ' ' * 3\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      453,
+      569
+    ],
+    "synthTimeS": 3.672
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_binary_search_truncate', '_fit_single_cell_widths'] extracted cleanly; entry decisionNodes 9->4, combined=10.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

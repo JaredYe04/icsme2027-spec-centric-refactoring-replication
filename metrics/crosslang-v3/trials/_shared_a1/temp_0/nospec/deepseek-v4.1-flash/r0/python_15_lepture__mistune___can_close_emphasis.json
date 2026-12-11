@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef _is_punctuation(char: str) -> bool:\n    return not char.isspace() and not char.isalnum()\n\n\ndef _can_close_emphasis(text: str, start: int, size: int, marker: str) -> bool:\n    previous = text[start - 1] if start > 0 else \"\\n\"\n    next_char = text[start + size] if start + size < len(text) else \"\\n\"\n\n    # Each predicate receives (previous, next_char, marker) and mirrors the\n    # original early-return checks in the same order. A ``True`` result means\n    # the emphasis cannot be closed and ``False`` is returned.\n    _closing_guards = (\n        lambda p, n, m: m == \"_\" and p.isalnum() and n.isalnum(),\n        lambda p, n, m: p.isspace(),\n        lambda p, n, m: _is_punctuation(p) and not n.isspace() and not _is_punctuation(n),\n    )\n\n    if any(guard(previous, next_char, marker) for guard in _closing_guards):\n        return False\n    return True\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 301,
+  "completionTokens": 838,
+  "agentEditS": 53.074
+}

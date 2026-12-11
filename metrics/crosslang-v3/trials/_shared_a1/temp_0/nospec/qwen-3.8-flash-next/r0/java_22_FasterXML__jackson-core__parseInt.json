@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.math.BigDecimal;\nimport java.math.BigInteger;\n\npublic class Solution {\n    private static int skipLeadingPlus(char[] ch, int off, int len) {\n        if (len > 0 && ch[off] == '+') {\n            return off + 1;\n        }\n        return off;\n    }\n\n    public static int parseInt(char[] ch, int off, int len)\n        {\n            if (len > 0 && ch[off] == '+') {\n                len--;\n            }\n            off = skipLeadingPlus(ch, off, len + (ch[off] == '+' ? 1 : 0));\n    \n            int num = ch[off + len - 1] - '0';\n    \n            switch(len) {\n            case 9:\n            \tnum += (ch[off++] - '0') * 100000000;\n            case 8:\n            \tnum += (ch[off++] - '0') * 10000000;\n            case 7:\n            \tnum += (ch[off++] - '0') * 1000000;\n            case 6:\n            \tnum += (ch[off++] - '0') * 100000;\n            case 5:\n            \tnum += (ch[off++] - '0') * 10000;\n            case 4:\n            \tnum += (ch[off++] - '0') * 1000;\n            case 3:\n            \tnum += (ch[off++] - '0') * 100;\n            case 2:\n            \tnum += (ch[off] - '0') * 10;\n            }\n            return num;\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 509,
+  "completionTokens": 458,
+  "agentEditS": 5.1081
+}

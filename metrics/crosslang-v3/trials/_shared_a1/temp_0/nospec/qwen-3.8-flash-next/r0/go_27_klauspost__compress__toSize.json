@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc multiplierForSuffix(suffix string) (int, error) {\n\tswitch suffix {\n\tcase \"G\", \"GB\", \"GIB\":\n\t\treturn 1 << 30, nil\n\tcase \"M\", \"MB\", \"MIB\":\n\t\treturn 1 << 20, nil\n\tcase \"K\", \"KB\", \"KIB\":\n\t\treturn 1 << 10, nil\n\tcase \"B\", \"\":\n\t\treturn 1, nil\n\tdefault:\n\t\treturn 0, fmt.Errorf(\"unknown size suffix: %v\", suffix)\n\t}\n}\n\nfunc toSize(size string) (int64, error) {\n\tsize = strings.ToUpper(strings.TrimSpace(size))\n\tfirstLetter := strings.IndexFunc(size, unicode.IsLetter)\n\tif firstLetter == -1 {\n\t\tfirstLetter = len(size)\n\t}\n\n\tbytesString, multiple := size[:firstLetter], size[firstLetter:]\n\tbytes, err := strconv.ParseInt(bytesString, 10, 64)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\"unable to parse size: %v\", err)\n\t}\n\n\tmultiplier, err := multiplierForSuffix(multiple)\n\tif err != nil {\n\t\treturn 0, err\n\t}\n\treturn bytes * int64(multiplier), nil\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 415,
+  "completionTokens": 354,
+  "agentEditS": 5.705
+}

@@ -1,0 +1,63 @@
+{
+  "task": "go_11_pelletier__go-toml__appendBasicString",
+  "language": "go",
+  "group": "go",
+  "repo": "pelletier__go-toml",
+  "origin": "oss-src",
+  "refactorKind": "extract_helper",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees"
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 152.67,
+    "inputSynthMs": 0.0,
+    "checkS": 12.619,
+    "agentEditS": 8.995,
+    "totalS": 21.766
+  },
+  "tokens": {
+    "prompt": 934,
+    "completion": 983,
+    "total": 1917
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "caller complexity not reduced (branches before=10, after=9; stmts before=28, after=24)",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

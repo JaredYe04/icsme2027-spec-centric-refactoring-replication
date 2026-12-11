@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc isCanonicalName(name []byte) bool {\n\tupper := true\n\tfor _, c := range name {\n\t\tif upper {\n\t\t\tif c >= 'a' && c <= 'z' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t} else {\n\t\t\tif c >= 'A' && c <= 'Z' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t}\n\t\tupper = c == '-'\n\t}\n\treturn true\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 239,
+  "completionTokens": 127,
+  "agentEditS": 1.3908
+}

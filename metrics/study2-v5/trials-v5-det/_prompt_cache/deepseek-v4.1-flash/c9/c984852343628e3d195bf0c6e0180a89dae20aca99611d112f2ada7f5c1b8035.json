@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/click/types.py\", \"symbol\": \"_guess_type\", \"action\": \"replace\", \"code\": \"def _guess_type(\\n    ty: type[t.Any] | ParamType[t.Any] | None,\\n    default: t.Any | None,\\n) -> type[t.Any] | tuple[type[t.Any], ...] | ParamType[t.Any] | None:\\n    \\\"\\\"\\\"Infer a type from *ty* or *default*.\\n\\n    Returns *ty* unchanged when it is not ``None``.  Otherwise inspects\\n    *default* to produce a ``type``, a ``tuple`` of types (for tuple\\n    defaults), or ``None``.\\n    \\\"\\\"\\\"\\n    rules: tuple[tuple[t.Callable[[t.Any], bool], t.Callable[[t.Any], t.Any]], ...] = (\\n        (lambda _: ty is not None, lambda _: ty),\\n        (lambda d: d is None, lambda _: None),\\n        (lambda d: not isinstance(d, (tuple, list)), lambda d: type(d)),\\n        (lambda d: not d, lambda _: None),\\n    )\\n\\n    for predicate, handler in rules:\\n        if predicate(default):\\n            return handler(default)\\n\\n    item = default[0]\\n    if isinstance(item, (tuple, list)):\\n        return tuple(map(type, item))\\n\\n    return type(item)\\n\"}]}",
+  "promptTokens": 224,
+  "completionTokens": 329,
+  "latencyS": 1.484
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import re\n\ndef _parse_host_and_port(netloc, default_port='8000'):\n    if '[' in netloc and ']' in netloc:\n        host = netloc.split(']')[0][1:]\n        port = (netloc.split(']:') + [default_port])[1]\n    elif ':' in netloc:\n        host, port = (netloc.split(':') + [default_port])[:2]\n    elif netloc == \"\":\n        host, port = \"0.0.0.0\", default_port\n    else:\n        host, port = netloc, default_port\n    return host, port\n\ndef parse_address(netloc, default_port='8000'):\n    if re.match(r'unix:(//)?', netloc):\n        return re.split(r'unix:(//)?', netloc)[-1]\n\n    if netloc.startswith(\"fd://\"):\n        fd = netloc[5:]\n        try:\n            return int(fd)\n        except ValueError:\n            raise RuntimeError(\"%r is not a valid file descriptor.\" % fd) from None\n\n    if netloc.startswith(\"tcp://\"):\n        netloc = netloc.split(\"tcp://\")[1]\n\n    host, port = _parse_host_and_port(netloc, default_port)\n\n    try:\n        port = int(port)\n    except ValueError:\n        raise RuntimeError(\"%r is not a valid port number.\" % port)\n\n    return host.lower(), port\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 425,
+  "completionTokens": 342,
+  "agentEditS": 2.6441
+}

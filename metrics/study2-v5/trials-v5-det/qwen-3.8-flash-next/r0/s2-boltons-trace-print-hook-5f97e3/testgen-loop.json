@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-trace-print-hook-5f97e3",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 80.0,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6609.0,
+    "checkS": 0.728,
+    "agentEditS": 5.03,
+    "totalS": 12.367
+  },
+  "tokens": {
+    "prompt": 1415,
+    "completion": 2029,
+    "total": 3444
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import io\nimport sys\nfrom boltons.debugutils import trace_print_hook, _UNSET\n\ndef test_get_event_default_result():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('get', 'MyLabel', [1, 2, 3], 'myattr')\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'MyLabel' in output\n    assert 'list' in output\n    assert 'myattr' in output\n    assert output.startswith('get   ')\n\ndef test_get_event_with_result():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('get', 'TestLabel', {'k': 1}, 'mykey', result=42)\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert '42' in output\n    assert 'TestLabel' in output\n    assert 'dict' in output\n    assert 'mykey' in output\n\ndef test_set_event():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('set', 'Label', [1, 2], 'attr', args=('newval',))\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'newval' in output\n    assert 'Label' in output\n    assert 'list' in output\n    assert 'attr' in output\n    assert output.startswith('set   ')\n\ndef test_del_event():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('del', 'DelLabel', 'hello', 'myattr')\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'DelLabel' in output\n    assert 'str' in output\n    assert 'myattr' in output\n    assert output.startswith('del   ')\n\ndef test_call_event_no_kwargs_no_result():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('call', 'CallLbl', 123, 'method', args=(1, 'two'))\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'CallLbl' in output\n    assert 'int' in output\n    assert 'method' in output\n    assert output.startswith('call  ')\n\ndef test_call_event_with_kwargs():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('call', 'KWLabel', 0, 'func', args=(10,), kwargs={'key': 'val'})\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'KWLabel' in output\n    assert 'key=' in output\n    assert 'func' in output\n    assert output.startswith('call  ')\n\ndef test_return_event_with_result():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('return', 'RetLbl', None, 'compute', args=(5,), result='done')\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'RetLbl' in output\n    assert 'NoneType' in output\n    assert 'compute' in output\n    assert 'done' in output\n    assert '->' in output\n    assert output.startswith('return')\n\ndef test_raise_event():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('raise', 'ErrLbl', 'obj', 'attr', args=(ValueError('boom'),))\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'ErrLbl' in output\n    assert 'str' in output\n    assert 'attr' in output\n    assert output.startswith('raise ')\n\ndef test_call_event_with_kwargs_and_result():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        trace_print_hook('return', 'FullLbl', [], 'method', args=(1, 2), kwargs={'x': 3}, result=99)\n    finally:\n        sys.stdout = sys_stdout\n    output = captured.getvalue()\n    assert 'FullLbl' in output\n    assert 'list' in output\n    assert 'method' in output\n    assert '99' in output\n    assert 'x=' in output\n    assert '->' in output\n\ndef test_returns_none():\n    captured = io.StringIO()\n    sys_stdout = sys.stdout\n    sys.stdout = captured\n    try:\n        ret = trace_print_hook('get', 'N', 0, 'a')\n    finally:\n        sys.stdout = sys_stdout\n    assert ret is None\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      512,
+      1145
+    ],
+    "synthTimeS": 6.609
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

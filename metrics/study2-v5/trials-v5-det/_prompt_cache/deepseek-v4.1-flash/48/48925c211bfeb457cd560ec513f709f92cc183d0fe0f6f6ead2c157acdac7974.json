@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"pygments/lexers/sql.py\", \"symbol\": \"TransactSqlLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(text):\\n        if tsql_declare_re.search(text):\\n            # Found T-SQL variable declaration.\\n            return 1.0\\n        rating = _tsql_analyse_rating(text)\\n        rating += _tsql_extra_rating(text)\\n        return rating\"}]}",
+  "promptTokens": 3230,
+  "completionTokens": 111,
+  "latencyS": 1.828
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef remove_dot_segments(path: str) -> str:\n    \"\"\"Section 5.2.4.\"\"\"\n    out: list[str] = []\n    while path:\n        action = None\n        for pattern, handler in _DISPATCH:\n            if pattern(path):\n                action = handler\n                break\n        path = action(path, out)\n    return \"\".join(out)\n\n\ndef _strip_leading_parent(path: str, out: list[str]) -> str:\n    return path[3:]\n\n\ndef _strip_leading_dot_slash(path: str, out: list[str]) -> str:\n    return path[2:]\n\n\ndef _replace_trailing_dot(path: str, out: list[str]) -> str:\n    return \"/\"\n\n\ndef _pop_and_replace(path: str, out: list[str]) -> str:\n    if out:\n        out.pop()\n    return \"/\" + path[4:]\n\n\ndef _clear(path: str, out: list[str]) -> str:\n    return \"\"\n\n\ndef _append_segment(path: str, out: list[str]) -> str:\n    end = path.find(\"/\", 1)\n    end = len(path) if end == -1 else end\n    out.append(path[:end])\n    return path[end:]\n\n\n_DISPATCH = (\n    (lambda p: p.startswith(\"../\"), _strip_leading_parent),\n    (lambda p: p.startswith((\"./\", \"/./\")), _strip_leading_dot_slash),\n    (lambda p: p == \"/.\", _replace_trailing_dot),\n    (lambda p: p.startswith(\"/../\") or p == \"/..\", _pop_and_replace),\n    (lambda p: p in (\".\", \"..\"), _clear),\n    (lambda p: True, _append_segment),\n)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 134,
+  "completionTokens": 466,
+  "agentEditS": 3.6364
+}

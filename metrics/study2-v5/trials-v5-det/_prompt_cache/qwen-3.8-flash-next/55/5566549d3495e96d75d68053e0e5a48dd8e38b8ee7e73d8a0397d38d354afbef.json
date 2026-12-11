@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/werkzeug/urls.py\", \"symbol\": \"_compute_netloc\", \"action\": \"replace\", \"code\": \"def _compute_netloc(parts: t.Any) -> str:\\n    \\\"\\\"\\\"Compute the netloc component for :func:`uri_to_iri` using\\n    a dispatch table and short-circuit evaluation.\\n    \\\"\\\"\\\"\\n    netloc = _decode_idna(parts.hostname) if parts.hostname else \\\"\\\"\\n\\n    netloc = f\\\"[{netloc}]\\\" if \\\":\\\" in netloc and netloc else netloc\\n    netloc = f\\\"{netloc}:{parts.port}\\\" if parts.port is not None and netloc else netloc\\n\\n    user_part: str = (\\n        _unquote_user(parts.username)\\n        + (f\\\":{_unquote_user(parts.password)}\\\" if parts.password is not None else \\\"\\\")\\n        if parts.username is not None\\n        else \\\"\\\"\\n    )\\n\\n    return f\\\"{user_part}@{netloc}\\\" if user_part else netloc\"}]}",
+  "promptTokens": 1009,
+  "completionTokens": 235,
+  "latencyS": 1.469
+}

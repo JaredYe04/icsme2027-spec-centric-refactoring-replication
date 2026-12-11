@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function scanLastPossibleEmStrongDelClosers(src: string): EmStrongDelCloserHintFrame {\n  const lastPossibleEmStrongCloserIndex: LastPossibleEmStrongCloserIndex = { '*': -1, _: -1 };\n  let lastPossibleDelCloserIndex = -1;\n  const len = src.length;\n\n  function isCharAfterWhitespace(idx: number): boolean {\n    if (idx === 0) return false;\n    const p = src[idx - 1];\n    return p !== ' ' && p !== '\\t' && p !== '\\n' && p !== '\\r' && p !== '\\f';\n  }\n\n  for (let i = 0; i < len; i++) {\n    const ch = src[i];\n    if (ch !== '*' && ch !== '_' && ch !== '~') {\n      continue;\n    }\n    // A leading run has no predecessor, same as one after a line break.\n    if (isCharAfterWhitespace(i)) {\n      if (ch === '~') {\n        lastPossibleDelCloserIndex = i;\n      } else {\n        lastPossibleEmStrongCloserIndex[ch] = i;\n      }\n    }\n    let j = i + 1;\n    while (j < len && src[j] === ch) {\n      j++;\n    }\n    i = j - 1;\n  }\n  return {\n    maskedSrc: src,\n    lastPossibleEmStrongCloserIndex,\n    lastPossibleDelCloserIndex,\n  };\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 486,
+  "completionTokens": 358,
+  "agentEditS": 3.0585
+}

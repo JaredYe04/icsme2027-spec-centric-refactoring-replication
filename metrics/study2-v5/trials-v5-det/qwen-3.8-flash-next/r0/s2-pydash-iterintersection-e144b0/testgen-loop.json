@@ -1,0 +1,71 @@
+{
+  "task": "s2-pydash-iterintersection-e144b0",
+  "repo": "dgilland/pydash",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_iterintersection_value_matches'] extracted cleanly; entry decisionNodes 10->8, combined=11.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3797.0,
+    "checkS": 2.868,
+    "agentEditS": 5.924,
+    "totalS": 12.589
+  },
+  "tokens": {
+    "prompt": 1369,
+    "completion": 1207,
+    "total": 2576
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from pydash.arrays import iterintersection\n\ndef test_iterintersection_basic():\n    result = list(iterintersection([1, 2, 3], [2, 3, 4]))\n    assert result == [2, 3]\n\ndef test_iterintersection_no_overlap():\n    result = list(iterintersection([1, 2], [3, 4]))\n    assert result == []\n\ndef test_iterintersection_empty_other():\n    result = list(iterintersection([1, 2, 3], []))\n    assert result == []\n\ndef test_iterintersection_empty_array():\n    result = list(iterintersection([], [1, 2, 3]))\n    assert result == []\n\ndef test_iterintersection_duplicates_in_array():\n    result = list(iterintersection([1, 1, 2, 2], [1, 2]))\n    assert result == [1, 2]\n\ndef test_iterintersection_duplicates_in_other():\n    result = list(iterintersection([1, 2], [1, 1, 2, 2]))\n    assert result == [1, 2]\n\ndef test_iterintersection_with_iteratee():\n    result = list(iterintersection(['apple', 'banana'], ['APPLE', 'BANANA'], iteratee=lambda x: x.lower()))\n    assert result == ['apple', 'banana']\n\ndef test_iterintersection_preserves_array_order():\n    result = list(iterintersection([3, 1, 2], [2, 1, 3]))\n    assert result == [3, 1, 2]\n\ndef test_iterintersection_mixed_types():\n    result = list(iterintersection([1, 'a', None, 2], [None, 1, 'a']))\n    assert result == [1, 'a', None]\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      444,
+      474
+    ],
+    "synthTimeS": 3.797
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_iterintersection_value_matches'] extracted cleanly; entry decisionNodes 10->8, combined=11.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "task": "s2-rich-console--collect-renderables-9e8d7a",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 83.33,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_apply_style_if_present', '_resolve_render_strategy'] extracted cleanly; entry decisionNodes 8->5, combined=8.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6016.0,
+    "checkS": 27.762,
+    "agentEditS": 22.387,
+    "totalS": 56.165
+  },
+  "tokens": {
+    "prompt": 9502,
+    "completion": 4099,
+    "total": 13601
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom io import StringIO\nfrom rich.console import Console\nfrom rich.text import Text\nfrom rich.segment import Segment\n\ndef _make_console(**kwargs):\n    \"\"\"Create a Console with a non-interactive file for testing.\"\"\"\n    return Console(file=StringIO(), force_terminal=False, **kwargs)\n\ndef test_collect_renderables_empty_objects():\n    console = _make_console()\n    result = console._collect_renderables(objects=[], sep=' ', end='\\n')\n    assert result == []\n\ndef test_collect_renderables_single_string():\n    console = _make_console()\n    result = console._collect_renderables(objects=['hello'], sep=' ', end='\\n')\n    assert len(result) == 1\n    assert isinstance(result[0], Text)\n    assert result[0].plain == 'hello'\n\ndef test_collect_renderables_multiple_strings_joined_by_sep():\n    console = _make_console()\n    result = console._collect_renderables(objects=['hello', 'world'], sep=' ', end='\\n')\n    assert len(result) == 1\n    assert result[0].plain == 'hello world'\n\ndef test_collect_renderables_text_objects():\n    console = _make_console()\n    t1 = Text('foo')\n    t2 = Text('bar')\n    result = console._collect_renderables(objects=[t1, t2], sep='-', end='\\n')\n    assert len(result) == 1\n    assert result[0].plain == 'foo-bar'\n\ndef test_collect_renderables_mixed_str_and_text():\n    console = _make_console()\n    result = console._collect_renderables(objects=['a', Text('b'), 'c'], sep=',', end='\\n')\n    assert len(result) == 1\n    assert result[0].plain == 'a,b,c'\n\ndef test_collect_renderables_console_renderable_triggers_check_text():\n    console = _make_console()\n    from rich.align import Align\n    align_obj = Align(Text('aligned'))\n    result = console._collect_renderables(objects=['before', align_obj, 'after'], sep=' ', end='\\n')\n    assert len(result) == 3\n\ndef test_collect_renderables_justify_wraps_in_align():\n    console = _make_console()\n    from rich.align import Align\n    result = console._collect_renderables(objects=['centered text'], sep=' ', end='\\n', justify='center')\n    assert len(result) == 1\n    assert isinstance(result[0], Align)\n    assert result[0].align == 'center'\n\ndef test_collect_renderables_highlight_none_uses_console_default():\n    console = _make_console(highlight=True)\n    result = console._collect_renderables(objects=['123'], sep=' ', end='\\n', highlight=None)\n    assert len(result) == 1\n    assert result[0].plain == '123'\n",
+    "generatedCount": 10,
+    "keptCount": 8,
+    "tokens": [
+      901,
+      918
+    ],
+    "synthTimeS": 6.016
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_resolve_highlighter'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_apply_style_if_present', '_resolve_render_strategy'] extracted cleanly; entry decisionNodes 8->5, combined=8.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_apply_style_if_present', '_resolve_render_strategy'] extracted cleanly; entry decisionNodes 8->5, combined=8.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

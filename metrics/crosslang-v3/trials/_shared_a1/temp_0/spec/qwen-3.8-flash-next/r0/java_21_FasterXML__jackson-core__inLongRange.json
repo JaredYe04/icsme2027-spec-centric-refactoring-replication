@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.math.BigDecimal;\nimport java.math.BigInteger;\n\npublic class Solution {\n    private final static String MIN_LONG_STR_NO_SIGN = String.valueOf(Long.MIN_VALUE).substring(1);\n    private final static String MAX_LONG_STR = String.valueOf(Long.MAX_VALUE);\n\n    private enum LengthRelation {\n        SHORTER { boolean evaluate(char[] ch, int off, int cmpLen) { return true; } },\n        LONGER   { boolean evaluate(char[] ch, int off, int cmpLen) { return false; } },\n        EQUAL    {\n            boolean evaluate(char[] ch, int off, int cmpLen) {\n                return compareChars(ch, off, cmpLen);\n            }\n        };\n        abstract boolean evaluate(char[] ch, int off, int cmpLen);\n    }\n\n    private static boolean compareChars(char[] ch, int off, int cmpLen) {\n        String cmpStr = (cmpLen == MIN_LONG_STR_NO_SIGN.length()) ? MIN_LONG_STR_NO_SIGN : MAX_LONG_STR;\n        for (int i = 0; i < cmpLen; ++i) {\n            int diff = ch[off + i] - cmpStr.charAt(i);\n            if (diff != 0) {\n                return diff < 0;\n            }\n        }\n        return true;\n    }\n\n    private static LengthRelation classifyLength(int len, int cmpLen) {\n        if (len < cmpLen) return LengthRelation.SHORTER;\n        if (len > cmpLen) return LengthRelation.LONGER;\n        return LengthRelation.EQUAL;\n    }\n\n    public static boolean inLongRange(char[] ch, int off, int len,\n                boolean negative)\n        {\n            String cmpStr = negative ? MIN_LONG_STR_NO_SIGN : MAX_LONG_STR;\n            int cmpLen = cmpStr.length();\n            return classifyLength(len, cmpLen).evaluate(ch, off, cmpLen);\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 24,
+  "completionTokens": 461,
+  "agentEditS": 8.872
+}

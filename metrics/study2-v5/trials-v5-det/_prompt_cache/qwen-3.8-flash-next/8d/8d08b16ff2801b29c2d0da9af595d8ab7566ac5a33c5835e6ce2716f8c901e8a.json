@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the failing tests and the original `_guess_type`, I can see two bugs in `_resolve_sequence_type`:\n\n1. **`bool(default)` instead of `not default`** for the empty-sequence check — makes empty sequences like `[]` return `type([])` (i.e., `list`) instead of `None`\n2. **`bool(...) or _is_nested(...)`** instead of `bool(...) and _is_nested(...)` — causes non-empty non-nested sequences like `[True, False]` to take the nested branch (returning `list`) instead of the simple `type(default[0])` branch\n\nThe dispatch table structure with 1 branch in `_guess_type` and 1 in `_resolve_sequence_type` is preserved.\n\n{\"edits\": [{\"path\": \"src/click/types.py\", \"before\": \"    return _handlers[bool(default) or _is_nested(default[0], (tuple, list))](default)\", \"after\": \"    return _handlers[not default or (bool(default) and _is_nested(default[0], (tuple, list))) ](default)\"}]}",
+  "promptTokens": 2011,
+  "completionTokens": 237,
+  "latencyS": 2.75
+}

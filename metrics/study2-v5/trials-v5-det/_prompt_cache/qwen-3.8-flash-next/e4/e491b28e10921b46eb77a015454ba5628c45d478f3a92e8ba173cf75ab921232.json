@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the error, the previous output wasn't valid JSON (it had explanatory text before the JSON object). I'll also simplify the throw expressions in the dispatch table to avoid the complex generator pattern and use straightforward `raise` calls instead.\n\n{\"edits\": [{\"path\": \"src/attr/_make.py\", \"symbol\": \"_determine_attrs_eq_order\", \"action\": \"replace\", \"code\": \"def _determine_attrs_eq_order(cmp, eq, order, default_eq):\\n    \\\"\\\"\\\"\\n    Validate the combination of *cmp*, *eq*, and *order*. Derive the effective\\n    values of eq and order.  If *eq* is None, set it to *default_eq*.\\n    \\\"\\\"\\\"\\n    if cmp is not None and (eq is not None or order is not None):\\n        raise ValueError(\\\"Don't mix `cmp` with `eq' and `order`.\\\")\\n\\n    if cmp is not None:\\n        return cmp, cmp\\n\\n    if eq is None:\\n        if order is True:\\n            raise ValueError(\\n                \\\"`order` can only be True if `eq` is True too.\\\"\\n            )\\n        return default_eq, default_eq\\n\\n    if eq is False and order is True:\\n        raise ValueError(\\n            \\\"`order` can only be True if `eq` is True too.\\\"\\n        )\\n\\n    if order is None:\\n        return eq, eq\\n\\n    return eq, order\"}]}",
+  "promptTokens": 1541,
+  "completionTokens": 325,
+  "latencyS": 2.922
+}

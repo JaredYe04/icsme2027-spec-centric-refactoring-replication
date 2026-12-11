@@ -1,0 +1,81 @@
+{
+  "task": "s2-pygments-transactsqllexer-analyse-tex-5d0f24",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 14797.0,
+    "checkS": 2.435,
+    "agentEditS": 16.293,
+    "totalS": 33.524
+  },
+  "tokens": {
+    "prompt": 6572,
+    "completion": 1595,
+    "total": 8167
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pygments.lexers.sql import TransactSqlLexer\n\ndef test_analyse_text_empty():\n    assert TransactSqlLexer.analyse_text('') == 0\n\ndef test_analyse_text_declare_returns_full_rating():\n    assert TransactSqlLexer.analyse_text('DECLARE @x INT') == 1.0\n\ndef test_analyse_text_declare_with_other_tokens_still_one():\n    text = 'DECLARE @y INT; SELECT * FROM [dbo].[tbl]; GO'\n    assert TransactSqlLexer.analyse_text(text) == 1.0\n\ndef test_analyse_text_no_dialect_names_no_extra():\n    assert TransactSqlLexer.analyse_text('SELECT 1') == 0\n\ndef test_analyse_text_bracket_names_dominant():\n    text = 'SELECT [a], [b]'\n    assert TransactSqlLexer.analyse_text(text) == 0.5\n\ndef test_analyse_text_only_backticks():\n    text = 'SELECT `a`'\n    assert TransactSqlLexer.analyse_text(text) == 0\n\ndef test_analyse_text_variable_adds_point_one():\n    text = 'SELECT @foo'\n    rating = TransactSqlLexer.analyse_text(text)\n    assert rating == pytest.approx(0.1)\n\ndef test_analyse_text_go_adds_point_one():\n    text = 'SELECT 1\\nGO'\n    rating = TransactSqlLexer.analyse_text(text)\n    assert rating == pytest.approx(0.1)\n\ndef test_analyse_text_combined_brackets_variable_go():\n    text = 'SELECT [a], [b]\\nDECLARE @z\\nGO'\n    assert TransactSqlLexer.analyse_text(text) == 1.0\n\ndef test_analyse_text_single_bracket_and_backtick_boundary():\n    text = 'SELECT [a], `x`, `y`'\n    rating = TransactSqlLexer.analyse_text(text)\n    assert rating == pytest.approx(0.1)\n",
+    "generatedCount": 11,
+    "keptCount": 10,
+    "tokens": [
+      488,
+      544
+    ],
+    "synthTimeS": 14.797
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=3).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

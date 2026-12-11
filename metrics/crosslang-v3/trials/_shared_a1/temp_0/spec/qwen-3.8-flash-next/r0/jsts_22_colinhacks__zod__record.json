@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const NO_ISSUES: unknown[] = [];\n\nfunction record(issues: errors.$ZodRawIssue[], start: number, live: unknown): unknown[] {\n  const end = issues.length;\n  if (end <= start) {\n    if (!live) return NO_ISSUES;\n    return issues;\n  }\n\n  // past 100 one issue stands in, else shared nodes compound per level; an aborting one if any, so a parent still skips its checks\n  let effectiveEnd = end;\n  if (end - start > 100) {\n    let adjusted = end;\n    for (let i = end; --i > start; ) {\n      if (issues[i]!.continue !== true) {\n        adjusted = i;\n        break;\n      }\n    }\n    start = adjusted;\n    effectiveEnd = start + 1;\n  }\n\n  const out: unknown[] = [];\n  for (let i = start; i < effectiveEnd; i++) {\n    const iss = issues[i]!;\n    out.push(iss.path ? iss : { ...iss }, iss.path ? iss.path.length : 0);\n  }\n  return out;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 126,
+  "completionTokens": 277,
+  "agentEditS": 3.9826
+}

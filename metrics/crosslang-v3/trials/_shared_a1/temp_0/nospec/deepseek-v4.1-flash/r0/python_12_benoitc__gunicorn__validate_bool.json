@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def validate_bool(val):\n    if val is None:\n        return\n\n    if isinstance(val, bool):\n        return val\n    if not isinstance(val, str):\n        raise TypeError(\"Invalid type for casting: %s\" % val)\n\n    lowered = val.lower().strip()\n    mapping = {\n        \"true\": True,\n        \"false\": False,\n    }\n    try:\n        return mapping[lowered]\n    except KeyError:\n        raise ValueError(\"Invalid boolean: %s\" % val)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 221,
+  "completionTokens": 129,
+  "agentEditS": 1.4098
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"bytes\"\n)\n\nfunc quotedParamEnd(b []byte, open int) int {\n\tend := bytes.IndexByte(b[open+1:], '\"')\n\tswitch {\n\tcase end < 0:\n\t\treturn -1\n\t}\n\tend += open + 1\n\n\tescaped := false\n\tfor j := end - 1; j > open && b[j] == '\\\\'; j-- {\n\t\tescaped = !escaped\n\t}\n\tif escaped {\n\t\tfor end++; end < len(b); end++ {\n\t\t\tif b[end] == '\\\\' {\n\t\t\t\tend++\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tif b[end] == '\"' {\n\t\t\t\tbreak\n\t\t\t}\n\t\t}\n\t\tswitch {\n\t\tcase end >= len(b):\n\t\t\treturn -1\n\t\t}\n\t}\n\tend++\n\tswitch {\n\tcase end == len(b):\n\t\treturn -1\n\tcase b[end] == ';':\n\t\treturn end\n\t}\n\tif semi := bytes.IndexByte(b[end:], ';'); semi >= 0 {\n\t\treturn end + semi\n\t}\n\treturn -1\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 505,
+  "completionTokens": 322,
+  "agentEditS": 13.5529
+}

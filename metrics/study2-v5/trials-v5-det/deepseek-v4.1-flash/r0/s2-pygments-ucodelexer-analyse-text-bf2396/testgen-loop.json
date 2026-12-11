@@ -1,0 +1,71 @@
+{
+  "task": "s2-pygments-ucodelexer-analyse-text-bf2396",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 70.0,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 8969.0,
+    "checkS": 4.796,
+    "agentEditS": 1.118,
+    "totalS": 14.884
+  },
+  "tokens": {
+    "prompt": 520,
+    "completion": 651,
+    "total": 1171
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pygments.lexers.unicon import UcodeLexer\n\ndef test_analyse_text_empty():\n    assert UcodeLexer.analyse_text('') == 0\n\ndef test_analyse_text_endsuspend():\n    assert UcodeLexer.analyse_text('endsuspend') == pytest.approx(0.1)\n\ndef test_analyse_text_endrepeat():\n    assert UcodeLexer.analyse_text('endrepeat') == pytest.approx(0.1)\n\ndef test_analyse_text_both_suspend_repeat():\n    assert UcodeLexer.analyse_text('endsuspend endrepeat') == pytest.approx(0.2)\n\ndef test_analyse_text_assignment():\n    assert UcodeLexer.analyse_text(':=') == pytest.approx(0.01)\n\ndef test_analyse_text_procedure_needs_end():\n    assert UcodeLexer.analyse_text('procedure foo') == 0\n\ndef test_analyse_text_procedure_and_end():\n    assert UcodeLexer.analyse_text('procedure foo end') == pytest.approx(0.01)\n\ndef test_analyse_text_self_both():\n    assert UcodeLexer.analyse_text('\\\\self /self') == pytest.approx(0.5)\n\ndef test_analyse_text_self_only_one():\n    assert UcodeLexer.analyse_text('\\\\self') == 0\n    assert UcodeLexer.analyse_text('/self') == 0\n\ndef test_analyse_text_combined():\n    text = '\\\\self /self := procedure end endsuspend endrepeat'\n    assert UcodeLexer.analyse_text(text) == pytest.approx(0.72)\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      372,
+      359
+    ],
+    "synthTimeS": 8.969
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

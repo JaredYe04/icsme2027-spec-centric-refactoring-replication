@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def validate_proxy_protocol(val):\n    \"\"\"Validate proxy_protocol setting.\n\n    Accepts: off, false, v1, v2, auto, true\n    Returns normalized value: off, v1, v2, or auto\n    \"\"\"\n    if val is None:\n        return \"off\"\n    if isinstance(val, bool):\n        return \"auto\" if val else \"off\"\n    if not isinstance(val, str):\n        raise TypeError(\"proxy_protocol must be string or bool\")\n\n    val = val.lower().strip()\n    mapping = {\n        \"false\": \"off\", \"off\": \"off\", \"0\": \"off\", \"none\": \"off\",\n        \"true\": \"auto\", \"auto\": \"auto\", \"1\": \"auto\",\n        \"v1\": \"v1\", \"v2\": \"v2\",\n    }\n    if val not in mapping:\n        raise ValueError(\"proxy_protocol must be: off, v1, v2, or auto\")\n    return mapping[val]\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 347,
+  "completionTokens": 259,
+  "agentEditS": 23.1371
+}

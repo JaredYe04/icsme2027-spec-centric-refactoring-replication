@@ -1,0 +1,81 @@
+{
+  "task": "rb10a-click-make-default-short-help",
+  "repo": "pallets/click",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 58.33,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4328.0,
+    "checkS": 1.488,
+    "agentEditS": 6.677,
+    "totalS": 12.493
+  },
+  "tokens": {
+    "prompt": 1493,
+    "completion": 1450,
+    "total": 2943
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.utils import _make_default_short_help\n\ndef test_empty_string_returns_empty():\n    assert _make_default_short_help('') == ''\n\ndef test_only_newlines_returns_empty():\n    assert _make_default_short_help('\\n\\n') == ''\n\ndef test_no_rewrap_marker_alone_returns_empty():\n    assert _make_default_short_help('\\x08') == ''\n\ndef test_first_paragraph_only():\n    result = _make_default_short_help('First paragraph.\\n\\nSecond paragraph.')\n    assert result == 'First paragraph.'\n\ndef test_period_ends_sentence():\n    result = _make_default_short_help('Do this. Continue after.')\n    assert result == 'Do this.'\n\ndef test_period_before_lowercase_continues():\n    result = _make_default_short_help('e.g. do this and that')\n    assert result == 'e.g. do this and that'\n\ndef test_collapses_whitespace():\n    assert _make_default_short_help('Hello   world\\n\\tfoo') == 'Hello world foo'\n\ndef test_short_text_unchanged():\n    result = _make_default_short_help('Short help.', max_length=45)\n    assert result == 'Short help.'\n\ndef test_long_text_truncated_with_placeholder():\n    text = 'This is a long sentence that exceeds the maximum length for sure.'\n    result = _make_default_short_help(text, max_length=30)\n    assert len(result) <= 30\n    assert result.endswith('...')\n\ndef test_max_length_less_than_three_returns_ellipsis():\n    result = _make_default_short_help('Some long help text here', max_length=2)\n    assert result == '...'\n",
+    "generatedCount": 11,
+    "keptCount": 10,
+    "tokens": [
+      539,
+      390
+    ],
+    "synthTimeS": 4.328
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=1 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

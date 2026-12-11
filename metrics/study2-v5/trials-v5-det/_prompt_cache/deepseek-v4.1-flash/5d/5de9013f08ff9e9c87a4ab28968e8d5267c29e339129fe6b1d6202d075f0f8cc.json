@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"arrow/locales.py\", \"symbol\": \"SlovakLocale._format_timeframe\", \"action\": \"replace\", \"code\": \"    def _format_timeframe(self, timeframe: TimeFrameLiteral, delta: int) -> str:\\n        \\\"\\\"\\\"Slovak aware time frame format function, takes into account\\n        the differences between past and future forms.\\\"\\\"\\\"\\n        abs_delta = abs(delta)\\n        form = self.timeframes[timeframe]\\n\\n        key = (\\\"zero\\\" if delta == 0 else \\\"future\\\") if delta >= 0 else \\\"past\\\"\\n        handlers = {\\n            str: lambda f, n: f.format(n),\\n            list: lambda f, n: (\\n                f[0]\\n                if 2 <= n % 10 <= 4 and (n % 100 < 10 or n % 100 >= 20)\\n                else f[1]\\n            ).format(n),\\n        }\\n\\n        if isinstance(form, str):\\n            return handlers[str](form, abs_delta)\\n\\n        form = form[key]\\n        return handlers[list](form, abs_delta) if isinstance(form, list) else handlers[str](form, abs_delta)\\n\"}]}",
+  "promptTokens": 237,
+  "completionTokens": 284,
+  "latencyS": 2.25
+}

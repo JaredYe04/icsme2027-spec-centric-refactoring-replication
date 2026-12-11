@@ -1,0 +1,71 @@
+{
+  "task": "s2-packaging-archiveinfo--from-dict-f2228b",
+  "repo": "pypa/packaging",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6156.0,
+    "checkS": 2.397,
+    "agentEditS": 3.775,
+    "totalS": 12.327
+  },
+  "tokens": {
+    "prompt": 1826,
+    "completion": 1266,
+    "total": 3092
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.direct_url import ArchiveInfo, DirectUrlValidationError\n\ndef test_from_dict_empty_dict():\n    \"\"\"Test that an empty dict results in ArchiveInfo with hashes=None.\"\"\"\n    info = ArchiveInfo._from_dict({})\n    assert info.hashes is None\n\ndef test_from_dict_valid_hashes():\n    \"\"\"Test valid hashes mapping is stored correctly.\"\"\"\n    info = ArchiveInfo._from_dict({'hashes': {'sha256': 'abc123', 'md5': 'def456'}})\n    assert info.hashes == {'sha256': 'abc123', 'md5': 'def456'}\n\ndef test_from_dict_hashes_with_non_string_values():\n    \"\"\"Test that non-string hash values raise DirectUrlValidationError.\"\"\"\n    with pytest.raises(DirectUrlValidationError) as exc_info:\n        ArchiveInfo._from_dict({'hashes': {'sha256': 12345}})\n    assert 'Hash values must be strings' in str(exc_info.value)\n\ndef test_from_dict_legacy_hash_valid_no_hashes():\n    \"\"\"Test valid legacy hash string without hashes field derives hashes dict.\"\"\"\n    info = ArchiveInfo._from_dict({'hash': 'sha256=abc123'})\n    assert info.hashes == {'sha256': 'abc123'}\n\ndef test_from_dict_legacy_hash_no_equals_sign():\n    \"\"\"Test legacy hash without '=' raises DirectUrlValidationError.\"\"\"\n    with pytest.raises(DirectUrlValidationError) as exc_info:\n        ArchiveInfo._from_dict({'hash': 'invalidhashformat'})\n    assert 'Invalid hash format' in str(exc_info.value)\n\ndef test_from_dict_legacy_hash_matches_hashes():\n    \"\"\"Test legacy hash that matches an entry in hashes passes validation.\"\"\"\n    info = ArchiveInfo._from_dict({'hashes': {'sha256': 'abc123', 'md5': 'def456'}, 'hash': 'sha256=abc123'})\n    assert info.hashes == {'sha256': 'abc123', 'md5': 'def456'}\n\ndef test_from_dict_legacy_hash_algorithm_not_in_hashes():\n    \"\"\"Test legacy hash with algorithm not in hashes raises error.\"\"\"\n    with pytest.raises(DirectUrlValidationError) as exc_info:\n        ArchiveInfo._from_dict({'hashes': {'sha256': 'abc123'}, 'hash': 'md5=abc123'})\n    assert 'is not present in hashes field' in str(exc_info.value)\n\ndef test_from_dict_legacy_hash_value_mismatch():\n    \"\"\"Test legacy hash with matching algorithm but different value raises error.\"\"\"\n    with pytest.raises(DirectUrlValidationError) as exc_info:\n        ArchiveInfo._from_dict({'hashes': {'sha256': 'abc123'}, 'hash': 'sha256=wrongvalue'})\n    assert 'has different value in hashes field' in str(exc_info.value)\n\ndef test_from_dict_legacy_hash_with_multiple_equals():\n    \"\"\"Test legacy hash with multiple '=' signs splits only on first one.\"\"\"\n    info = ArchiveInfo._from_dict({'hash': 'sha256=abc=def=ghi'})\n    assert info.hashes == {'sha256': 'abc=def=ghi'}\n\ndef test_from_dict_hashes_empty_dict():\n    \"\"\"Test that an empty hashes dict is accepted.\"\"\"\n    info = ArchiveInfo._from_dict({'hashes': {}})\n    assert info.hashes == {}\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      549,
+      789
+    ],
+    "synthTimeS": 6.156
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

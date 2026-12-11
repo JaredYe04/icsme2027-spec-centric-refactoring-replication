@@ -1,0 +1,63 @@
+{
+  "task": "jsts_06_unjs__h3__canOverrideRouteShape",
+  "language": "typescript",
+  "group": "jsts",
+  "repo": "unjs__h3",
+  "origin": "oss-src",
+  "refactorKind": "consolidate_dispatch",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": true,
+  "overfitAfterBehavioralFeedback": true,
+  "final": {
+    "structure": true,
+    "structureReason": "unknown",
+    "tests": true,
+    "evalAgrees": false,
+    "evalMismatches": 0,
+    "answerCheck": "unavailable"
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 807.93,
+    "inputSynthMs": 473.47,
+    "checkS": 37.158,
+    "agentEditS": 29.639,
+    "totalS": 68.079
+  },
+  "tokens": {
+    "prompt": 2668,
+    "completion": 2179,
+    "total": 4847
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "changed",
+      "mismatches": 2,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "unknown",
+      "tests": true,
+      "answerCheck": "agrees",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

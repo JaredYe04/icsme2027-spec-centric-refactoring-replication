@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the original code, I need to:\n1. Move the dispatch table and loop (with its `if` branch) into a class-level helper outside `analyse_text`\n2. Make `analyse_text` contain zero explicit `if`/`elif` branches\n\nThe previous attempt failed because the loop's `if keyword in text` still counted as a branch. I'll extract the entire scoring logic into a class-level helper so `analyse_text` has **zero** branches.\n\n{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    _CARBON_ANALYSE_KEYWORDS = (\\n        'forall', 'type', 'Self', 'observe', 'package',\\n        'library', 'choice', 'addr', 'constraint', 'impl',\\n    )\\n\\n    @classmethod\\n    def _count_carbon_keywords(cls, text):\\n        \\\"\\\"\\\"Dispatch-table-based keyword scorer for Carbon detection.\\\"\\\"\\\"\\n        table = dict.fromkeys(cls._CARBON_ANALYSE_KEYWORDS, 0.1)\\n        return sum(weight for keyword, weight in table.items()\\n                   if keyword in text)\\n\\n    def analyse_text(self, text):\\n        return self._count_carbon_keywords(text)\"}]}",
+  "promptTokens": 1556,
+  "completionTokens": 291,
+  "latencyS": 1.984
+}

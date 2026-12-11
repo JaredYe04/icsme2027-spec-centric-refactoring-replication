@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-spooledstringio-seek-44a859",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 92.86,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=2 (total=2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 10,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 11985.0,
+    "checkS": 0.777,
+    "agentEditS": 12.164,
+    "totalS": 24.926
+  },
+  "tokens": {
+    "prompt": 2241,
+    "completion": 933,
+    "total": 3174
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import os\nimport pytest\nfrom boltons.ioutils import SpooledStringIO\n\ndef test_seek_set_negative_raises():\n    s = SpooledStringIO('abcdef')\n    with pytest.raises(ValueError):\n        s.seek(-1, os.SEEK_SET)\n\ndef test_seek_cur_negative_past_start_raises():\n    s = SpooledStringIO('abcdef')\n    with pytest.raises(ValueError):\n        s.seek(-10, os.SEEK_CUR)\n\ndef test_seek_end_past_start_raises():\n    s = SpooledStringIO('abc')\n    with pytest.raises(ValueError):\n        s.seek(-10, os.SEEK_END)\n\ndef test_seek_invalid_whence():\n    s = SpooledStringIO('abc')\n    with pytest.raises(ValueError):\n        s.seek(1, 3)\n\ndef test_seek_closed_raises():\n    s = SpooledStringIO('abc')\n    s.close()\n    with pytest.raises(ValueError):\n        s.seek(1)\n",
+    "generatedCount": 10,
+    "keptCount": 5,
+    "tokens": [
+      460,
+      511
+    ],
+    "synthTimeS": 11.985
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=2 (total=2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

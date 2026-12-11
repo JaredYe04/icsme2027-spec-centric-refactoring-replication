@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.IOException;\nimport java.io.InvalidObjectException;\nimport java.io.ObjectInputStream;\nimport java.io.Serializable;\nimport java.math.BigInteger;\nimport java.util.Objects;\n\npublic class Solution {\n    public static int greatestCommonDivisor(int u, int v) {\n        if (u == 0 || v == 0) {\n            return handleZeroOperand(u, v);\n        }\n        if (Math.abs(u) == 1 || Math.abs(v) == 1) {\n            return 1;\n        }\n        if (u > 0) {\n            u = -u;\n        }\n        if (v > 0) {\n            v = -v;\n        }\n        int k = 0;\n        while ((u & 1) == 0 && (v & 1) == 0) {\n            u /= 2;\n            v /= 2;\n            k++;\n        }\n        if (k == 31) {\n            throw new ArithmeticException(\"overflow: gcd is 2^31\");\n        }\n        int t = (u & 1) == 1 ? v : -(u / 2);\n        do {\n            while ((t & 1) == 0) {\n                t /= 2;\n            }\n            if (t > 0) {\n                u = -t;\n            } else {\n                v = t;\n            }\n            t = (v - u) / 2;\n        } while (t != 0);\n        return -u * (1 << k);\n    }\n\n    private static int handleZeroOperand(int u, int v) {\n        if (u == Integer.MIN_VALUE || v == Integer.MIN_VALUE) {\n            throw new ArithmeticException(\"overflow: gcd is 2^31\");\n        }\n        return Math.abs(u) + Math.abs(v);\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 256,
+  "completionTokens": 491,
+  "agentEditS": 3.3427
+}

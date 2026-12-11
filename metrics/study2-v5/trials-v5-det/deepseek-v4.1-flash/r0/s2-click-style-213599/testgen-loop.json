@@ -1,0 +1,71 @@
+{
+  "task": "s2-click-style-213599",
+  "repo": "pallets/click",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 95.83,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_style_attr_codes'] extracted cleanly; entry decisionNodes 20->4, combined=20.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 11281.0,
+    "checkS": 10.226,
+    "agentEditS": 42.356,
+    "totalS": 63.863
+  },
+  "tokens": {
+    "prompt": 3608,
+    "completion": 2047,
+    "total": 5655
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.termui import style\n\ndef test_style_plain_text_no_options():\n    assert style('hello') == 'hello\\x1b[0m'\n\ndef test_style_reset_false():\n    assert style('hello', reset=False) == 'hello'\n\ndef test_style_non_string_text_converted():\n    assert style(123) == '123\\x1b[0m'\n    assert style(None) == 'None\\x1b[0m'\n\ndef test_style_fg_named_color():\n    assert style('x', fg='red') == '\\x1b[31mx\\x1b[0m'\n\ndef test_style_bg_named_color():\n    assert style('x', bg='blue') == '\\x1b[44mx\\x1b[0m'\n\ndef test_style_fg_int_256():\n    assert style('x', fg=0) == '\\x1b[38;5;0mx\\x1b[0m'\n    assert style('x', fg=255) == '\\x1b[38;5;255mx\\x1b[0m'\n\ndef test_style_bg_rgb_tuple():\n    assert style('x', bg=(255, 12, 128)) == '\\x1b[48;2;255;12;128mx\\x1b[0m'\n\ndef test_style_reverse_and_strikethrough():\n    assert style('x', reverse=True, strikethrough=True, reset=False) == '\\x1b[7m\\x1b[9mx'\n    assert style('x', reverse=False, strikethrough=False, reset=False) == '\\x1b[27m\\x1b[29mx'\n\ndef test_style_invalid_color_raises_value_error():\n    with pytest.raises(ValueError):\n        style('x', fg='notacolor')\n    with pytest.raises(ValueError):\n        style('x', bg=256)\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      1342,
+      506
+    ],
+    "synthTimeS": 11.281
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_style_attr_codes'] extracted cleanly; entry decisionNodes 20->4, combined=20.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

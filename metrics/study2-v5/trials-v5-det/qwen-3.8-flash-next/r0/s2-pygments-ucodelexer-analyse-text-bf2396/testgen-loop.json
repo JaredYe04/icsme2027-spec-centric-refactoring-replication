@@ -1,0 +1,101 @@
+{
+  "task": "s2-pygments-ucodelexer-analyse-text-bf2396",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 70.0,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 2,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3562.0,
+    "checkS": 24.241,
+    "agentEditS": 8.521,
+    "totalS": 36.324
+  },
+  "tokens": {
+    "prompt": 8597,
+    "completion": 1509,
+    "total": 10106
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from pygments.lexers.unicon import UcodeLexer\n\ndef test_analyse_text_empty_string():\n    result = UcodeLexer.analyse_text('')\n    assert result == 0\n\ndef test_analyse_text_endsuspend_only():\n    result = UcodeLexer.analyse_text('endsuspend')\n    assert abs(result - 0.1) < 1e-09\n\ndef test_analyse_text_endrepeat_only():\n    result = UcodeLexer.analyse_text('endrepeat')\n    assert abs(result - 0.1) < 1e-09\n\ndef test_analyse_text_endsuspend_and_endrepeat():\n    result = UcodeLexer.analyse_text('endsuspend endrepeat')\n    assert abs(result - 0.2) < 1e-09\n\ndef test_analyse_text_assignment_operator():\n    result = UcodeLexer.analyse_text('x := 42')\n    assert abs(result - 0.01) < 1e-09\n\ndef test_analyse_text_procedure_and_end():\n    result = UcodeLexer.analyse_text('procedure foo end')\n    assert abs(result - 0.01) < 1e-09\n\ndef test_analyse_text_procedure_without_end():\n    result = UcodeLexer.analyse_text('procedure foo')\n    assert result == 0\n\ndef test_analyse_text_end_without_procedure():\n    result = UcodeLexer.analyse_text('end')\n    assert result == 0\n\ndef test_analyse_text_self_references():\n    result = UcodeLexer.analyse_text('\\\\self and /self')\n    assert abs(result - 0.5) < 1e-09\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      403,
+      442
+    ],
+    "synthTimeS": 3.562
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Signature of 'analyse_text' changed (parameter names, vararg/kwarg, or defaults must remain identical).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

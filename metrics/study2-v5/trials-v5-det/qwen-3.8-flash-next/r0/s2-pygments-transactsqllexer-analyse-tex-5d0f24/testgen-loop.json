@@ -1,0 +1,91 @@
+{
+  "task": "s2-pygments-transactsqllexer-analyse-tex-5d0f24",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4922.0,
+    "checkS": 3.787,
+    "agentEditS": 11.055,
+    "totalS": 19.764
+  },
+  "tokens": {
+    "prompt": 6451,
+    "completion": 1689,
+    "total": 8140
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pygments.lexers.sql import TransactSqlLexer\n\ndef test_analyse_text_empty_string():\n    assert TransactSqlLexer.analyse_text('') == 0\n\ndef test_analyse_text_plain_sql_no_tsql_features():\n    assert TransactSqlLexer.analyse_text('SELECT 1') == 0\n\ndef test_analyse_text_declare_sets_rating_to_one():\n    result = TransactSqlLexer.analyse_text('DECLARE @myVar INT')\n    assert result == 1.0\n\ndef test_analyse_text_declare_ignores_bracket_and_variable_additions():\n    result = TransactSqlLexer.analyse_text('DECLARE @x INT SELECT [col] GO')\n    assert result == 1.0\n\ndef test_analyse_text_two_bracket_names_gives_05():\n    result = TransactSqlLexer.analyse_text('SELECT [col1], [col2]')\n    assert result == pytest.approx(0.5)\n\ndef test_analyse_text_more_brackets_than_backticks_gives_02():\n    result = TransactSqlLexer.analyse_text('SELECT `bt` FROM [a], [b], [c]')\n    assert result == pytest.approx(0.5)\n\ndef test_analyse_text_bracket_not_double_backtick_gives_02():\n    result = TransactSqlLexer.analyse_text('SELECT [a], [b] `bt`')\n    assert result == pytest.approx(0.5)\n\ndef test_analyse_text_backtick_only_gives_0():\n    result = TransactSqlLexer.analyse_text('SELECT `bt`')\n    assert result == 0\n\ndef test_analyse_text_variable_and_go_accumulate():\n    result = TransactSqlLexer.analyse_text('SELECT @x\\nGO')\n    assert result == pytest.approx(0.2)\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      504,
+      675
+    ],
+    "synthTimeS": 4.922
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=6, entry_after=2 [need<=4], after_total=6 [need<=5] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=5).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=1 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

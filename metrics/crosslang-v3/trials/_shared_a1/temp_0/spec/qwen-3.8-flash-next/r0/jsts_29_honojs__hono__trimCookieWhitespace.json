@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const findTrimEnd = (value: string, start: number): number => {\n  let end = value.length\n  while (end > start) {\n    const charCode = value.charCodeAt(end - 1)\n    if (charCode !== 0x20 && charCode !== 0x09) {\n      break\n    }\n    end--\n  }\n  return end\n}\n\nconst trimCookieWhitespace = (value: string): string => {\n  let start = 0\n\n  while (start < value.length) {\n    const charCode = value.charCodeAt(start)\n    if (charCode !== 0x20 && charCode !== 0x09) {\n      break\n    }\n    start++\n  }\n\n  const end = findTrimEnd(value, start)\n\n  return start === 0 && end === value.length ? value : value.slice(start, end)\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 151,
+  "completionTokens": 212,
+  "agentEditS": 2.531
+}

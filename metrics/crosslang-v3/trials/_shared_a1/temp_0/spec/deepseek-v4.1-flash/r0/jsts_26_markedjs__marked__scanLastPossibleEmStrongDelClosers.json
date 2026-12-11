@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function scanLastPossibleEmStrongDelClosers(src: string): EmStrongDelCloserHintFrame {\n  const lastPossibleEmStrongCloserIndex: LastPossibleEmStrongCloserIndex = { '*': -1, _: -1 };\n  let lastPossibleDelCloserIndex = -1;\n  const len = src.length;\n\n  const updateCloserIndex = (ch: string, i: number): void => {\n    if (ch === '~') {\n      lastPossibleDelCloserIndex = i;\n    } else {\n      lastPossibleEmStrongCloserIndex[ch] = i;\n    }\n  };\n\n  for (let i = 0; i < len; i++) {\n    const ch = src[i];\n    if (ch !== '*' && ch !== '_' && ch !== '~') {\n      continue;\n    }\n    // A leading run has no predecessor, same as one after a line break.\n    const prev = i === 0 ? '\\n' : src[i - 1];\n    let j = i + 1;\n    while (j < len && src[j] === ch) {\n      j++;\n    }\n    if (prev !== ' ' && prev !== '\\t' && prev !== '\\n' && prev !== '\\r' && prev !== '\\f') {\n      updateCloserIndex(ch, i);\n    }\n    i = j - 1;\n  }\n  return {\n    maskedSrc: src,\n    lastPossibleEmStrongCloserIndex,\n    lastPossibleDelCloserIndex,\n  };\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 535,
+  "completionTokens": 374,
+  "agentEditS": 16.0949
+}

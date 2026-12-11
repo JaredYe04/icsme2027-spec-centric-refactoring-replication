@@ -1,0 +1,81 @@
+{
+  "task": "babel-negotiate-locale-fallback",
+  "repo": "python-babel/babel",
+  "category": "flatten_nested_conditionals",
+  "origin": "repository-derived",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 66.67,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3406.0,
+    "checkS": 1.686,
+    "agentEditS": 8.803,
+    "totalS": 13.895
+  },
+  "tokens": {
+    "prompt": 4712,
+    "completion": 2200,
+    "total": 6912
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom babel.core import negotiate_locale\n\ndef test_exact_match():\n    result = negotiate_locale(['de_DE', 'en_US'], ['de_DE', 'de_AT'])\n    assert result == 'de_DE'\n\ndef test_no_exact_match_returns_none():\n    result = negotiate_locale(['fr_FR', 'ja_JP'], ['de_DE', 'en_US'])\n    assert result is None\n\ndef test_case_insensitive_match_preserves_preferred_case():\n    result = negotiate_locale(['de_DE', 'en_US'], ['de_de', 'de_at'])\n    assert result == 'de_DE'\n\ndef test_language_only_uses_alias():\n    result = negotiate_locale(['ja', 'en_US'], ['ja_JP', 'en_US'])\n    assert result == 'ja_JP'\n\ndef test_alias_norwegian():\n    result = negotiate_locale(['no', 'sv'], ['nb_NO', 'sv_SE'])\n    assert result == 'nb_NO'\n\ndef test_fallback_to_language_part():\n    result = negotiate_locale(['de_DE', 'en_US'], ['en', 'de'])\n    assert result == 'de'\n\ndef test_empty_preferred_returns_none():\n    result = negotiate_locale([], ['de_DE', 'en_US'])\n    assert result is None\n\ndef test_empty_available_returns_none():\n    result = negotiate_locale(['de_DE', 'en_US'], [])\n    assert result is None\n\ndef test_aliases_none_disables_alias_resolution():\n    result = negotiate_locale(['no', 'sv'], ['nb_NO', 'sv_SE'], aliases=None)\n    assert result is None\n\ndef test_custom_separator():\n    result = negotiate_locale(['de-DE', 'en-US'], ['de-DE', 'de-AT'], sep='-')\n    assert result == 'de-DE'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      829,
+      413
+    ],
+    "synthTimeS": 3.406
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 3->2).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

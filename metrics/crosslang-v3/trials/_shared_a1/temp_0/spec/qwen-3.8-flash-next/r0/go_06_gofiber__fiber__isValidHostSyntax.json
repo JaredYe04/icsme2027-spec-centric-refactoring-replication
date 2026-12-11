@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nconst maxLabelLength = 63\n\n// charClass classifies a byte for host syntax validation.\ntype charClass int\n\nconst (\n\tclassDot      charClass = iota // '.'\n\tclassLetter                     // 'a'-'z'\n\tclassDigit                     // '0'-'9'\n\tclassHyphen                    // '-'\n\tclassInvalid                   // anything else\n)\n\nfunc classifyByte(ch byte) charClass {\n\tswitch {\n\tcase ch == '.':\n\t\treturn classDot\n\tcase ch >= 'a' && ch <= 'z':\n\t\treturn classLetter\n\tcase ch >= '0' && ch <= '9':\n\t\treturn classDigit\n\tcase ch == '-':\n\t\treturn classHyphen\n\tdefault:\n\t\treturn classInvalid\n\t}\n}\n\nfunc isValidHostSyntax(host string) bool {\n\tif host == \"\" {\n\t\treturn false\n\t}\n\n\tlabelLen := 0\n\tfor i := 0; i < len(host); i++ {\n\t\tswitch classifyByte(host[i]) {\n\t\tcase classDot:\n\t\t\tif labelLen == 0 || host[i-1] == '-' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tlabelLen = 0\n\t\tcase classLetter, classDigit:\n\t\t\tlabelLen++\n\t\tcase classHyphen:\n\t\t\tif labelLen == 0 {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tlabelLen++\n\t\tcase classInvalid:\n\t\t\treturn false\n\t\t}\n\t\tif labelLen > maxLabelLength {\n\t\t\treturn false\n\t\t}\n\t}\n\n\treturn labelLen != 0 && host[len(host)-1] != '-'\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 441,
+  "completionTokens": 425,
+  "agentEditS": 3.901
+}

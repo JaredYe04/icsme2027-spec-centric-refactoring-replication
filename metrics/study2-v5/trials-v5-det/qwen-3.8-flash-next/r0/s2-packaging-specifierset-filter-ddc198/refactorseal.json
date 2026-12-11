@@ -1,0 +1,81 @@
+{
+  "task": "s2-packaging-specifierset-filter-ddc198",
+  "repo": "pypa/packaging",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=1).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 32,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 2,
+  "formatRepairs": 2,
+  "timing": {
+    "specRecoveryMs": 9.38,
+    "inputSynthMs": 10859.01,
+    "checkS": 28.786,
+    "agentEditS": 4.049,
+    "totalS": 43.703
+  },
+  "tokens": {
+    "prompt": 5522,
+    "completion": 2818,
+    "total": 8340
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": false,
+      "error": "Python syntax error (post-edit validation) in 'src/packaging/specifiers.py' at line 253, col 9: unmatched '}'"
+    },
+    {
+      "attempt": 2,
+      "editReceived": false,
+      "error": "Symbol 'SpecifierSet._pep440_filter_prereleases' not found in 'src/packaging/specifiers.py' (available: ['__init__', '__replace__', '_canonical_specs', 'prereleases', 'prereleases', '__getstate__', '__setstate__', '__repr__', '__str__', '__hash__', '__and__', '__eq__', '__len__', '__iter__', '_get_ranges', 'is_unsatisfiable', '_check_arbitrary_unsatisfiable', 'to_range', '_check_relation_operand', 'is_subset', 'is_superset', 'is_disjoint', '__contains__', 'contains', 'filter', 'filter', 'filter'])."
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=3 [need<=3], after_total=6 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "changed",
+      "mismatches": 38,
+      "armAccepted": false
+    }
+  ]
+}

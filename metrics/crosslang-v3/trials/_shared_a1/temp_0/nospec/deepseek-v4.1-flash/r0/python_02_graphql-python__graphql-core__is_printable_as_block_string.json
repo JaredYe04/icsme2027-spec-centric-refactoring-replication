@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef is_printable_as_block_string(value: str) -> bool:\n    \"\"\"Check whether the given string is printable as a block string.\n\n    For internal use only.\n    \"\"\"\n    if not isinstance(value, str):\n        value = str(value)  # resolve lazy string proxy object\n\n    if not value:\n        return True  # emtpy string is printable\n\n    if value.isprintable():  # single line without control characters or tabs\n        return not value.isspace()  # only spaces would be a trailing empty line\n\n    def _is_multiline_printable(value: str) -> bool:\n        is_empty_line = True\n        has_indent = False\n        has_common_indent = True\n        seen_non_empty_line = False\n\n        for c in value:\n            if c == \"\\n\":\n                if is_empty_line and not seen_non_empty_line:\n                    return False  # has leading new line\n                seen_non_empty_line = True\n                is_empty_line = True\n                has_indent = False\n            elif c in \" \\t\":\n                has_indent = has_indent or is_empty_line\n            elif c <= \"\\x0f\":\n                return False\n            else:\n                has_common_indent = has_common_indent and has_indent\n                is_empty_line = False\n\n        if is_empty_line:\n            return False  # has trailing empty lines\n\n        if has_common_indent and seen_non_empty_line:  # noqa: SIM103\n            return False  # has internal indent\n\n        return True\n\n    return _is_multiline_printable(value)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 464,
+  "completionTokens": 384,
+  "agentEditS": 13.8812
+}

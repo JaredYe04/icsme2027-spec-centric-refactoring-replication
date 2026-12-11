@@ -1,0 +1,71 @@
+{
+  "task": "s2-packaging-package--from-dict-ef65a3",
+  "repo": "pypa/packaging",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_validate_attestation_identities', '_validate_distribution_and_direct_urls', '_validate_sdist', '_validate_wheels'] extracted cleanly; entry decisionNodes 15->0, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 30937.0,
+    "checkS": 7.604,
+    "agentEditS": 23.198,
+    "totalS": 61.739
+  },
+  "tokens": {
+    "prompt": 4207,
+    "completion": 1972,
+    "total": 6179
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.pylock import Package, PackageVcs, PackageDirectory, PackageArchive\nfrom packaging.pylock import PackageSdist, PackageWheel, PylockValidationError\n\ndef _vcs():\n    return PackageVcs(type='git', url='https://example.com/repo.git', commit='abc')\n\ndef test_from_dict_minimal_requires_name():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({})\n\ndef test_from_dict_requires_exactly_one_direct_url():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'foo'})\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'foo', 'vcs': {'type': 'git', 'url': 'https://e.com/r.git', 'commit': 'a'}, 'directory': {'path': 'sub'}})\n\ndef test_from_dict_invalid_name_raises():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'Not_Valid', 'vcs': {'type': 'git', 'url': 'https://e.com/r.git', 'commit': 'a'}})\n\ndef test_from_dict_vcs_and_sdist_conflict():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'foo', 'vcs': {'type': 'git', 'url': 'https://e.com/r.git', 'commit': 'a'}, 'sdist': {'filename': 'foo-1.0.tar.gz'}})\n\ndef test_from_dict_sdist_name_mismatch():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'foo', 'sdist': {'filename': 'bar-1.0.tar.gz'}})\n\ndef test_from_dict_sdist_version_mismatch():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'foo', 'version': '2.0', 'sdist': {'filename': 'foo-1.0.tar.gz'}})\n\ndef test_from_dict_invalid_attestation_identity():\n    with pytest.raises(PylockValidationError):\n        Package._from_dict({'name': 'foo', 'vcs': {'type': 'git', 'url': 'https://e.com/r.git', 'commit': 'a'}, 'attestation-identities': [{}]})\n",
+    "generatedCount": 10,
+    "keptCount": 7,
+    "tokens": [
+      1049,
+      780
+    ],
+    "synthTimeS": 30.937
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_validate_attestation_identities', '_validate_distribution_and_direct_urls', '_validate_sdist', '_validate_wheels'] extracted cleanly; entry decisionNodes 15->0, combined=15.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

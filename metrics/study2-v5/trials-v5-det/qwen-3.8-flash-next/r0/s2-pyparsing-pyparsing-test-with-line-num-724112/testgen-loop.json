@@ -1,0 +1,101 @@
+{
+  "task": "s2-pyparsing-pyparsing-test-with-line-num-724112",
+  "repo": "pyparsing/pyparsing",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 86.36,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_apply_mark_spaces_transformation', '_build_column_headers', '_resolve_mark_control_transformation', '_select_display_lines'] extracted cleanly; entry decisionNodes 14->6, combined=15.",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 32,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5984.0,
+    "checkS": 3.998,
+    "agentEditS": 40.349,
+    "totalS": 50.331
+  },
+  "tokens": {
+    "prompt": 16093,
+    "completion": 7450,
+    "total": 23543
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pyparsing.testing import pyparsing_test\n\ndef test_with_line_numbers_basic():\n    result = pyparsing_test.with_line_numbers('hello world')\n    lines = result.splitlines()\n    assert '1234567890' in result\n    assert 'hello world' in result\n    assert '|' in result\n\ndef test_with_line_numbers_empty_string():\n    result = pyparsing_test.with_line_numbers('')\n    assert result == ''\n\ndef test_with_line_numbers_base_0():\n    result = pyparsing_test.with_line_numbers('line one\\nline two', base_1=False)\n    assert 'line one' in result\n    assert 'line two' in result\n    lines = result.splitlines()\n    content_lines = [l for l in lines if 'line one' in l or 'line two' in l]\n    assert any((l.strip().startswith('0:') for l in content_lines))\n\ndef test_with_line_numbers_start_end_lines():\n    result = pyparsing_test.with_line_numbers('line1\\nline2\\nline3\\nline4', start_line=1, end_line=2)\n    assert 'line1' in result\n    assert 'line2' in result\n    assert 'line3' not in result\n    assert 'line4' not in result\n\ndef test_with_line_numbers_eol_mark():\n    result = pyparsing_test.with_line_numbers('abc', eol_mark='#')\n    assert 'abc#' in result\n\ndef test_with_line_numbers_mark_spaces():\n    result = pyparsing_test.with_line_numbers('a b', mark_spaces='_')\n    assert 'a_b' in result\n\ndef test_with_line_numbers_mark_spaces_unicode():\n    result = pyparsing_test.with_line_numbers('a b', mark_spaces='unicode')\n    assert '␣' in result\n\ndef test_with_line_numbers_mark_control_unicode():\n    result = pyparsing_test.with_line_numbers('a\\x00b\\x01c', mark_control='unicode')\n    assert '␀' in result\n    assert '␁' in result\n\ndef test_with_line_numbers_mark_control_single_char():\n    result = pyparsing_test.with_line_numbers('a\\x00b\\x01c', mark_control='?')\n    assert 'a?b?c' in result\n\ndef test_with_line_numbers_expand_tabs_and_indent():\n    result = pyparsing_test.with_line_numbers('\\thello', expand_tabs=True, indent=4)\n    assert '\\t' not in result.splitlines()[-1].split(':', 1)[-1] or ' ' in result\n    content_line = [l for l in result.splitlines() if 'hello' in l][0]\n    assert content_line.startswith('    ')\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1462,
+      744
+    ],
+    "synthTimeS": 5.984
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Caller 'pyparsing_test.with_line_numbers' own decision complexity did not drop by >=2 (decisionNodes 14->14; need <= 12).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Caller 'pyparsing_test.with_line_numbers' own decision complexity did not drop by >=2 (decisionNodes 14->13; need <= 12).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_apply_mark_spaces_transformation', '_resolve_mark_control_transformation', '_select_display_lines'] extracted cleanly; entry decisionNodes 14->10, combined=15.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_apply_mark_spaces_transformation', '_build_column_headers', '_resolve_mark_control_transformation', '_select_display_lines'] extracted cleanly; entry decisionNodes 14->6, combined=15.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

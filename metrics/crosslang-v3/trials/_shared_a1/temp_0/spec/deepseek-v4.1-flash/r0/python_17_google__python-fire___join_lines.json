@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def _join_lines(lines):\n  \"\"\"Joins lines with the appropriate connective whitespace.\n\n  This puts a single space between consecutive lines, unless there's a blank\n  line, in which case a full blank line is included.\n\n  Args:\n    lines: A list of lines to join.\n  Returns:\n    A string, the lines joined together.\n  \"\"\"\n  # TODO(dbieber): Add parameters for variations in whitespace handling.\n  if not lines:\n    return None\n\n  def _flush_group(group_lines):\n    \"\"\"Joins the lines of a group with single spaces.\"\"\"\n    return ' '.join(group_lines)\n\n  started = False\n  group_texts = []  # Full text of each section.\n  group_lines = []  # Lines within the current section.\n  for line in lines:\n    stripped_line = line.strip()\n    if stripped_line:\n      started = True\n      group_lines.append(stripped_line)\n    else:\n      if started:\n        group_text = _flush_group(group_lines)\n        group_texts.append(group_text)\n        group_lines = []\n\n  if group_lines:  # Process the final group.\n    group_text = _flush_group(group_lines)\n    group_texts.append(group_text)\n\n  return '\\n\\n'.join(group_texts)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 176,
+  "completionTokens": 319,
+  "agentEditS": 2.3701
+}

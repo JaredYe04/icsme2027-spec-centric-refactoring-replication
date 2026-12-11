@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"src/werkzeug/urls.py\", \"symbol\": \"_build_netloc_auth\", \"action\": \"replace\", \"code\": \"def _build_netloc_auth(netloc: str, parts: urllib.parse.SplitResult) -> str | None:\\n    if parts.username is None:\\n        return None\\n\\n    auth = _unquote_user(parts.username)\\n\\n    if parts.password is not None:\\n        auth = f\\\"{auth}:{_unquote_user(parts.password)}\\\"\\n\\n    return f\\\"{auth}@{netloc}\\\"\"}, {\"path\": \"src/werkzeug/urls.py\", \"symbol\": \"_build_netloc\", \"action\": \"replace\", \"code\": \"def _build_netloc(parts: urllib.parse.SplitResult) -> str:\\n    netloc: str = _build_netloc_host(parts)\\n    netloc = _build_netloc_port(netloc, parts)\\n    result = _build_netloc_auth(netloc, parts)\\n\\n    if result is not None:\\n        netloc = result\\n\\n    return netloc\"}]}\n```",
+  "promptTokens": 2949,
+  "completionTokens": 240,
+  "latencyS": 2.093
+}

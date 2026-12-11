@@ -1,0 +1,71 @@
+{
+  "task": "s2-werkzeug-dump-cookie-3ee15e",
+  "repo": "pallets/werkzeug",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 82.14,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_process_cookie_expires'] extracted cleanly; entry decisionNodes 14->11, combined=14.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6250.0,
+    "checkS": 2.948,
+    "agentEditS": 9.272,
+    "totalS": 18.47
+  },
+  "tokens": {
+    "prompt": 5079,
+    "completion": 2211,
+    "total": 7290
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import datetime\nimport warnings\nimport pytest\nfrom werkzeug.http import dump_cookie\n\ndef test_basic_cookie():\n    result = dump_cookie('key', 'value')\n    assert result.startswith('key=value')\n    assert 'Path=/' in result\n\ndef test_empty_value():\n    result = dump_cookie('key')\n    assert result.startswith('key=')\n\ndef test_domain_stripping():\n    result = dump_cookie('key', 'value', domain='.example.com')\n    assert 'Domain=example.com' in result\n\ndef test_domain_with_port():\n    result = dump_cookie('key', 'value', domain='example.com:8080')\n    assert 'Domain=example.com' in result\n\ndef test_secure_and_httponly_flags():\n    result = dump_cookie('key', 'value', secure=True, httponly=True)\n    assert 'Secure' in result\n    assert 'HttpOnly' in result\n\ndef test_samesite_valid():\n    result = dump_cookie('key', 'value', samesite='lax')\n    assert 'SameSite=Lax' in result\n\ndef test_samesite_invalid_raises():\n    with pytest.raises(ValueError, match='SameSite must be'):\n        dump_cookie('key', 'value', samesite='invalid')\n\ndef test_samesite_none_string():\n    result = dump_cookie('key', 'value', samesite='none')\n    assert 'SameSite=None' in result\n\ndef test_partitioned_implies_secure():\n    result = dump_cookie('key', 'value', partitioned=True)\n    assert 'Secure' in result\n    assert 'Partitioned' in result\n\ndef test_max_size_warning():\n    with warnings.catch_warnings(record=True) as w:\n        warnings.simplefilter('always')\n        dump_cookie('key', 'x' * 100, max_size=10)\n        assert len(w) == 1\n        assert 'too large' in str(w[0].message)\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1735,
+      435
+    ],
+    "synthTimeS": 6.25
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_process_cookie_expires'] extracted cleanly; entry decisionNodes 14->11, combined=14.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

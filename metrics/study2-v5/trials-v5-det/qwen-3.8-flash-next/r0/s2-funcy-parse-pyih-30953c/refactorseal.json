@@ -1,0 +1,91 @@
+{
+  "task": "s2-funcy-parse-pyih-30953c",
+  "repo": "Suor/funcy",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 85.71,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "refactorseal",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_process_func_group_node', '_process_non_func_node', '_collect_func_overloads'] extracted cleanly; entry decisionNodes 7->3, combined=7.",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 0,
+    "answerCheck": "unavailable",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 60.82,
+    "inputSynthMs": 4033.86,
+    "checkS": 21.152,
+    "agentEditS": 10.184,
+    "totalS": 35.431
+  },
+  "tokens": {
+    "prompt": 14972,
+    "completion": 4168,
+    "total": 19140
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_emit_verbatim_segment'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Extracted helper(s) ['_maybe_emit_trailing', '_process_non_func_node'] are trivial (max decisionNodes=1; require at least one helper with decisionNodes >= 2 and statementCount >= 2).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_collect_func_overloads'] extracted cleanly; entry decisionNodes 7->5, combined=7.",
+      "tests": false,
+      "answerCheck": "unavailable",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_process_func_group_node', '_process_non_func_node', '_collect_func_overloads'] extracted cleanly; entry decisionNodes 7->3, combined=7.",
+      "tests": false,
+      "answerCheck": "unavailable",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

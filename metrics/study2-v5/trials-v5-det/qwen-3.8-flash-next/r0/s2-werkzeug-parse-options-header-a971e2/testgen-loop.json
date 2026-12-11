@@ -1,0 +1,86 @@
+{
+  "task": "s2-werkzeug-parse-options-header-a971e2",
+  "repo": "pallets/werkzeug",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 95.24,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->3, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 1,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4125.0,
+    "checkS": 9.778,
+    "agentEditS": 37.005,
+    "totalS": 50.907
+  },
+  "tokens": {
+    "prompt": 9582,
+    "completion": 6410,
+    "total": 15992
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom werkzeug.http import parse_options_header\n\ndef test_parse_options_header_none_input():\n    assert parse_options_header(None) == ('', {})\n\ndef test_parse_options_header_empty_string():\n    assert parse_options_header('') == ('', {})\n\ndef test_parse_options_header_value_only():\n    assert parse_options_header('text/html') == ('text/html', {})\n\ndef test_parse_options_header_invalid_parts_discarded():\n    assert parse_options_header('text/plain; =value') == ('text/plain', {})\n    assert parse_options_header('text/plain; key=\"unclosed') == ('text/plain', {})\n\ndef test_parse_options_header_charset_continuation():\n    value, options = parse_options_header(\"text/plain; title*=utf-8''hello%20world\")\n    assert value == 'text/plain'\n    assert options == {'title': 'hello world'}\n\ndef test_parse_options_header_whitespace_stripping():\n    value, options = parse_options_header('  text/html  ;  charset=utf-8  ')\n    assert value == 'text/html'\n    assert options == {'charset': 'utf-8'}\n",
+    "generatedCount": 10,
+    "keptCount": 6,
+    "tokens": [
+      1872,
+      493
+    ],
+    "synthTimeS": 4.125
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": false,
+      "error": "Response does not contain a valid JSON object with an 'edits' list."
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->4, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->3, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

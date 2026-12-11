@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Locale;\n\npublic class Solution {\n    public static String translateLowerCaseWithSeparator(final String beanName, final char separator) {\n            if (beanName == null || beanName.isEmpty()) {\n                return beanName;\n            }\n    \n            final int length = beanName.length();\n            final StringBuilder result = new StringBuilder(length + (length >> 1));\n            int upperCount = 0;\n            for (int i = 0; i < length; ++i) {\n                char ch = beanName.charAt(i);\n                char lc = Character.toLowerCase(ch);\n    \n                switch (Character.compare(lc, ch)) {\n                case 0: // lower-case letter means we can get new word\n                    // but need to check for multi-letter upper-case (acronym), where assumption\n                    // is that the last upper-case char is start of a new word\n                    if (upperCount > 1) {\n                        // so insert hyphen before the last character now\n                        result.insert(result.length() - 1, separator);\n                    }\n                    upperCount = 0;\n                    break;\n                default:\n                    // Otherwise starts new word, unless beginning of string\n                    if ((upperCount == 0) && (i > 0)) {\n                        result.append(separator);\n                    }\n                    ++upperCount;\n                    break;\n                }\n                result.append(lc);\n            }\n            return result.toString();\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 199,
+  "completionTokens": 373,
+  "agentEditS": 4.0928
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc appendUTF8ByteSlice(b []byte, s string, i int) ([]byte, int) {\n\tr, size := utf8.DecodeRuneInString(s[i:])\n\tif r == utf8.RuneError && size == 1 {\n\t\treturn append(b, `\\uFFFD`...), 1\n\t}\n\treturn append(b, s[i:i+size]...), size\n}\n\nfunc appendBasicString(b []byte, s string) []byte {\n\tb = append(b, '\"')\n\tfor i := 0; i < len(s); {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '\"':\n\t\t\tb = append(b, '\\\\', '\"')\n\t\t\ti++\n\t\tcase c == '\\\\':\n\t\t\tb = append(b, '\\\\', '\\\\')\n\t\t\ti++\n\t\tcase c == '\\b':\n\t\t\tb = append(b, '\\\\', 'b')\n\t\t\ti++\n\t\tcase c == '\\f':\n\t\t\tb = append(b, '\\\\', 'f')\n\t\t\ti++\n\t\tcase c == '\\n':\n\t\t\tb = append(b, '\\\\', 'n')\n\t\t\ti++\n\t\tcase c == '\\r':\n\t\t\tb = append(b, '\\\\', 'r')\n\t\t\ti++\n\t\tcase c == '\\t':\n\t\t\tb = append(b, '\\\\', 't')\n\t\t\ti++\n\t\tcase c < 0x20 || c == 0x7f:\n\t\t\tb = append(b, fmt.Sprintf(\"\\\\u%04X\", c)...)\n\t\t\ti++\n\t\tdefault:\n\t\t\tvar size int\n\t\t\tb, size = appendUTF8ByteSlice(b, s, i)\n\t\t\ti += size\n\t\t}\n\t}\n\treturn append(b, '\"')\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 25,
+  "completionTokens": 509,
+  "agentEditS": 6.0669
+}

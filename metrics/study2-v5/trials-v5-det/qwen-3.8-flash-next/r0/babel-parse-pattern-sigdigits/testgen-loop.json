@@ -1,0 +1,101 @@
+{
+  "task": "babel-parse-pattern-sigdigits",
+  "repo": "python-babel/babel",
+  "category": "consolidate_dispatch",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 66.67,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=2 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 2,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5266.0,
+    "checkS": 4.07,
+    "agentEditS": 24.928,
+    "totalS": 34.264
+  },
+  "tokens": {
+    "prompt": 9051,
+    "completion": 3344,
+    "total": 12395
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom babel.numbers import parse_pattern\n\ndef test_parse_pattern_already_number_pattern():\n    \"\"\"When a NumberPattern is passed, it should be returned as-is.\"\"\"\n    original = parse_pattern('#,##0.00')\n    result = parse_pattern(original)\n    assert result is original\n\ndef test_parse_pattern_scientific_notation():\n    \"\"\"Pattern containing 'E' for exponent notation.\"\"\"\n    result = parse_pattern('0.##E0')\n    assert result.exp_prec == (1, 1)\n    assert result.exp_plus is False\n\ndef test_parse_pattern_scientific_notation_plus():\n    \"\"\"Pattern with explicit '+' before the exponent.\"\"\"\n    result = parse_pattern('0.##E+0')\n    assert result.exp_prec == (1, 1)\n    assert result.exp_plus is True\n\ndef test_parse_pattern_significant_digits_with_zero_raises():\n    \"\"\"Mixing '@' with '0' and '.' in the number part should raise ValueError.\"\"\"\n    with pytest.raises(ValueError, match='Significant digit patterns'):\n        parse_pattern('@0.0')\n\ndef test_parse_pattern_hash_only_gives_zero_min():\n    \"\"\"Hash-only digits should give min=0 and max=len of hashes.\"\"\"\n    result = parse_pattern('###.##')\n    assert result.int_prec == (0, 3)\n    assert result.frac_prec == (0, 2)\n",
+    "generatedCount": 10,
+    "keptCount": 5,
+    "tokens": [
+      699,
+      684
+    ],
+    "synthTimeS": 5.266
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=6 [need<=5], after_total=8 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=5 (total=6).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=5 (total=6).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=2 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

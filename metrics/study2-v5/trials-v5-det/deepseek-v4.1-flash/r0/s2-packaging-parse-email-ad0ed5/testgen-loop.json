@@ -1,0 +1,81 @@
+{
+  "task": "s2-packaging-parse-email-ad0ed5",
+  "repo": "pypa/packaging",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 10859.0,
+    "checkS": 9.555,
+    "agentEditS": 82.641,
+    "totalS": 103.055
+  },
+  "tokens": {
+    "prompt": 11912,
+    "completion": 3365,
+    "total": 15277
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.metadata import parse_email\n\ndef test_parse_email_bytes_basic():\n    raw, unparsed = parse_email(b'Name: foo\\nVersion: 1.0\\n')\n    assert raw['name'] == 'foo'\n    assert raw['version'] == '1.0'\n    assert unparsed == {}\n\ndef test_parse_email_str_basic():\n    raw, unparsed = parse_email('Name: bar\\nVersion: 2.5\\n')\n    assert raw['name'] == 'bar'\n    assert raw['version'] == '2.5'\n    assert unparsed == {}\n\ndef test_parse_email_unknown_field_goes_to_unparsed():\n    raw, unparsed = parse_email('Name: foo\\nX-Unknown: hello\\n')\n    assert raw['name'] == 'foo'\n    assert unparsed['x-unknown'] == ['hello']\n\ndef test_parse_email_keywords_parsed_as_list():\n    raw, unparsed = parse_email('Name: foo\\nKeywords: alpha, beta, gamma\\n')\n    assert raw['keywords'] == ['alpha', 'beta', 'gamma']\n\ndef test_parse_email_import_names_empty_converts_to_empty_list():\n    raw, unparsed = parse_email('Name: foo\\nImport-Name:\\n')\n    assert raw['import_names'] == []\n\ndef test_parse_email_description_payload():\n    raw, unparsed = parse_email('Name: foo\\n\\nThis is the body.\\n')\n    assert raw['description'] == 'This is the body.\\n'\n    assert unparsed == {}\n\ndef test_parse_email_description_in_both_header_and_payload():\n    raw, unparsed = parse_email('Name: foo\\nDescription: header desc\\n\\nbody desc\\n')\n    assert 'description' not in raw\n    assert 'header desc' in unparsed['description']\n    assert 'body desc\\n' in unparsed['description']\n\ndef test_parse_email_valid_project_url():\n    raw, unparsed = parse_email('Name: foo\\nProject-URL: Homepage, https://example.com\\n')\n    assert raw['project_urls'] == {'Homepage': 'https://example.com'}\n",
+    "generatedCount": 10,
+    "keptCount": 8,
+    "tokens": [
+      2208,
+      617
+    ],
+    "synthTimeS": 10.859
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->3, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"maps\"\n\t\"regexp\"\n\t\"slices\"\n\t\"strings\"\n\t\"unicode/utf8\"\n)\n\nfunc wordAlternation(words []string) string {\n\tterminal := false\n\tchildren := map[rune][]string{}\n\tfor _, word := range words {\n\t\tif word == \"\" {\n\t\t\tterminal = true\n\t\t\tcontinue\n\t\t}\n\t\tr, size := utf8.DecodeRuneInString(word)\n\t\tchildren[r] = append(children[r], word[size:])\n\t}\n\talternatives := make([]string, 0, len(children))\n\tfor _, r := range slices.Sorted(maps.Keys(children)) {\n\t\talternatives = append(alternatives, regexp.QuoteMeta(string(r))+wordAlternation(children[r]))\n\t}\n\treturn joinAlternatives(alternatives, terminal)\n}\n\nfunc joinAlternatives(alternatives []string, terminal bool) string {\n\tswitch {\n\tcase len(alternatives) == 0:\n\t\treturn \"\"\n\tcase len(alternatives) == 1 && !terminal:\n\t\treturn alternatives[0]\n\t}\n\tgroup := \"(?:\" + strings.Join(alternatives, \"|\") + \")\"\n\tif terminal {\n\t\tgroup += \"?\"\n\t}\n\treturn group\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 204,
+  "completionTokens": 337,
+  "agentEditS": 2.0929
+}

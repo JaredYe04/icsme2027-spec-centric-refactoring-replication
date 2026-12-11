@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"boltons/strutils.py\", \"symbol\": \"singularize\", \"action\": \"replace\", \"code\": \"def singularize(word):\\n    \\\"\\\"\\\"Semi-intelligently converts an English plural *word* to its\\n    singular form, preserving case pattern.\\n\\n    >>> singularize('chances')\\n    'chance'\\n    >>> singularize('Activities')\\n    'Activity'\\n    >>> singularize('Glasses')\\n    'Glass'\\n    >>> singularize('FEET')\\n    'FOOT'\\n\\n    \\\"\\\"\\\"\\n    orig_word, word = word, word.strip().lower()\\n    if not word or word in _IRR_S2P or word in _P2S_SKIP:\\n        return orig_word\\n    irr_singular = _IRR_P2S.get(word)\\n    if irr_singular:\\n        return _match_case(orig_word, irr_singular)\\n    if not word.endswith('s'):\\n        return orig_word\\n    if len(word) == 2:\\n        return _match_case(orig_word, word[:-1])\\n    for predicate, transform in _P2S_RULES:\\n        if predicate(word):\\n            if transform is None:\\n                return orig_word\\n            return _match_case(orig_word, transform(word))\\n    return _match_case(orig_word, word[:-1])\"}]}\n```",
+  "promptTokens": 2603,
+  "completionTokens": 310,
+  "latencyS": 2.922
+}

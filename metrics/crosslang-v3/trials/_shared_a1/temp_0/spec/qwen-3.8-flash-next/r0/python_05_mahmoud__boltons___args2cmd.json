@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def _quote_arg(arg, result):\n    bs_buf = []\n    needquote = (\" \" in arg) or (\"\\t\" in arg) or not arg\n    if needquote:\n        result.append('\"')\n\n    for c in arg:\n        if c == '\\\\':\n            # Don't know if we need to double yet.\n            bs_buf.append(c)\n        elif c == '\"':\n            # Double backslashes.\n            result.append('\\\\' * len(bs_buf)*2)\n            bs_buf = []\n            result.append('\\\\\"')\n        else:\n            # Normal char\n            if bs_buf:\n                result.extend(bs_buf)\n                bs_buf = []\n            result.append(c)\n\n    # Add remaining backslashes, if any.\n    if bs_buf:\n        result.extend(bs_buf)\n\n    if needquote:\n        result.extend(bs_buf)\n        result.append('\"')\n\n\ndef _args2cmd(args, sep=' '):\n    # see strutils\n    result = []\n    for arg in args:\n        # Add a space to separate this argument from the others\n        if result:\n            result.append(' ')\n\n        _quote_arg(arg, result)\n\n    return ''.join(result)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 35,
+  "completionTokens": 298,
+  "agentEditS": 4.1142
+}

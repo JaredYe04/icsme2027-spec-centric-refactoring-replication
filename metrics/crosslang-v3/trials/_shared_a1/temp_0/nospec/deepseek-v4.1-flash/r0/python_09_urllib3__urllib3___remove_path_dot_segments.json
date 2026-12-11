@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef _remove_path_dot_segments(path: str) -> str:\n    # Fast path: without a '.' or '..' segment there is nothing to remove.\n    if \"/.\" not in path and not path.startswith(\".\"):\n        return path\n\n    # See http://tools.ietf.org/html/rfc3986#section-5.2.4 for pseudo-code\n    segments = path.split(\"/\")  # Turn the path into a list of segments\n    output = []  # Initialize the variable to use to store output\n\n    for segment in segments:\n        # Dispatch on the segment value: '.' is the current directory\n        # (ignore), '..' pops the previous segment if possible, and any\n        # other value is appended to the output.\n        if segment == \".\":\n            continue\n        if segment == \"..\":\n            if output:\n                output.pop()\n        else:\n            output.append(segment)\n\n    # If the path starts with '/' and the output is empty or the first string\n    # is non-empty\n    if path.startswith(\"/\") and (not output or output[0]):\n        output.insert(0, \"\")\n\n    # If the path starts with '/.' or '/..' ensure we add one more empty\n    # string to add a trailing '/'\n    if path.endswith((\"/.\", \"/..\")):\n        output.append(\"\")\n\n    return \"/\".join(output)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 195,
+  "completionTokens": 361,
+  "agentEditS": 2.4564
+}

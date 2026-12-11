@@ -1,0 +1,101 @@
+{
+  "task": "s2-werkzeug-parse-options-header-a971e2",
+  "repo": "pallets/werkzeug",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 95.24,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6484.0,
+    "checkS": 23.712,
+    "agentEditS": 62.14,
+    "totalS": 92.336
+  },
+  "tokens": {
+    "prompt": 18305,
+    "completion": 6673,
+    "total": 24978
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom werkzeug.http import parse_options_header\n\ndef test_none_and_empty():\n    assert parse_options_header(None) == ('', {})\n    assert parse_options_header('') == ('', {})\n    assert parse_options_header('   ') == ('', {})\n\ndef test_value_without_options():\n    assert parse_options_header('text/html') == ('text/html', {})\n    assert parse_options_header('  text/html \\t ') == ('text/html', {})\n    assert parse_options_header('text/html;   ') == ('text/html', {})\n\ndef test_simple_options():\n    assert parse_options_header('text/html; charset=UTF-8') == ('text/html', {'charset': 'UTF-8'})\n\ndef test_keys_lowercased():\n    value, options = parse_options_header('text/html; Charset=UTF-8; BOUNDARY=xyz')\n    assert value == 'text/html'\n    assert options == {'charset': 'UTF-8', 'boundary': 'xyz'}\n\ndef test_quoted_value_with_escapes():\n    value, options = parse_options_header('text/plain; name=\"a\\\\\"b\"')\n    assert value == 'text/plain'\n    assert options == {'name': 'a\"b'}\n\ndef test_multipart_percent22_quote():\n    value, options = parse_options_header('multipart/form-data; name=\"a%22b\"')\n    assert value == 'multipart/form-data'\n    assert options == {'name': 'a\"b'}\n\ndef test_invalid_parts_discarded():\n    value, options = parse_options_header('text/html; novalue; =bad; key=ok')\n    assert value == 'text/html'\n    assert options == {'key': 'ok'}\n\ndef test_unterminated_quote_breaks():\n    value, options = parse_options_header('text/html; name=\"unterminated')\n    assert value == 'text/html'\n    assert options == {}\n\ndef test_continuations_joined():\n    value, options = parse_options_header('text/plain; name*0=a; name*1=b; name*2=c')\n    assert value == 'text/plain'\n    assert options == {'name': 'abc'}\n\ndef test_charset_percent_decoding():\n    value, options = parse_options_header(\"text/plain; name*=utf-8''caf%C3%A9\")\n    assert value == 'text/plain'\n    assert options == {'name': 'café'}\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1815,
+      548
+    ],
+    "synthTimeS": 6.484
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->3, ifNestingDepth 3->2; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Decision logic dropped excessively (before=21, after_combined=2, need >= 16); preserve full conditional logic while flattening.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->1, ifNestingDepth 3->1; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-orderedmultidict-update-c71b05",
+  "repo": "mahmoud/boltons",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 81.82,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13594.0,
+    "checkS": 4.712,
+    "agentEditS": 4.899,
+    "totalS": 23.205
+  },
+  "tokens": {
+    "prompt": 2705,
+    "completion": 1141,
+    "total": 3846
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.dictutils import OrderedMultiDict\n\ndef test_update_with_self_returns_early():\n    omd = OrderedMultiDict([('a', 1), ('b', 2)])\n    omd.update(omd)\n    assert list(omd.iteritems(multi=True)) == [('a', 1), ('b', 2)]\n\ndef test_update_with_orderedmultidict_replaces_existing_keys():\n    omd = OrderedMultiDict([('a', 1), ('a', 2), ('b', 3)])\n    other = OrderedMultiDict([('a', 10), ('a', 20), ('c', 30)])\n    omd.update(other)\n    assert list(omd.iteritems(multi=True)) == [('b', 3), ('a', 10), ('a', 20), ('c', 30)]\n\ndef test_update_with_plain_dict():\n    omd = OrderedMultiDict([('a', 1), ('b', 2)])\n    omd.update({'a': 10, 'c': 30})\n    assert list(omd.iteritems(multi=True)) == [('b', 2), ('a', 10), ('c', 30)]\n\ndef test_update_with_iterable_of_pairs():\n    omd = OrderedMultiDict([('a', 1)])\n    omd.update([('a', 2), ('a', 3), ('b', 4)])\n    assert list(omd.iteritems(multi=True)) == [('a', 2), ('a', 3), ('b', 4)]\n\ndef test_update_iterable_first_occurrence_deletes():\n    omd = OrderedMultiDict([('a', 1), ('b', 2)])\n    omd.update([('a', 10), ('a', 11)])\n    assert list(omd.iteritems(multi=True)) == [('b', 2), ('a', 10), ('a', 11)]\n\ndef test_update_with_kwargs():\n    omd = OrderedMultiDict([('a', 1)])\n    omd.update({}, b=2)\n    assert omd['a'] == 1\n    assert omd['b'] == 2\n\ndef test_update_with_dict_and_kwargs():\n    omd = OrderedMultiDict()\n    omd.update({'a': 1}, b=2)\n    assert list(omd.iteritems(multi=True)) == [('a', 1), ('b', 2)]\n\ndef test_update_empty_iterable():\n    omd = OrderedMultiDict([('a', 1)])\n    omd.update([])\n    assert list(omd.iteritems(multi=True)) == [('a', 1)]\n\ndef test_update_with_mapping_like_object():\n\n    class Mapping:\n\n        def keys(self):\n            return ['a', 'b']\n\n        def __getitem__(self, k):\n            return {'a': 5, 'b': 6}[k]\n    omd = OrderedMultiDict([('a', 1)])\n    omd.update(Mapping())\n    assert list(omd.iteritems(multi=True)) == [('a', 5), ('b', 6)]\n\ndef test_update_kwargs_overwrite_existing():\n    omd = OrderedMultiDict([('a', 1)])\n    omd.update({}, a=99)\n    assert omd['a'] == 99\n    assert list(omd.iteritems(multi=True)) == [('a', 99)]\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      403,
+      766
+    ],
+    "synthTimeS": 13.594
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

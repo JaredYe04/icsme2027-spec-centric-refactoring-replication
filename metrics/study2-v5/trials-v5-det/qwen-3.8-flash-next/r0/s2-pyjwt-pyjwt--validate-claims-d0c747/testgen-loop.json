@@ -1,0 +1,71 @@
+{
+  "task": "s2-pyjwt-pyjwt--validate-claims-d0c747",
+  "repo": "jpadilla/pyjwt",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_normalize_leeway', '_validate_identity_claims', '_validate_time_claims'] extracted cleanly; entry decisionNodes 9->1, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 25000.0,
+    "checkS": 4.303,
+    "agentEditS": 3.639,
+    "totalS": 32.942
+  },
+  "tokens": {
+    "prompt": 2870,
+    "completion": 3674,
+    "total": 6544
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom datetime import datetime, timezone, timedelta\nfrom unittest.mock import patch, MagicMock, call\nfrom jwt.api_jwt import PyJWT\n\nclass TestPyJWTValidateClaims:\n\n    def setup_method(self):\n        \"\"\"Set up test fixtures before each test method.\"\"\"\n        self.jwt = PyJWT()\n        self.jwt._validate_required_claims = MagicMock()\n        self.jwt._validate_iat = MagicMock()\n        self.jwt._validate_nbf = MagicMock()\n        self.jwt._validate_exp = MagicMock()\n        self.jwt._validate_iss = MagicMock()\n        self.jwt._validate_aud = MagicMock()\n        self.jwt._validate_sub = MagicMock()\n        self.jwt._validate_jti = MagicMock()\n\n    def create_options(self, **kwargs):\n        \"\"\"Helper method to create options with default values.\"\"\"\n        default_options = {'verify_signature': True, 'verify_exp': True, 'verify_nbf': True, 'verify_iat': True, 'verify_aud': True, 'verify_iss': True, 'verify_sub': False, 'verify_jti': False, 'require': [], 'strict_aud': False}\n        default_options.update(kwargs)\n        return default_options\n\n    def test_validate_claims_invalid_audience_type(self):\n        \"\"\"Test that invalid audience type raises TypeError.\"\"\"\n        payload = {'aud': 'test'}\n        options = self.create_options()\n        invalid_audience = 123\n        with pytest.raises(TypeError, match='audience must be a string, iterable or None'):\n            self.jwt._validate_claims(payload=payload, options=options, audience=invalid_audience)\n",
+    "generatedCount": 10,
+    "keptCount": 1,
+    "tokens": [
+      545,
+      3009
+    ],
+    "synthTimeS": 25.0
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_normalize_leeway', '_validate_identity_claims', '_validate_time_claims'] extracted cleanly; entry decisionNodes 9->1, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

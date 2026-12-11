@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc emitRepeatSize(offset, length int) int {\n\ttype threshold struct {\n\t\tmax       int\n\t\tminOffset int\n\t\tresult    int\n\t}\n\tconst maxRepeat = (1 << 24) - 1\n\n\tif length <= 4+4 || (length < 8+4 && offset < 2048) {\n\t\treturn 2\n\t}\n\tif length < (1<<8)+4+4 {\n\t\treturn 3\n\t}\n\tif length < (1<<16)+(1<<8)+4 {\n\t\treturn 4\n\t}\n\n\tlength -= (1 << 16) - 4\n\tleft := 0\n\tif length > maxRepeat {\n\t\tleft = length - maxRepeat + 4\n\t}\n\tif left > 0 {\n\t\treturn 5 + emitRepeatSize(offset, left)\n\t}\n\treturn 5\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 162,
+  "completionTokens": 227,
+  "agentEditS": 1.7256
+}

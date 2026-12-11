@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.math.BigDecimal;\n\npublic class Solution {\n    public static boolean isValidJDKIntNumber(String text)\n        {\n            final int len = text.length();\n            if (len == 0) {\n                return false;\n            }\n            char c = text.charAt(0);\n            int i;\n            if (c == '-' || c == '+') {\n                if (len == 1) {\n                    return false;\n                }\n                i = 1;\n            } else {\n                i = 0;\n            }\n            for (; i < len; ++i) {\n                int ch = text.charAt(i);\n                if (ch > '9' || ch < '0') {\n                    return false;\n                }\n            }\n            return true;\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 188,
+  "completionTokens": 229,
+  "agentEditS": 2.62
+}

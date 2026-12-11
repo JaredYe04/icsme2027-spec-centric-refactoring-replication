@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"unicode/utf8\"\n)\n\nfunc equalASCIIFold(s, t string) bool {\n\tfor s != \"\" && t != \"\" {\n\t\tsr, size := utf8.DecodeRuneInString(s)\n\t\ts = s[size:]\n\t\ttr, size := utf8.DecodeRuneInString(t)\n\t\tt = t[size:]\n\n\t\t// Build lookup index: bit 0 = s is ASCII upper, bit 1 = t is ASCII upper\n\t\tidx := 0\n\t\tif 'A' <= sr && sr <= 'Z' {\n\t\t\tidx |= 1\n\t\t}\n\t\tif 'A' <= tr && tr <= 'Z' {\n\t\t\tidx |= 2\n\t\t}\n\n\t\tswitch idx {\n\t\tcase 0:\n\t\t\t// Both already matched or neither needs folding\n\t\tcase 1:\n\t\t\tsr = sr + 'a' - 'A'\n\t\tcase 2:\n\t\t\ttr = tr + 'a' - 'A'\n\t\tcase 3:\n\t\t\tsr = sr + 'a' - 'A'\n\t\t\ttr = tr + 'a' - 'A'\n\t\t}\n\n\t\tif sr != tr {\n\t\t\treturn false\n\t\t}\n\t}\n\treturn s == t\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 338,
+  "completionTokens": 334,
+  "agentEditS": 3.6659
+}

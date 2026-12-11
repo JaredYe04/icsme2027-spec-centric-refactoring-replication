@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.UUID;\n\npublic class Solution {\n    public static char binaryToHexDigit(final boolean[] src, final int srcPos) {\n        if (src.length == 0) {\n            throw new IllegalArgumentException(\"Cannot convert an empty array.\");\n        }\n\n        boolean bit0 = src[srcPos];\n        boolean bit1 = src.length > srcPos + 1 && src[srcPos + 1];\n        boolean bit2 = src.length > srcPos + 2 && src[srcPos + 2];\n        boolean bit3 = src.length > srcPos + 3 && src[srcPos + 3];\n\n        if (!bit3) {\n            if (!bit2) {\n                if (!bit1) {\n                    return bit0 ? '1' : '0';\n                }\n                return bit0 ? '3' : '2';\n            }\n            if (!bit1) {\n                return bit0 ? '5' : '4';\n            }\n            return bit0 ? '7' : '6';\n        }\n\n        if (!bit2) {\n            if (!bit1) {\n                return bit0 ? '9' : '8';\n            }\n            return bit0 ? 'b' : 'a';\n        }\n\n        if (!bit1) {\n            return bit0 ? 'd' : 'c';\n        }\n\n        return bit0 ? 'f' : 'e';\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 15,
+  "completionTokens": 371,
+  "agentEditS": 5.3075
+}

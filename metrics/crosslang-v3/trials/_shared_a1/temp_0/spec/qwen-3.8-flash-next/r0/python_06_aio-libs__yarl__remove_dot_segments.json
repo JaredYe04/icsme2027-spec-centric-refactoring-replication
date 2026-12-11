@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\nfrom typing import Callable, Match\nimport re\n\n\ndef remove_dot_segments(path: str) -> str:\n    \"\"\"Section 5.2.4.\"\"\"\n\n    def _strip_prefix(p: str, prefix: str) -> str:\n        return p[len(prefix):]\n\n    def _remove_slashes(p: str, out: list[str]) -> str:\n        p = \"/\" + p[4:]\n        if out:\n            out.pop()\n        return p\n\n    rules: list[tuple[Callable[[str], bool | re.Match[str]], Callable[..., str]]] = [\n        (lambda p: p.startswith(\"../\"), lambda p, o: _strip_prefix(p, \"../\")),\n        (lambda p: p.startswith(\"./\") or p.startswith(\"/./\"),\n         lambda p, o: _strip_prefix(p, \"./\")),\n        (lambda p: p == \"/.\", lambda p, o: \"/\"),\n        (lambda p: p.startswith(\"/../\") or p == \"/..\",\n         lambda p, o: _remove_slashes(p, o)),\n        (lambda p: p in (\".\", \"..\"), lambda p, o: \"\"),\n    ]\n\n    out: list[str] = []\n    while path:\n        for predicate, handler in rules:\n            if predicate(path):\n                path = handler(path, out)\n                break\n        else:\n            end = path.find(\"/\", 1)\n            end = len(path) if end == -1 else end\n            out.append(path[:end])\n            path = path[end:]\n    return \"\".join(out)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 39,
+  "completionTokens": 400,
+  "agentEditS": 3.6165
+}

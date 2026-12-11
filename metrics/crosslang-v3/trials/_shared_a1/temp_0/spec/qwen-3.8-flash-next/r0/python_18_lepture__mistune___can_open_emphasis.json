@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef _is_punctuation(char: str) -> bool:\n    return not char.isspace() and not char.isalnum()\n\n\ndef _can_open_emphasis(text: str, start: int, size: int, marker: str) -> bool:\n    previous = text[start - 1] if start > 0 else \"\\n\"\n    next_char = text[start + size] if start + size < len(text) else \"\\n\"\n\n    rules: list[tuple[bool, bool]] = [\n        # Rule 1: marker == '_' with alnum on both sides is forbidden\n        (\n            marker == \"_\" and previous.isalnum() and next_char.isalnum(),\n            False,\n        ),\n        # Rule 2: next_char must not be whitespace\n        (\n            next_char.isspace(),\n            False,\n        ),\n        # Rule 3: punctuation next_char with alnum previous is forbidden\n        (\n            _is_punctuation(next_char) and not previous.isspace() and not _is_punctuation(previous),\n            False,\n        ),\n    ]\n\n    for condition, result in rules:\n        if condition:\n            return result\n\n    return True\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 440,
+  "completionTokens": 287,
+  "agentEditS": 2.3525
+}

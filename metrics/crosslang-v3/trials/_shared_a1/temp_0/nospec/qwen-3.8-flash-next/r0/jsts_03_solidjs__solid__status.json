@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function status(text) {\n  const head = text.slice(0, 160);\n  const tag = /^\\[([^\\]]+)\\]/.exec(text);\n  if (tag)\n    return tag[1]\n      .replace(\"ruled, amended in place\", \"amended\")\n      .replace(/ \\d{4}-\\d{2}-\\d{2}.*$/, \"\")\n      .replace(/ \\(promoted.*$/, \"\");\n\n  const statusChecks = [\n    [/SUPERSEDED|\\*\\*Superseded \\d{4}/, null, \"superseded\"],\n    [/RETIRED/, head, \"retired\"],\n    [/RULED OUT/, head, \"ruled out\"],\n    [/— FIXED|FIXED\\.\\*\\*/, head, \"fixed\"],\n    [/RESOLVED/, head, \"resolved\"],\n    [/CLOSED by/, head, \"closed\"],\n    [/re-ruled|Amended|amended|refined by re-rule|Re-scoped|Phrasing updated|was [BC]\\d/i, head, \"amended\"],\n    [/RULED|ruled 20/, head, \"ruled\"],\n  ];\n\n  for (const [pattern, source, result] of statusChecks) {\n    if (pattern.test(source ?? text)) return result;\n  }\n\n  return \"live\";\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 439,
+  "completionTokens": 341,
+  "agentEditS": 5.1616
+}

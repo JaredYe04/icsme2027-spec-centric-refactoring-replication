@@ -11,10 +11,10 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {
     "original": (True, True, True),
-    "DeepSeek-V3.2, code only": (True, False, False),
-    "DeepSeek-V3.2, RefactorSeal": (True, True, False),
-    "Qwen3.5-Plus, code only": (True, False, False),
-    "Qwen3.5-Plus, RefactorSeal": (True, True, True),
+    "DeepSeek V4.1 Flash, Ordinary": (True, False, False),
+    "DeepSeek V4.1 Flash, RefactorSeal": (True, True, False),
+    "Qwen 3.8 Flash Next, Ordinary": (True, False, False),
+    "Qwen 3.8 Flash Next, RefactorSeal": (True, True, True),
 }
 
 

@@ -1,0 +1,101 @@
+{
+  "task": "s2-werkzeug-get-host-b7842e",
+  "repo": "pallets/werkzeug",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 85.71,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=0 (total=3).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 32,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3484.0,
+    "checkS": 11.593,
+    "agentEditS": 21.037,
+    "totalS": 36.114
+  },
+  "tokens": {
+    "prompt": 8819,
+    "completion": 3937,
+    "total": 12756
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom werkzeug.sansio.utils import get_host\nfrom werkzeug.exceptions import SecurityError\n\ndef test_host_header_preferred_over_server():\n    result = get_host('http', 'example.com', server=('1.2.3.4', 8080))\n    assert result == 'example.com'\n\ndef test_server_used_when_no_host_header():\n    result = get_host('http', None, server=('example.com', 8080))\n    assert result == 'example.com:8080'\n\ndef test_returns_empty_string_when_no_header_and_no_server():\n    result = get_host('http', None, server=None)\n    assert result == ''\n\ndef test_returns_empty_string_when_server_port_is_none():\n    result = get_host('http', None, server=('/tmp/socket', None))\n    assert result == ''\n\ndef test_strips_default_http_port():\n    result = get_host('http', 'example.com:80')\n    assert result == 'example.com'\n\ndef test_strips_default_https_port():\n    result = get_host('https', 'example.com:443')\n    assert result == 'example.com'\n\ndef test_strips_default_port_for_ws():\n    result = get_host('ws', 'example.com:80')\n    assert result == 'example.com'\n\ndef test_ipv6_server_wrapped_in_brackets():\n    result = get_host('http', None, server=('::1', 8080))\n    assert result == '[::1]:8080'\n\ndef test_ipv6_server_already_bracketed_not_doubled():\n    result = get_host('http', None, server=('[::1]', 8080))\n    assert result == '[::1]:8080'\n\ndef test_untrusted_host_raises_security_error():\n    with pytest.raises(SecurityError):\n        get_host('http', 'evil.com', trusted_hosts=['good.com'])\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1023,
+      431
+    ],
+    "synthTimeS": 3.484
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=4 [need<=5], after_total=7 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=1 (total=4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=1 [need<=5], after_total=8 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=0 (total=3).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

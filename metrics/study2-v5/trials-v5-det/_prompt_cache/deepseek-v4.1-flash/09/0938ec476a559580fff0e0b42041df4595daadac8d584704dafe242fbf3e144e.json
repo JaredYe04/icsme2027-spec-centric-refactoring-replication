@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"babel/messages/extract.py\", \"symbol\": \"_parse_python_string\", \"action\": \"replace\", \"code\": \"def _parse_python_string(value: str, encoding: str, future_flags: int) -> str | None:\\n    # Unwrap quotes in a safe manner, maintaining the string's encoding\\n    # https://sourceforge.net/tracker/?func=detail&atid=355470&aid=617979&group_id=5470\\n    code = compile(\\n        f'# coding={str(encoding)}\\\\n{value}',\\n        '<string>',\\n        'eval',\\n        ast.PyCF_ONLY_AST | future_flags,\\n    )\\n    if not isinstance(code, ast.Expression):\\n        return None\\n    body = code.body\\n    if isinstance(body, ast.Constant):\\n        if isinstance(body.value, bytes):\\n            # TODO: we could raise an error or warning when this occurs\\n            return None  # byte strings are not translatable\\n        return body.value\\n    if not isinstance(body, ast.JoinedStr):  # f-string\\n        return None\\n    if not all(isinstance(node, ast.Constant) for node in body.values):\\n        # A dynamic f-string; the caller warns that it is being skipped.\\n        return None\\n    return ''.join(node.value for node in body.values)\\n\"}]}",
+  "promptTokens": 2349,
+  "completionTokens": 318,
+  "latencyS": 5.718
+}

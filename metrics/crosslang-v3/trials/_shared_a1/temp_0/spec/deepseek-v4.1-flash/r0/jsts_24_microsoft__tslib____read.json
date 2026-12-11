@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function __read(o, n) {\n    var m = typeof Symbol === \"function\" && o[Symbol.iterator];\n    if (!m) return o;\n    var i = m.call(o), r, ar = [], e;\n    try {\n        while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);\n    }\n    catch (error) { e = { error: error }; }\n    finally {\n        try {\n            if (r && !r.done && (m = i[\"return\"])) m.call(i);\n        }\n        finally { if (e) throw e.error; }\n    }\n    return ar;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 218,
+  "completionTokens": 171,
+  "agentEditS": 2.731
+}

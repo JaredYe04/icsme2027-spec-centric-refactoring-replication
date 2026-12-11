@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function eifelerRegelAppliesToNumber(number) {\n    number = parseInt(number, 10);\n    if (isNaN(number)) {\n        return false;\n    }\n    if (number < 0) {\n        return true;\n    }\n    if (number < 10) {\n        if (4 <= number && number <= 7) {\n            return true;\n        }\n        return false;\n    }\n    if (number < 100) {\n        var lastDigit = number % 10;\n        if (lastDigit === 0) {\n            return eifelerRegelAppliesToNumber(number / 10);\n        }\n        return eifelerRegelAppliesToNumber(lastDigit);\n    }\n    if (number < 10000) {\n        while (number >= 10) {\n            number = number / 10;\n        }\n        return eifelerRegelAppliesToNumber(number);\n    }\n    return eifelerRegelAppliesToNumber(number / 1000);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 470,
+  "completionTokens": 256,
+  "agentEditS": 2.6968
+}

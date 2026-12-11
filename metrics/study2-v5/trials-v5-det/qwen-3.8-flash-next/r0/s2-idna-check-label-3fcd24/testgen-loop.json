@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-check-label-3fcd24",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 77.27,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_check_codepoint_classes'] extracted cleanly; entry decisionNodes 15->7, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6516.0,
+    "checkS": 0.78,
+    "agentEditS": 5.746,
+    "totalS": 13.042
+  },
+  "tokens": {
+    "prompt": 6795,
+    "completion": 1711,
+    "total": 8506
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import check_label, IDNAError, InvalidCodepoint, InvalidCodepointContext\n\ndef test_valid_ldh_label_returns_none():\n    \"\"\"A simple LDH label (ASCII alphanumeric + hyphen) passes all checks.\"\"\"\n    assert check_label('example') is None\n\ndef test_empty_label_raises_idna_error():\n    \"\"\"An empty string raises IDNAError with code 'empty_label'.\"\"\"\n    with pytest.raises(IDNAError) as exc_info:\n        check_label('')\n    assert exc_info.value.code == 'empty_label'\n\ndef test_bytes_input_decoded_and_checked():\n    \"\"\"Valid UTF-8 bytes input is decoded and passes checks.\"\"\"\n    assert check_label(b'abc') is None\n\ndef test_invalid_utf8_bytes_raises_idna_error():\n    \"\"\"Invalid UTF-8 bytes raise IDNAError with code 'invalid_utf8'.\"\"\"\n    with pytest.raises(IDNAError) as exc_info:\n        check_label(b'\\xff\\xfe')\n    assert exc_info.value.code == 'invalid_utf8'\n\ndef test_bytearray_input_accepted():\n    \"\"\"A bytearray with valid content is accepted.\"\"\"\n    assert check_label(bytearray(b'test')) is None\n\ndef test_label_too_long_raises_idna_error():\n    \"\"\"A label exceeding the max input length raises IDNAError.\"\"\"\n    from idna.core import _max_input_length\n    long_label = 'a' * (_max_input_length + 1)\n    with pytest.raises(IDNAError) as exc_info:\n        check_label(long_label)\n    assert exc_info.value.code == 'input_too_long'\n\ndef test_leading_hyphen_raises_idna_error():\n    \"\"\"A label starting with a hyphen fails hyphen checks.\"\"\"\n    with pytest.raises(IDNAError):\n        check_label('-invalid')\n\ndef test_trailing_hyphen_raises_idna_error():\n    \"\"\"A label ending with a hyphen fails hyphen checks.\"\"\"\n    with pytest.raises(IDNAError):\n        check_label('invalid-')\n\ndef test_disallowed_codepoint_raises_invalid_codepoint():\n    \"\"\"A label containing a clearly disallowed codepoint raises InvalidCodepoint.\"\"\"\n    with pytest.raises(InvalidCodepoint):\n        check_label('ab\\x00cd')\n\ndef test_label_with_non_nfc_raises_idna_error():\n    \"\"\"A label that is not in NFC form raises IDNAError.\"\"\"\n    with pytest.raises(IDNAError):\n        check_label('aé')\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1084,
+      590
+    ],
+    "synthTimeS": 6.516
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_check_codepoint_classes'] extracted cleanly; entry decisionNodes 15->7, combined=15.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"boltons/strutils.py\", \"symbol\": \"_SINGULARIZE_RULES\", \"action\": \"replace\", \"code\": \"_SINGULARIZE_RULES = (\\n    ('ies', lambda w: w[:-3] + 'y' if w[-4:-3] not in 'aeiou' else (w[:-2] if w[-3] == 's' else None)),\\n    ('ss', lambda w: w[:-2] if len(w) >= 3 and w[-3] == 's' else None),\\n    ('s', lambda w: w[:-1]),\\n)\"}, {\"path\": \"boltons/strutils.py\", \"symbol\": \"_strip_plurals\", \"action\": \"replace\", \"code\": \"def _strip_plurals(word):\\n    if not word.endswith('s'):\\n        return None\\n    if len(word) == 2:\\n        return word[:-1]\\n    for suffix, handler in _SINGULARIZE_RULES:\\n        if word.endswith(suffix):\\n            result = handler(word)\\n            if result is not None:\\n                return result\\n    return word[:-1]\"}]}",
+  "promptTokens": 3329,
+  "completionTokens": 260,
+  "latencyS": 2.297
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function escapeMessage(kind: \"return\" | \"break\" | \"continue\", construct: string): string {\n  // Match the ecosystem (@tsrx/solid) diagnostics verbatim for @if and @for.\n  const messages: Record<string, Record<\"return\" | \"break\" | \"continue\", string>> = {\n    \"@if\": {\n      return:\n        \"Return statements are not allowed inside TSRX template @if blocks. Move the return before the template output or render conditionally instead.\",\n      break: \"Break statements are not allowed inside TSRX template @if blocks.\",\n      continue:\n        \"Continue statements are not allowed inside TSRX template @if blocks. Filter before rendering or use conditional output instead.\",\n    },\n    \"@for\": {\n      return:\n        \"Return statements are not allowed inside TSRX template for...of loops. Filter the iterable before rendering or use an @empty fallback for empty lists.\",\n      break: \"Break statements are not allowed inside TSRX template for...of loops.\",\n      continue:\n        \"Continue statements are not allowed inside TSRX template for...of loops. Filter the iterable before rendering.\",\n    },\n  };\n\n  // @if and @else share the same messages.\n  const key = construct === \"@else\" ? \"@if\" : construct === \"@empty\" ? \"@for\" : construct;\n  const table = messages[key];\n  if (table) return table[kind];\n\n  const noun = kind === \"return\" ? \"Return\" : kind === \"break\" ? \"Break\" : \"Continue\";\n  return `${noun} statements are not allowed inside TSRX template ${construct} blocks.`;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 184,
+  "completionTokens": 404,
+  "agentEditS": 3.0571
+}

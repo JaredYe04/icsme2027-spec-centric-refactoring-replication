@@ -1,0 +1,71 @@
+{
+  "task": "s2-tomlkit-parse-rfc3339-fcc07e",
+  "repo": "python-poetry/tomlkit",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 93.75,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->3, if 4->3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5359.0,
+    "checkS": 2.619,
+    "agentEditS": 2.894,
+    "totalS": 10.873
+  },
+  "tokens": {
+    "prompt": 2861,
+    "completion": 1462,
+    "total": 4323
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import datetime\nimport pytest\nfrom tomlkit._utils import parse_rfc3339\n\ndef test_parse_rfc3339_datetime_utc_z():\n    result = parse_rfc3339('2023-10-15T14:30:00Z')\n    assert isinstance(result, datetime.datetime)\n    assert result.year == 2023\n    assert result.month == 10\n    assert result.day == 15\n    assert result.hour == 14\n    assert result.minute == 30\n    assert result.second == 0\n    assert result.microsecond == 0\n    assert result.tzinfo is not None\n    assert result.utcoffset() == datetime.timedelta(0)\n\ndef test_parse_rfc3339_datetime_with_positive_timezone_offset():\n    result = parse_rfc3339('2023-01-01T12:00:00+05:30')\n    assert isinstance(result, datetime.datetime)\n    assert result.hour == 12\n    assert result.tzinfo is not None\n    assert result.utcoffset() == datetime.timedelta(hours=5, minutes=30)\n\ndef test_parse_rfc3339_datetime_with_negative_timezone_offset():\n    result = parse_rfc3339('2023-06-15T08:30:00-07:00')\n    assert isinstance(result, datetime.datetime)\n    assert result.hour == 8\n    assert result.tzinfo is not None\n    assert result.utcoffset() == datetime.timedelta(hours=-7)\n\ndef test_parse_rfc3339_datetime_with_fraction():\n    result = parse_rfc3339('2023-10-15T14:30:00.123456Z')\n    assert isinstance(result, datetime.datetime)\n    assert result.microsecond == 123456\n\ndef test_parse_rfc3339_datetime_with_short_fraction():\n    result = parse_rfc3339('2023-10-15T14:30:00.5Z')\n    assert isinstance(result, datetime.datetime)\n    assert result.microsecond == 500000\n\ndef test_parse_rfc3339_datetime_no_timezone_returns_naive():\n    result = parse_rfc3339('2023-10-15T14:30:00')\n    assert isinstance(result, datetime.datetime)\n    assert result.tzinfo is None\n    assert result.second == 0\n\ndef test_parse_rfc3339_date_only():\n    result = parse_rfc3339('2023-10-15')\n    assert isinstance(result, datetime.date)\n    assert not isinstance(result, datetime.datetime)\n    assert result.year == 2023\n    assert result.month == 10\n    assert result.day == 15\n\ndef test_parse_rfc3339_time_only():\n    result = parse_rfc3339('14:30:00')\n    assert isinstance(result, datetime.time)\n    assert not isinstance(result, datetime.datetime)\n    assert result.hour == 14\n    assert result.minute == 30\n    assert result.second == 0\n    assert result.microsecond == 0\n\ndef test_parse_rfc3339_time_only_with_fraction():\n    result = parse_rfc3339('23:59:59.999999')\n    assert isinstance(result, datetime.time)\n    assert result.hour == 23\n    assert result.minute == 59\n    assert result.second == 59\n    assert result.microsecond == 999999\n\ndef test_parse_rfc3339_invalid_string_raises_value_error():\n    with pytest.raises(ValueError):\n        parse_rfc3339('not-a-datetime')\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      692,
+      896
+    ],
+    "synthTimeS": 5.359
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 4->3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

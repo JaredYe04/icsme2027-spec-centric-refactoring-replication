@@ -1,0 +1,71 @@
+{
+  "task": "s2-jinja-urlize-d149b9",
+  "repo": "pallets/jinja",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 53.12,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_urlize_html_middle', '_urlize_strip_punctuation'] extracted cleanly; entry decisionNodes 17->4, combined=17.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 10828.0,
+    "checkS": 2.059,
+    "agentEditS": 3.684,
+    "totalS": 16.571
+  },
+  "tokens": {
+    "prompt": 3271,
+    "completion": 1941,
+    "total": 5212
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom jinja2.utils import urlize\n\ndef test_urlize_plain_text_unchanged():\n    assert urlize('hello world') == 'hello world'\n\ndef test_urlize_http_link():\n    assert urlize('http://example.com') == '<a href=\"http://example.com\">http://example.com</a>'\n\ndef test_urlize_www_link_gets_https():\n    assert urlize('www.example.com') == '<a href=\"https://www.example.com\">www.example.com</a>'\n\ndef test_urlize_trim_url_limit():\n    result = urlize('http://example.com/very/long/path', trim_url_limit=10)\n    assert '...' in result\n    assert '<a href=\"http://example.com/very/long/path\">' in result\n\ndef test_urlize_rel_and_target():\n    result = urlize('http://example.com', rel='nofollow', target='_blank')\n    assert 'rel=\"nofollow\"' in result\n    assert 'target=\"_blank\"' in result\n\ndef test_urlize_email():\n    assert urlize('foo@example.com') == '<a href=\"mailto:foo@example.com\">foo@example.com</a>'\n\ndef test_urlize_mailto():\n    assert urlize('mailto:foo@example.com') == '<a href=\"mailto:foo@example.com\">foo@example.com</a>'\n\ndef test_urlize_trailing_period_excluded():\n    result = urlize('Visit http://example.com.')\n    assert result == 'Visit <a href=\"http://example.com\">http://example.com</a>.'\n\ndef test_urlize_extra_schemes():\n    result = urlize('foo://bar', extra_schemes=['foo://'])\n    assert result == '<a href=\"foo://bar\">foo://bar</a>'\n\ndef test_urlize_escapes_html():\n    result = urlize('<script>alert(1)</script>')\n    assert '<script>' not in result\n    assert '&lt;script&gt;' in result\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1286,
+      447
+    ],
+    "synthTimeS": 10.828
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_urlize_html_middle', '_urlize_strip_punctuation'] extracted cleanly; entry decisionNodes 17->4, combined=17.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

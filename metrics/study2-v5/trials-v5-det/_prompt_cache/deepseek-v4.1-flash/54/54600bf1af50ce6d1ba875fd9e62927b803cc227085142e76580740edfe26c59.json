@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"pygments/lexers/sql.py\", \"symbol\": \"TransactSqlLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    @staticmethod\\n    def analyse_text(text):\\n        if tsql_declare_re.search(text):\\n            # Found T-SQL variable declaration.\\n            return 1.0\\n        backtick_count = len(name_between_backtick_re.findall(text))\\n        bracket_count = len(name_between_bracket_re.findall(text))\\n        dialect_name_count = backtick_count + bracket_count\\n        rules = (\\n            (lambda: dialect_name_count >= 1 and bracket_count >= 2 * backtick_count, 0.5),\\n            (lambda: bracket_count > backtick_count, 0.2),\\n            (lambda: bracket_count > 0, 0.1),\\n            (lambda: True, 0),\\n        )\\n        rating = next(value for predicate, value in rules if predicate())\\n        rating += 0.1 if tsql_variable_re.search(text) is not None else 0\\n        rating += 0.1 if tsql_go_re.search(text) is not None else 0\\n        return rating\\n\"}]}",
+  "promptTokens": 3281,
+  "completionTokens": 282,
+  "latencyS": 7.093
+}

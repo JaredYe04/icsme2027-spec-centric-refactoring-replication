@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/werkzeug/urls.py\", \"symbol\": \"_compute_netloc\", \"action\": \"replace\", \"code\": \"def _build_auth(parts: t.Any) -> str:\\n    \\\"\\\"\\\"Build the user-info portion of a netloc using a dispatch table\\n    to select the appropriate formatting lambda.\\n    \\\"\\\"\\\"\\n    _fmt = (\\n        (lambda u, p: f\\\"{_unquote_user(u)}:{_unquote_user(p)}\\\")\\n        if parts.password is not None\\n        else (lambda u, p: _unquote_user(u))\\n    )\\n    return _fmt(parts.username, parts.password) if parts.username is not None else \\\"\\\"\\n\\n\\ndef _compute_netloc(parts: t.Any) -> str:\\n    \\\"\\\"\\\"Compute the netloc component for :func:`uri_to_iri` using\\n    a dispatch table for hostname decoding and a helper for auth.\\n    \\\"\\\"\\\"\\n    netloc = _NETLOC_HANDLERS[int(bool(parts.hostname))](parts)\\n    netloc = f\\\"[{netloc}]\\\" if \\\":\\\" in netloc and netloc else netloc\\n    netloc = f\\\"{netloc}:{parts.port}\\\" if parts.port is not None and netloc else netloc\\n\\n    auth = _build_auth(parts)\\n    return f\\\"{auth}@{netloc}\\\" if auth else netloc\"}]}",
+  "promptTokens": 3147,
+  "completionTokens": 312,
+  "latencyS": 2.766
+}

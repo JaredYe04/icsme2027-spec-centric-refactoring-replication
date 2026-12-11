@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/click/types.py\", \"symbol\": \"_guess_type\", \"action\": \"replace\", \"code\": \"def _guess_type(\\n    ty: type[t.Any] | ParamType[t.Any] | None,\\n    default: t.Any | None,\\n) -> type[t.Any] | tuple[type[t.Any], ...] | ParamType[t.Any] | None:\\n    \\\"\\\"\\\"Infer a type from *ty* or *default*.\\n\\n    Returns *ty* unchanged when it is not ``None``.  Otherwise inspects\\n    *default* to produce a ``type``, a ``tuple`` of types (for tuple\\n    defaults), or ``None``.\\n    \\\"\\\"\\\"\\n    if ty is not None:\\n        return ty\\n\\n    if default is None:\\n        return None\\n\\n    return _guess_type_dispatch(default)\\n\\n\\ndef _guess_type_dispatch(\\n    default: t.Any,\\n) -> type[t.Any] | tuple[type[t.Any], ...] | None:\\n    \\\"\\\"\\\"Resolve the inferred type for a non-None *default* value.\\\"\\\"\\\"\\n    if not isinstance(default, (tuple, list)):\\n        return type(default)\\n\\n    if not default:\\n        return None\\n\\n    handlers = {\\n        True: lambda d: tuple(map(type, d[0])),\\n        False: lambda d: type(d[0]),\\n    }\\n    is_nested = isinstance(default[0], (tuple, list))\\n    return handlers[is_nested](default)\"}]}",
+  "promptTokens": 1505,
+  "completionTokens": 355,
+  "latencyS": 6.062
+}

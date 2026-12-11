@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/click/utils.py\", \"symbol\": \"_make_default_short_help\", \"action\": \"replace\", \"code\": \"def _make_default_short_help(help: str, max_length: int = 45) -> str:\\n    \\\"\\\"\\\"Returns a condensed version of help string.\\n\\n    :meta private:\\n    \\\"\\\"\\\"\\n    words = _process_help_words(help)\\n    words = _strip_rewrap_marker(words)\\n    words = _find_sentence_end(words)\\n    text = \\\" \\\".join(words)\\n    return _truncate_helper(text, words, max_length)\\n\"}]}",
+  "promptTokens": 1637,
+  "completionTokens": 138,
+  "latencyS": 1.094
+}

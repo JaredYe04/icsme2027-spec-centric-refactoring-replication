@@ -1,0 +1,71 @@
+{
+  "task": "httpx-normalize-path-dot-fast-path",
+  "repo": "encode/httpx",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 30.0,
+  "coverageBin": "<50%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_prepare_kwargs', '_validate_kwargs'] extracted cleanly; entry decisionNodes 19->5, combined=19.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9672.0,
+    "checkS": 7.076,
+    "agentEditS": 5.383,
+    "totalS": 22.131
+  },
+  "tokens": {
+    "prompt": 5678,
+    "completion": 2607,
+    "total": 8285
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom httpx._urlparse import urlparse\nfrom httpx._exceptions import InvalidURL\n\ndef test_empty_url_defaults():\n    result = urlparse()\n    assert result.scheme == ''\n    assert result.path == ''\n    assert result.query is None\n    assert result.fragment is None\n\ndef test_url_too_long_raises():\n    with pytest.raises(InvalidURL):\n        urlparse('http://example.com/' + 'a' * 70000)\n\ndef test_control_character_raises():\n    with pytest.raises(InvalidURL):\n        urlparse('http://example.com/\\x00')\n\ndef test_control_character_in_component_raises():\n    with pytest.raises(InvalidURL):\n        urlparse('http://example.com', path='/\\x01')\n\ndef test_component_too_long_raises():\n    with pytest.raises(InvalidURL):\n        urlparse('http://example.com', path='/' + 'a' * 70000)\n\ndef test_invalid_component_raises():\n    with pytest.raises(InvalidURL):\n        urlparse('http://example.com', scheme='1invalid')\n\ndef test_port_coercion():\n    result = urlparse('http://example.com', port=8080)\n    assert result.port == 8080\n\ndef test_netloc_partitioning():\n    result = urlparse(netloc='example.com:8080')\n    assert result.host == 'example.com'\n    assert result.port == 8080\n\ndef test_username_password_to_userinfo():\n    result = urlparse(username='user', password='pass')\n    assert result.userinfo == 'user:pass'\n    result = urlparse(username='user')\n    assert result.userinfo == 'user'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      1568,
+      465
+    ],
+    "synthTimeS": 9.672
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_prepare_kwargs', '_validate_kwargs'] extracted cleanly; entry decisionNodes 19->5, combined=19.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

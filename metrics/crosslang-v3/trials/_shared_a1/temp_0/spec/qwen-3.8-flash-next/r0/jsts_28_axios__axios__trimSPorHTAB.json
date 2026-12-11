@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function findLeadingBoundary(str, start) {\n  let i = start;\n  while (i < str.length) {\n    const code = str.charCodeAt(i);\n    if (code !== 0x09 && code !== 0x20) {\n      break;\n    }\n    i += 1;\n  }\n  return i;\n}\n\nfunction trimSPorHTAB(str) {\n  const start = findLeadingBoundary(str, 0);\n  let end = str.length;\n\n  while (end > start) {\n    const code = str.charCodeAt(end - 1);\n\n    if (code !== 0x09 && code !== 0x20) {\n      break;\n    }\n\n    end -= 1;\n  }\n\n  return start === 0 && end === str.length ? str : str.slice(start, end);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 410,
+  "completionTokens": 210,
+  "agentEditS": 2.8537
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-jmespath-lexer-tokenize-42b767",
+  "repo": "jmespath/jmespath.py",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 72.73,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->3, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3640.0,
+    "checkS": 1.2,
+    "agentEditS": 21.127,
+    "totalS": 25.966
+  },
+  "tokens": {
+    "prompt": 2421,
+    "completion": 1928,
+    "total": 4349
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom jmespath.lexer import Lexer\nfrom jmespath.exceptions import LexerError\n\ndef _tokens(expression):\n    return list(Lexer().tokenize(expression))\n\ndef test_tokenize_whitespace_only_yields_eof_at_length():\n    tokens = _tokens('   ')\n    assert len(tokens) == 1\n    assert tokens[0]['type'] == 'eof'\n    assert tokens[0]['start'] == 3\n    assert tokens[0]['end'] == 3\n\ndef test_tokenize_simple_tokens_and_positions():\n    tokens = _tokens('.')\n    assert tokens[0] == {'type': 'dot', 'value': '.', 'start': 0, 'end': 1}\n    assert tokens[1]['type'] == 'eof'\n\ndef test_tokenize_number_and_negative_number():\n    tokens = _tokens('123 -45')\n    assert tokens[0] == {'type': 'number', 'value': 123, 'start': 0, 'end': 3}\n    assert tokens[1] == {'type': 'number', 'value': -45, 'start': 4, 'end': 7}\n\ndef test_tokenize_standalone_minus_raises_lexer_error():\n    with pytest.raises(LexerError):\n        _tokens('-')\n\ndef test_tokenize_flatten_and_filter_brackets():\n    tokens = _tokens('[] [?')\n    assert tokens[0] == {'type': 'flatten', 'value': '[]', 'start': 0, 'end': 2}\n    assert tokens[1] == {'type': 'filter', 'value': '[?', 'start': 3, 'end': 5}\n\ndef test_tokenize_lbracket_without_matching_suffix():\n    tokens = _tokens('[0]')\n    assert tokens[0] == {'type': 'lbracket', 'value': '[', 'start': 0, 'end': 1}\n    assert tokens[1] == {'type': 'number', 'value': 0, 'start': 1, 'end': 2}\n    assert tokens[2]['type'] == 'rbracket'\n\ndef test_tokenize_combined_operators_vs_single():\n    tokens = _tokens('< <= > >= ! != | || & && ==')\n    types = [t['type'] for t in tokens[:-1]]\n    assert types == ['lt', 'lte', 'gt', 'gte', 'not', 'ne', 'pipe', 'or', 'expref', 'and', 'eq']\n\ndef test_tokenize_single_equals_raises_lexer_error():\n    with pytest.raises(LexerError):\n        _tokens('=a')\n",
+    "generatedCount": 11,
+    "keptCount": 8,
+    "tokens": [
+      170,
+      773
+    ],
+    "synthTimeS": 3.64
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

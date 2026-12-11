@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.math.BigDecimal;\nimport java.math.BigInteger;\n\npublic class Solution {\n    public static int parseInt(char[] ch, int off, int len)\n        {\n            off = skipPlusSign(ch, off, len);\n            len = adjustLength(ch, off, len);\n    \n            int num = ch[off + len - 1] - '0';\n    \n            switch(len) {\n            case 9:\n            \tnum += (ch[off++] - '0') * 100000000;\n            case 8:\n            \tnum += (ch[off++] - '0') * 10000000;\n            case 7:\n            \tnum += (ch[off++] - '0') * 1000000;\n            case 6:\n            \tnum += (ch[off++] - '0') * 100000;\n            case 5:\n            \tnum += (ch[off++] - '0') * 10000;\n            case 4:\n            \tnum += (ch[off++] - '0') * 1000;\n            case 3:\n            \tnum += (ch[off++] - '0') * 100;\n            case 2:\n            \tnum += (ch[off] - '0') * 10;\n            }\n            return num;\n        }\n\n    private static int skipPlusSign(char[] ch, int off, int len) {\n        if (len > 0 && ch[off] == '+') {\n            return off + 1;\n        }\n        return off;\n    }\n\n    private static int adjustLength(char[] ch, int off, int len) {\n        return (len > 0 && ch[off - (ch[off - 1] == '+' ? 1 : 0)] == '+') ? len - 1 : len;\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 177,
+  "completionTokens": 1417,
+  "agentEditS": 6.3323
+}

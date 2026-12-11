@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Solution {\n\n    private static byte maskLowOrderBits(byte b, int lowOrderBitsToPreserve) {\n        return (byte) ((0xFF << (8 - lowOrderBitsToPreserve)) & b);\n    }\n\n    public static byte padWithZeros(byte b, int lowOrderBitsToPreserve) {\n        if (lowOrderBitsToPreserve == 0) {\n            return 0;\n        } else if (lowOrderBitsToPreserve >= 1 && lowOrderBitsToPreserve <= 8) {\n            return maskLowOrderBits(b, lowOrderBitsToPreserve);\n        } else {\n            throw new IllegalArgumentException(\"lowOrderBitsToPreserve: \" + lowOrderBitsToPreserve);\n        }\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 430,
+  "completionTokens": 207,
+  "agentEditS": 6.4681
+}

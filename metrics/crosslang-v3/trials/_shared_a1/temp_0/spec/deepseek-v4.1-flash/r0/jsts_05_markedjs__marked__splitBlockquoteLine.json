@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function tabWidth(char: string, col: number) {\n  return char === '\\t' ? 4 - (col % 4) : 1;\n}\n\nfunction splitBlockquoteLine(line: string, maxDepth: number) {\n  let i = 0;\n  let col = 0;\n  let depth = 0;\n  let contentCol = 0;\n  let prefix = '';\n\n  while (depth < maxDepth) {\n    let j = i;\n    let markerCol = col;\n    while (line[j] === ' ' || line[j] === '\\t') {\n      markerCol += tabWidth(line[j], markerCol);\n      j++;\n    }\n    if (line[j] !== '>' || markerCol - contentCol > 3) {\n      break;\n    }\n    prefix += ' '.repeat(markerCol - col) + '>';\n    depth++;\n    i = j + 1;\n    col = markerCol + 1;\n    contentCol = line[i] === ' ' || line[i] === '\\t' ? col + 1 : col;\n  }\n\n  if (depth === 0) {\n    return { depth, expanded: line, keptIndent: line, content: line };\n  }\n\n  const { indent, keptIndent, col: newCol, i: newI } = consumeIndent(line, i, col, contentCol);\n\n  const rest = line.slice(newI);\n  return {\n    depth,\n    expanded: prefix + indent + rest,\n    keptIndent: prefix + keptIndent + rest,\n    content: ' '.repeat(Math.max(0, newCol - contentCol)) + rest,\n  };\n}\n\nfunction consumeIndent(line: string, startI: number, startCol: number, contentCol: number) {\n  let i = startI;\n  let col = startCol;\n  let indent = '';\n  let keptIndent = '';\n  while ((line[i] === ' ' || line[i] === '\\t') && col < contentCol + 4) {\n    const added = tabWidth(line[i], col);\n    indent += ' '.repeat(added);\n    keptIndent += col < contentCol && added > 1 ? ' '.repeat(added) : line[i];\n    col += added;\n    i++;\n  }\n  return { indent, keptIndent, col, i };\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 664,
+  "completionTokens": 582,
+  "agentEditS": 31.5722
+}

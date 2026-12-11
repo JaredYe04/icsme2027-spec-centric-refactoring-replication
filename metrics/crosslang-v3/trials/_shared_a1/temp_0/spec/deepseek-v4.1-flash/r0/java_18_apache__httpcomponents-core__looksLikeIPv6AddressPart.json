@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\n\npublic class Solution {\n    public static boolean looksLikeIPv6AddressPart(final CharSequence host) {\n        if (host == null) {\n            return false;\n        }\n        int end = host.length();\n        for (int i = 0; i < end; i++) {\n            if (host.charAt(i) == '%') {\n                end = i;\n                break;\n            }\n        }\n        int colons = 0;\n        for (int i = 0; i < end; i++) {\n            if (host.charAt(i) == ':') {\n                colons++;\n                if (colons >= 2) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 134,
+  "completionTokens": 211,
+  "agentEditS": 3.1727
+}

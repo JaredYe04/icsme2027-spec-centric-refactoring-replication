@@ -1,0 +1,71 @@
+{
+  "task": "httpx-normalize-path-dot-fast-path",
+  "repo": "encode/httpx",
+  "category": "extract_decision_helper",
+  "origin": "historical",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 30.0,
+  "coverageBin": "<50%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_validate_url_and_normalize_kwargs'] extracted cleanly; entry decisionNodes 19->8, combined=19.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4344.0,
+    "checkS": 6.635,
+    "agentEditS": 10.796,
+    "totalS": 21.775
+  },
+  "tokens": {
+    "prompt": 5829,
+    "completion": 2265,
+    "total": 8094
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom httpx._urlparse import urlparse\nfrom httpx._exceptions import InvalidURL\n\ndef test_urlparse_empty_string():\n    result = urlparse('')\n    assert result.host == ''\n    assert result.scheme == ''\n    assert result.path == ''\n\ndef test_urlparse_too_long_url():\n    long_url = 'http://example.com/' + 'a' * 100000\n    with pytest.raises(InvalidURL, match='URL too long'):\n        urlparse(long_url)\n\ndef test_urlparse_non_printable_ascii_in_url():\n    with pytest.raises(InvalidURL, match='Invalid non-printable ASCII character'):\n        urlparse('http://example.com/\\n/path')\n\ndef test_urlparse_non_printable_ascii_in_component():\n    with pytest.raises(InvalidURL, match='Invalid non-printable ASCII character in URL component'):\n        urlparse('', host='exa\\x00mple')\n\ndef test_urlparse_scheme_case_normalization():\n    result = urlparse('HTTP://Example.COM/Path')\n    assert result.scheme == 'http'\n    assert result.host == 'example.com'\n\ndef test_urlparse_ipv6_host_bracket_escaping():\n    result = urlparse('', host='::1')\n    assert result.host == '::1'\n    result2 = urlparse('http://[::1]/path')\n    assert result2.host == '::1'\n\ndef test_urlparse_with_username_password_kwargs():\n    result = urlparse('', username='admin', password='s3cr3t')\n    assert result.userinfo == 'admin:s3cr3t'\n\ndef test_urlparse_with_raw_path_kwargs():\n    result = urlparse('', raw_path='/some/path?query=1')\n    assert result.path == '/some/path'\n    assert result.query == 'query=1'\n\ndef test_urlparse_query_and_fragment_none_when_absent():\n    result = urlparse('http://example.com/path')\n    assert result.query is None\n    assert result.fragment is None\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      1607,
+      500
+    ],
+    "synthTimeS": 4.344
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_validate_url_and_normalize_kwargs'] extracted cleanly; entry decisionNodes 19->8, combined=19.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\nfrom typing import Sequence\n\ndef parse(line: str) -> tuple[str, str | None]:\n    \"\"\"Parses import lines for comments and returns back the\n    import statement and the associated comment.\n\n    Returns ``None`` as the comment when no ``#`` is present in the line,\n    and an empty string when a bare ``#`` with no text is present.\n    \"\"\"\n    comment_start = line.find(\"#\")\n    if comment_start != -1:\n        return (line[:comment_start], line[comment_start + 1 :].strip())\n\n    return (line, None)\n\ndef add_to_line(\n    comments: Sequence[str] | None,\n    original_string: str = \"\",\n    removed: bool = False,\n    comment_prefix: str = \"\",\n) -> str:\n    \"\"\"Returns a string with comments added if removed is not set.\"\"\"\n    if removed:\n        return parse(original_string)[0]\n\n    if not comments:\n        return original_string\n\n    unique_comments: list[str] = []\n    for comment in comments:\n        if comment and comment not in unique_comments:\n            unique_comments.append(comment)\n    comment_text = \"; \".join(unique_comments)\n    base, existing_comment = parse(original_string)\n    if existing_comment is not None:\n        base = base.rstrip()\n\n    suffix = f\"{comment_prefix} {comment_text}\" if comment_text else comment_prefix\n    return f\"{base}{suffix}\"\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 525,
+  "completionTokens": 379,
+  "agentEditS": 29.394
+}

@@ -1,0 +1,76 @@
+{
+  "task": "s2-attrs-matches-re-c0a2b6",
+  "repo": "python-attrs/attrs",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 1,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4016.0,
+    "checkS": 3.003,
+    "agentEditS": 13.455,
+    "totalS": 20.475
+  },
+  "tokens": {
+    "prompt": 1672,
+    "completion": 1372,
+    "total": 3044
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import re\nimport pytest\nfrom attr import validators, attrs\n\n@attrs\nclass Dummy:\n    x = validators.matches_re('\\\\d+')\n\ndef test_matches_re_invalid_func_raises_valueerror():\n    with pytest.raises(ValueError, match=\"'func' must be one of\"):\n        validators.matches_re('\\\\d+', func=lambda s: s)\n\ndef test_matches_re_precompiled_pattern_with_flags_raises_typeerror():\n    pattern = re.compile('\\\\d+')\n    with pytest.raises(TypeError, match=\"'flags' can only be used\"):\n        validators.matches_re(pattern, flags=re.IGNORECASE)\n",
+    "generatedCount": 10,
+    "keptCount": 2,
+    "tokens": [
+      592,
+      419
+    ],
+    "synthTimeS": 4.016
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": false,
+      "error": "Response does not contain a valid JSON object with an 'edits' list."
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

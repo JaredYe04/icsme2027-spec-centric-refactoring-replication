@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.UUID;\n\npublic class Solution {\n    public static char binaryToHexDigit(final boolean[] src, final int srcPos) {\n            if (src.length == 0) {\n                throw new IllegalArgumentException(\"Cannot convert an empty array.\");\n            }\n            if (src.length > srcPos + 3 && !src[srcPos + 3]) {\n                if (src.length > srcPos + 2 && src[srcPos + 2]) {\n                    if (src[srcPos + 1]) {\n                        return src[srcPos] ? '7' : '6';\n                    }\n                    return src[srcPos] ? '5' : '4';\n                }\n                if (src.length > srcPos + 1 && src[srcPos + 1]) {\n                    return src[srcPos] ? '3' : '2';\n                }\n                return src[srcPos] ? '1' : '0';\n            }\n            if (src.length > srcPos + 3) {\n                if (src[srcPos + 2]) {\n                    if (src[srcPos + 1]) {\n                        return src[srcPos] ? 'f' : 'e';\n                    }\n                    return src[srcPos] ? 'd' : 'c';\n                }\n                if (src[srcPos + 1]) {\n                    return src[srcPos] ? 'b' : 'a';\n                }\n                return src[srcPos] ? '9' : '8';\n            }\n            if (src.length > srcPos + 2 && src[srcPos + 2]) {\n                if (src[srcPos + 1]) {\n                    return src[srcPos] ? '7' : '6';\n                }\n                return src[srcPos] ? '5' : '4';\n            }\n            if (src.length > srcPos + 1 && src[srcPos + 1]) {\n                return src[srcPos] ? '3' : '2';\n            }\n            return src[srcPos] ? '1' : '0';\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 491,
+  "completionTokens": 502,
+  "agentEditS": 4.7003
+}

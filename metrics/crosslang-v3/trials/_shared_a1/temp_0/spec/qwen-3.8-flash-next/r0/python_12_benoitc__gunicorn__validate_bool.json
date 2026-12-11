@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def validate_bool(val):\n    if val is None:\n        return\n\n    if isinstance(val, bool):\n        return val\n    if not isinstance(val, str):\n        raise TypeError(\"Invalid type for casting: %s\" % val)\n\n    _STRING_BOOL_LOOKUP = {\n        \"true\": True,\n        \"false\": False,\n    }\n\n    normalized = val.lower().strip()\n    try:\n        return _STRING_BOOL_LOOKUP[normalized]\n    except KeyError:\n        raise ValueError(\"Invalid boolean: %s\" % val)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 401,
+  "completionTokens": 130,
+  "agentEditS": 6.2499
+}

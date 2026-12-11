@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.math.BigDecimal;\nimport java.time.*;\nimport java.time.format.DateTimeFormatter;\nimport java.time.temporal.ChronoUnit;\nimport java.time.temporal.Temporal;\nimport java.time.temporal.TemporalAccessor;\nimport java.util.Objects;\nimport java.util.function.BiFunction;\nimport java.util.function.Function;\nimport java.util.regex.Matcher;\nimport java.util.regex.Pattern;\n\npublic class Solution {\n    public static int _countPeriods(String str)\n        {\n            int commas = 0;\n            int i = 0;\n            int ch = str.charAt(i);\n            if (ch != '-' && ch != '+') {\n                // no sign, proceed\n            } else {\n                ++i;\n            }\n            for (int end = str.length(); i < end; ++i) {\n                ch = str.charAt(i);\n                if (ch >= '0' && ch <= '9') {\n                    continue;\n                }\n                if (ch == '.') {\n                    ++commas;\n                    continue;\n                }\n                return -1;\n            }\n            return commas;\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 429,
+  "completionTokens": 286,
+  "agentEditS": 3.5604
+}

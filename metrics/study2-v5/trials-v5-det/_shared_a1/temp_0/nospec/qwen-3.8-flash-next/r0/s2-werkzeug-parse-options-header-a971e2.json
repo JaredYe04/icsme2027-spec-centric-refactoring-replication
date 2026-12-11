@@ -1,0 +1,10 @@
+{
+  "temperature": 0.0,
+  "applied": false,
+  "error": "Response does not contain a valid JSON object with an 'edits' list.",
+  "formatRepairs": 1,
+  "promptTokens": 3257,
+  "completionTokens": 3615,
+  "agentEditS": 25.9459,
+  "editedFiles": {}
+}

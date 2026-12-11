@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.File;\nimport java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.IOException;\nimport java.io.InputStream;\nimport java.security.GeneralSecurityException;\nimport java.security.KeyStore;\nimport java.security.SecureRandom;\n\npublic class Solution {\n    public static String contentType(String path) {\n        switch (path != null ? path : \"\") {\n            case \".png\": return \"image/png\";\n            case \".jpg\": return \"image/jpeg\";\n            case \".jpeg\": return \"image/jpeg\";\n            case \".gif\": return \"image/gif\";\n            case \".html\": return \"text/html; charset=utf-8\";\n            case \".txt\": return \"text/plain; charset=utf-8\";\n            default: return \"application/octet-stream\";\n        }\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 343,
+  "completionTokens": 247,
+  "agentEditS": 8.1876
+}

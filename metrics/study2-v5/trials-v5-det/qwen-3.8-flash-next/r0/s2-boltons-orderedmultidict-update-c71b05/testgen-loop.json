@@ -1,0 +1,81 @@
+{
+  "task": "s2-boltons-orderedmultidict-update-c71b05",
+  "repo": "mahmoud/boltons",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 81.82,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->3, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6563.0,
+    "checkS": 10.881,
+    "agentEditS": 4.048,
+    "totalS": 21.492
+  },
+  "tokens": {
+    "prompt": 2888,
+    "completion": 1491,
+    "total": 4379
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.dictutils import OrderedMultiDict\n\ndef test_update_with_plain_dict():\n    \"\"\"Update using a dict (has .keys() method).\"\"\"\n    target = OrderedMultiDict()\n    target.update({'a': 1, 'b': 2})\n    assert target['a'] == 1\n    assert target['b'] == 2\n\ndef test_update_with_plain_dict_overwrites_existing():\n    \"\"\"Keys in target that also exist in the source dict are overwritten.\"\"\"\n    target = OrderedMultiDict()\n    target.add('a', 10)\n    target.update({'a': 20})\n    assert target['a'] == 20\n\ndef test_update_with_keyword_arguments():\n    \"\"\"Keyword arguments (**F) are applied after E.\"\"\"\n    target = OrderedMultiDict()\n    target.update([], x=1, y=2)\n    assert target['x'] == 1\n    assert target['y'] == 2\n\ndef test_update_kwargs_overwrite_existing():\n    \"\"\"Keyword arguments overwrite existing keys.\"\"\"\n    target = OrderedMultiDict()\n    target.add('a', 0)\n    target.update([], a=42)\n    assert target['a'] == 42\n",
+    "generatedCount": 10,
+    "keptCount": 4,
+    "tokens": [
+      448,
+      892
+    ],
+    "synthTimeS": 6.563
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 4->4, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

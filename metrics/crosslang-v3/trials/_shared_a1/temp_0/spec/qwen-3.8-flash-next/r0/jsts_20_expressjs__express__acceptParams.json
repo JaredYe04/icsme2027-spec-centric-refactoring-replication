@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function extractParamPair (str, index, length) {\n  var splitIndex = str.indexOf('=', index);\n  if (splitIndex === -1) return null;\n\n  var colonIndex = str.indexOf(';', index);\n  var endIndex = colonIndex === -1 ? length : colonIndex;\n\n  if (splitIndex > endIndex) {\n    return { skip: true, nextIndex: str.lastIndexOf(';', splitIndex - 1) + 1 };\n  }\n\n  var key = str.slice(index, splitIndex).trim();\n  var value = str.slice(splitIndex + 1, endIndex).trim();\n\n  return {\n    skip: false,\n    key: key,\n    value: value,\n    nextIndex: endIndex + 1\n  };\n}\n\nfunction acceptParams (str) {\n  var length = str.length;\n  var colonIndex = str.indexOf(';');\n  var index = colonIndex === -1 ? length : colonIndex;\n  var ret = { value: str.slice(0, index).trim(), quality: 1, params: {} };\n\n  while (index < length) {\n    var result = extractParamPair(str, index, length);\n    if (!result) break;\n\n    if (result.skip) {\n      index = result.nextIndex;\n      continue;\n    }\n\n    if (result.key === 'q') {\n      ret.quality = parseFloat(result.value);\n    } else {\n      ret.params[result.key] = result.value;\n    }\n\n    index = result.nextIndex;\n  }\n\n  return ret;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 88,
+  "completionTokens": 371,
+  "agentEditS": 6.0466
+}

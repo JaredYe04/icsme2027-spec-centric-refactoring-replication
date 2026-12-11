@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const parseNumericString = (message: string | number): number | null => {\n\tif (typeof message === 'number') return message\n\n\ttype ParseResult =\n\t\t| { kind: 'empty' }\n\t\t| { kind: 'parsed'; value: number }\n\t\t| { kind: 'invalid' }\n\n\tinterface ParseContext {\n\t\tinput: string\n\t}\n\n\tconst parseByCategory = (ctx: ParseContext): ParseResult => {\n\t\tconst { input } = ctx\n\n\t\tconst evaluate = (value: number, validateExact: boolean): ParseResult => {\n\t\t\tif (Number.isNaN(value)) return { kind: 'invalid' }\n\t\t\tif (validateExact && value.toString() !== input) return { kind: 'invalid' }\n\t\t\treturn { kind: 'parsed', value }\n\t\t}\n\n\t\tswitch (true) {\n\t\t\tcase message.length < 16:\n\t\t\t\tif (message.trim().length === 0) return { kind: 'empty' }\n\t\t\t\treturn evaluate(Number(message), false)\n\t\t\tcase message.length === 16:\n\t\t\t\tif (message.trim().length === 0) return { kind: 'empty' }\n\t\t\t\treturn evaluate(Number(message), true)\n\t\t\tdefault:\n\t\t\t\treturn { kind: 'invalid' }\n\t\t}\n\t}\n\n\tconst result = parseByCategory({ input: message })\n\n\tswitch (result.kind) {\n\t\tcase 'parsed':\n\t\t\treturn result.value\n\t\tcase 'empty':\n\t\t\treturn null\n\t\tcase 'invalid':\n\t\tdefault:\n\t\t\treturn null\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 203,
+  "completionTokens": 408,
+  "agentEditS": 3.4315
+}

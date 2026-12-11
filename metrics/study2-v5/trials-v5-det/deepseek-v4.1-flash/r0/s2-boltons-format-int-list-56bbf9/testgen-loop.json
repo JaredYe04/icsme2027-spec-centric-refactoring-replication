@@ -1,0 +1,91 @@
+{
+  "task": "s2-boltons-format-int-list-56bbf9",
+  "repo": "mahmoud/boltons",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 85.0,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_absorb_int_into_state', '_format_contig_range'] extracted cleanly; entry decisionNodes 10->4, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 2,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 7906.0,
+    "checkS": 3.042,
+    "agentEditS": 75.334,
+    "totalS": 86.282
+  },
+  "tokens": {
+    "prompt": 12415,
+    "completion": 2762,
+    "total": 15177
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.strutils import format_int_list\n\ndef test_empty_list():\n    assert format_int_list([]) == ''\n\ndef test_single_element():\n    assert format_int_list([5]) == '5'\n\ndef test_no_contiguous():\n    assert format_int_list([1, 3, 5]) == '1,3,5'\n\ndef test_full_range():\n    assert format_int_list([1, 2, 3, 4, 5]) == '1-5'\n\ndef test_mixed_ranges():\n    assert format_int_list([1, 3, 5, 6, 7, 8, 10, 11, 15]) == '1,3,5-8,10-11,15'\n\ndef test_duplicates_removed():\n    assert format_int_list([1, 1, 2, 2, 2, 3]) == '1-3'\n\ndef test_unsorted_input():\n    assert format_int_list([10, 1, 5, 3, 2, 4]) == '1-5,10'\n\ndef test_custom_delims():\n    assert format_int_list([1, 3, 4, 5], delim=';', range_delim='~') == '1;3~5'\n\ndef test_delim_space():\n    assert format_int_list([1, 3, 4, 5], delim_space=True) == '1, 3-5'\n\ndef test_delim_space_with_custom_delim():\n    assert format_int_list([1, 3, 4, 5], delim='|', range_delim='-', delim_space=True) == '1| 3-5'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      832,
+      372
+    ],
+    "synthTimeS": 7.906
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Caller 'format_int_list' does not invoke any newly extracted/modified decision helper (define a cohesive helper and call it from the entry function).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_absorb_int_into_state', '_format_contig_range'] extracted cleanly; entry decisionNodes 10->4, combined=9.",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_absorb_int_into_state', '_format_contig_range'] extracted cleanly; entry decisionNodes 10->4, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

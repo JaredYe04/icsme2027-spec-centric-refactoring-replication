@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the issue, the refactored `analyse_text` is missing `self` as the first parameter, which means it's treated as a `@staticmethod` rather than an instance method. This causes the base class to provide a default `analyse_text` that always returns 0.0, preventing the CarbonLexer from being properly guessed. The loop-based implementation with `_CARBON_KEYWORDS` is otherwise behaviorally identical to the original.\n\n{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"def analyse_text(self, text):\\n        result = 0\\n        for kw in self._CARBON_KEYWORDS:\\n            if kw in text:\\n                result += 0.1\\n        return result\"}]}",
+  "promptTokens": 1841,
+  "completionTokens": 178,
+  "latencyS": 1.531
+}

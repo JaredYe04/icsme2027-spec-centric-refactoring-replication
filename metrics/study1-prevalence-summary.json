@@ -1,0 +1,168 @@
+{
+  "criteria": {
+    "gitDepthPerRepo": 650,
+    "mergeCommitsExcluded": true,
+    "refactoringCommitRegex": "refactor|extract|simplif|rewrite|consolidat|deduplic|centraliz|reorgani|move .* (to|into)",
+    "excludedCommitRegex": "\\b(?:bug\\s*fix|security|vulnerability|exploit|changelog|dependency update)\\b",
+    "excludedPaths": [
+      "test",
+      "tests",
+      "__tests__",
+      "doc",
+      "docs",
+      "example",
+      "examples",
+      "benchmark",
+      "benchmarks",
+      "fixtures",
+      "vendor",
+      "dist"
+    ],
+    "maxSourceFilesPerCommit": 16,
+    "functionSpanLinesMin": 8,
+    "functionSpanLinesMax": 165,
+    "beforeDecisionsMin": 2,
+    "beforeDecisionsMax": 24,
+    "decisionConstructsPython": [
+      "ast.If",
+      "ast.IfExp",
+      "ast.Match",
+      "ast.Dict(2..30)"
+    ],
+    "decisionConstructsJsts": [
+      "IfStatement",
+      "ConditionalExpression",
+      "SwitchStatement",
+      "ObjectLiteralExpression(2..30)"
+    ]
+  },
+  "repositoriesScanned": 26,
+  "unavailableRepositories": 0,
+  "missingJstsMirrors": [],
+  "refactoringCommits": 800,
+  "python": {
+    "repositoriesScanned": 18,
+    "refactoringCommits": 485,
+    "commitsTouchingDecisionFunctions": 219,
+    "decisionSharePct": 45.2,
+    "repositoriesWithDecisionFunctions": 18,
+    "ruleBearingFunctionsChanged": 421,
+    "changeKinds": {
+      "extraction": 102,
+      "rewrite": 319
+    },
+    "decisionsBeforeMin": 2,
+    "decisionsBeforeMedian": 5,
+    "decisionsBeforeMax": 23
+  },
+  "jsts": {
+    "repositoriesScanned": 8,
+    "refactoringCommits": 315,
+    "commitsTouchingDecisionFunctions": 153,
+    "decisionSharePct": 48.6,
+    "repositoriesWithDecisionFunctions": 8,
+    "ruleBearingFunctionsChanged": 256,
+    "changeKinds": {
+      "extraction": 37,
+      "rewrite": 219
+    },
+    "decisionsBeforeMin": 2,
+    "decisionsBeforeMedian": 8,
+    "decisionsBeforeMax": 24,
+    "perRepository": {
+      "axios/axios": {
+        "refactoringCommits": 37,
+        "commitsTouchingDecisionFunctions": 14,
+        "decisionSharePct": 37.8,
+        "ruleBearingFunctionsChanged": 25,
+        "extraction": 6,
+        "rewrite": 19
+      },
+      "colinhacks/zod": {
+        "refactoringCommits": 52,
+        "commitsTouchingDecisionFunctions": 27,
+        "decisionSharePct": 51.9,
+        "ruleBearingFunctionsChanged": 57,
+        "extraction": 11,
+        "rewrite": 46
+      },
+      "eslint/eslint": {
+        "refactoringCommits": 31,
+        "commitsTouchingDecisionFunctions": 16,
+        "decisionSharePct": 51.6,
+        "ruleBearingFunctionsChanged": 39,
+        "extraction": 3,
+        "rewrite": 36
+      },
+      "expressjs/express": {
+        "refactoringCommits": 27,
+        "commitsTouchingDecisionFunctions": 13,
+        "decisionSharePct": 48.1,
+        "ruleBearingFunctionsChanged": 23,
+        "extraction": 5,
+        "rewrite": 18
+      },
+      "ljharb/qs": {
+        "refactoringCommits": 77,
+        "commitsTouchingDecisionFunctions": 61,
+        "decisionSharePct": 79.2,
+        "ruleBearingFunctionsChanged": 83,
+        "extraction": 10,
+        "rewrite": 73
+      },
+      "sinclairzx81/typebox": {
+        "refactoringCommits": 6,
+        "commitsTouchingDecisionFunctions": 1,
+        "decisionSharePct": 16.7,
+        "ruleBearingFunctionsChanged": 1,
+        "extraction": 0,
+        "rewrite": 1
+      },
+      "sindresorhus/type-fest": {
+        "refactoringCommits": 34,
+        "commitsTouchingDecisionFunctions": 1,
+        "decisionSharePct": 2.9,
+        "ruleBearingFunctionsChanged": 2,
+        "extraction": 0,
+        "rewrite": 2
+      },
+      "unjs/h3": {
+        "refactoringCommits": 51,
+        "commitsTouchingDecisionFunctions": 20,
+        "decisionSharePct": 39.2,
+        "ruleBearingFunctionsChanged": 26,
+        "extraction": 2,
+        "rewrite": 24
+      }
+    }
+  },
+  "combined": {
+    "repositoriesScanned": 26,
+    "refactoringCommits": 800,
+    "commitsTouchingDecisionFunctions": 372,
+    "decisionSharePct": 46.5,
+    "repositoriesWithDecisionFunctions": 26,
+    "ruleBearingFunctionsChanged": 677,
+    "changeKinds": {
+      "extraction": 139,
+      "rewrite": 538
+    },
+    "decisionsBeforeMin": 2,
+    "decisionsBeforeMedian": 5,
+    "decisionsBeforeMax": 24
+  },
+  "snapshotAndTaskQualification": {
+    "snapshotCandidateFunctions": 737,
+    "snapshotCandidateRepositories": 18,
+    "qualifiedTasksTotal": 78,
+    "qualifiedRepos": 23,
+    "historicalQualifiedTasks": 52,
+    "historicalWithTestBlindSpot": 29,
+    "historicalBlindSpotPct": 55.8,
+    "repositoryDerivedQualifiedTasks": 26,
+    "repositoryDerivedWithTestBlindSpot": 18,
+    "repositoryDerivedBlindSpotPct": 69.2,
+    "overallWithTestBlindSpot": 47,
+    "overallBlindSpotPct": 60.3
+  }
+}

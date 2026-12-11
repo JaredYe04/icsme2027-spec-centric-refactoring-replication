@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n\t\"net/url\"\n)\n\nfunc normalizeHostPortViaParse(scheme, host, defaultPort string) string {\n\tparsedHost, err := url.Parse(scheme + \"://\" + host)\n\tif err != nil {\n\t\treturn host\n\t}\n\n\tenrichHostname := func(h string) string {\n\t\tswitch {\n\t\tcase h == \"\":\n\t\t\treturn host\n\t\tcase strings.IndexByte(h, ':') >= 0 && !strings.HasPrefix(h, \"[\"):\n\t\t\treturn \"[\" + h + \"]\" + \":\" + defaultPort\n\t\tdefault:\n\t\t\treturn h + \":\" + defaultPort\n\t\t}\n\t}\n\n\tif port := parsedHost.Port(); port != \"\" {\n\t\treturn host\n\t}\n\n\treturn enrichHostname(parsedHost.Hostname())\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 308,
+  "completionTokens": 219,
+  "agentEditS": 3.6441
+}

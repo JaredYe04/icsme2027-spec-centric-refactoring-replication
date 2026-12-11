@@ -1,0 +1,71 @@
+{
+  "task": "s2-rich-text-truncate-ab955b",
+  "repo": "Textualize/rich",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 87.5,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3219.0,
+    "checkS": 1.383,
+    "agentEditS": 4.275,
+    "totalS": 8.877
+  },
+  "tokens": {
+    "prompt": 1941,
+    "completion": 825,
+    "total": 2766
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom rich.text import Text\n\ndef test_truncate_no_truncation_needed():\n    t = Text('hello')\n    t.truncate(10)\n    assert t.plain == 'hello'\n\ndef test_truncate_crop_overflow():\n    t = Text('hello world')\n    t.truncate(5, overflow='crop')\n    assert t.plain == 'hello'\n\ndef test_truncate_ellipsis_overflow():\n    t = Text('hello world')\n    t.truncate(6, overflow='ellipsis')\n    assert t.plain == 'hello…'\n\ndef test_truncate_ignore_overflow_no_change():\n    t = Text('hello world')\n    t.truncate(5, overflow='ignore')\n    assert t.plain == 'hello world'\n\ndef test_truncate_pad_when_shorter():\n    t = Text('hi')\n    t.truncate(5, pad=True)\n    assert t.plain == 'hi   '\n\ndef test_truncate_no_pad_when_shorter():\n    t = Text('hi')\n    t.truncate(5, pad=False)\n    assert t.plain == 'hi'\n\ndef test_truncate_exact_length_no_change():\n    t = Text('hello')\n    t.truncate(5)\n    assert t.plain == 'hello'\n\ndef test_truncate_uses_instance_overflow():\n    t = Text('hello world')\n    t.overflow = 'ellipsis'\n    t.truncate(6)\n    assert t.plain == 'hello…'\n\ndef test_truncate_default_overflow_is_crop():\n    t = Text('hello world')\n    t.truncate(5)\n    assert t.plain == 'hello'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      467,
+      409
+    ],
+    "synthTimeS": 3.219
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->2, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"net/url\"\n\t\"strings\"\n)\n\ntype validateResult struct {\n\tok   bool\n\tvalue string\n}\n\ntype validateStep func(host string, parsed *url.URL) validateResult\n\nvar hostPortValidateChain = []validateStep{\n\truleErr,\n\truleExplicitPort,\n\truleEmptyHostname,\n}\n\nfunc ruleErr(host string, parsed *url.URL) validateResult {\n\treturn validateResult{ok: false, value: host}\n}\n\nfunc ruleExplicitPort(host string, parsed *url.URL) validateResult {\n\tif parsed.Port() != \"\" {\n\t\treturn validateResult{ok: false, value: host}\n\t}\n\treturn validateResult{ok: true, value: \"\"}\n}\n\nfunc ruleEmptyHostname(host string, parsed *url.URL) validateResult {\n\tif parsed.Hostname() == \"\" {\n\t\treturn validateResult{ok: false, value: host}\n\t}\n\treturn validateResult{ok: true, value: \"\"}\n}\n\nfunc runValidateChain(host string, parsed *url.URL) validateResult {\n\tfor _, step := range hostPortValidateChain {\n\t\tresult := step(host, parsed)\n\t\tif !result.ok {\n\t\t\treturn result\n\t\t}\n\t}\n\treturn validateResult{ok: true}\n}\n\nfunc bracketIPv6IfNeeded(hostname string) string {\n\tif strings.IndexByte(hostname, ':') >= 0 && !strings.HasPrefix(hostname, \"[\") {\n\t\treturn \"[\" + hostname + \"]\"\n\t}\n\treturn hostname\n}\n\nfunc normalizeHostPortViaParse(scheme, host, defaultPort string) string {\n\tparsed, err := url.Parse(scheme + \"://\" + host)\n\tif err != nil {\n\t\treturn host\n\t}\n\n\tresult := runValidateChain(host, parsed)\n\tif !result.ok {\n\t\treturn result.value\n\t}\n\n\treturn bracketIPv6IfNeeded(parsed.Hostname()) + \":\" + defaultPort\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 24,
+  "completionTokens": 483,
+  "agentEditS": 5.5492
+}

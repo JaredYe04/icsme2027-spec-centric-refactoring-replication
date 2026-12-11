@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function getLastIndex(tokens, indexMap, endLoc) {\n\tif (endLoc === -1) {\n\t\treturn tokens.length - 1;\n\t}\n\tif (!(endLoc in indexMap)) {\n\t\tif (endLoc - 1 in indexMap) {\n\t\t\tconst index = indexMap[endLoc - 1];\n\t\t\tconst token = tokens[index];\n\n\t\t\t// If the mapped index is out of bounds, the returned cursor index will point before the end of the tokens array.\n\t\t\tif (!token) {\n\t\t\t\treturn tokens.length - 1;\n\t\t\t}\n\n\t\t\t/*\n\t\t\t * For the map of \"comment's location -> token's index\", it points the next token of a comment.\n\t\t\t * In that case, -1 is necessary.\n\t\t\t */\n\t\t\tif (token.range[1] > endLoc) {\n\t\t\t\treturn index - 1;\n\t\t\t}\n\t\t\treturn index;\n\t\t}\n\n\t\t// Program node that doesn't start/end with a token or comment\n\t\tif (endLoc === 0) {\n\t\t\treturn -1;\n\t\t}\n\t\treturn tokens.length - 1;\n\t}\n\treturn indexMap[endLoc] - 1;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 405,
+  "completionTokens": 315,
+  "agentEditS": 5.8439
+}

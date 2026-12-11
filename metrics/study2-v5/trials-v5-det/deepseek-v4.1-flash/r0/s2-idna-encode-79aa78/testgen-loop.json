@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-encode-79aa78",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 59.09,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_coerce_domain_input', '_encode_label_parts'] extracted cleanly; entry decisionNodes 15->7, combined=15.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 2421.0,
+    "checkS": 2.99,
+    "agentEditS": 21.712,
+    "totalS": 27.123
+  },
+  "tokens": {
+    "prompt": 3650,
+    "completion": 1404,
+    "total": 5054
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import encode\nfrom idna import IDNAError\n\ndef test_encode_basic_ascii_domain():\n    assert encode('example.com') == b'example.com'\n\ndef test_encode_unicode_domain():\n    assert encode('münchen.de') == b'xn--mnchen-3ya.de'\n\ndef test_encode_empty_str_raises():\n    with pytest.raises(IDNAError):\n        encode('')\n\ndef test_encode_bytes_input_valid():\n    assert encode(b'example.com') == b'example.com'\n\ndef test_encode_invalid_bytes_raises():\n    with pytest.raises(IDNAError):\n        encode(b'\\xff\\xfe.com')\n\ndef test_encode_trailing_dot_preserved():\n    assert encode('example.com.') == b'example.com.'\n\ndef test_encode_ideographic_dot_non_strict():\n    assert encode('example。com') == b'example.com'\n\ndef test_encode_ideographic_dot_strict_kept_as_label():\n    with pytest.raises(IDNAError):\n        encode('example。com', strict=True)\n\ndef test_encode_empty_label_raises():\n    with pytest.raises(IDNAError):\n        encode('example..com')\n\ndef test_encode_domain_too_long_raises():\n    with pytest.raises(IDNAError):\n        encode('a' * 300)\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      244,
+      298
+    ],
+    "synthTimeS": 2.421
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_coerce_domain_input', '_encode_label_parts'] extracted cleanly; entry decisionNodes 15->7, combined=15.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

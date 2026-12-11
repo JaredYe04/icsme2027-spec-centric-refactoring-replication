@@ -1,0 +1,71 @@
+{
+  "task": "s2-click-style-213599",
+  "repo": "pallets/click",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 95.83,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_build_style_flags'] extracted cleanly; entry decisionNodes 20->4, combined=20.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4875.0,
+    "checkS": 4.981,
+    "agentEditS": 7.527,
+    "totalS": 17.383
+  },
+  "tokens": {
+    "prompt": 3903,
+    "completion": 2240,
+    "total": 6143
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.termui import style\n\ndef test_style_basic_no_params():\n    result = style('hello')\n    assert result == 'hello\\x1b[0m'\n\ndef test_style_fg_color_name():\n    result = style('hello', fg='red')\n    assert 'hello' in result\n    assert result.startswith('\\x1b[')\n    assert result.endswith('\\x1b[0m')\n\ndef test_style_bg_color_name():\n    result = style('hello', bg='blue')\n    assert 'hello' in result\n    assert result.endswith('\\x1b[0m')\n\ndef test_style_bold_and_dim():\n    result = style('hello', bold=True, dim=True)\n    assert '\\x1b[1m' in result\n    assert '\\x1b[2m' in result\n    assert result.endswith('\\x1b[0m')\n\ndef test_style_reset_false():\n    result = style('hello', fg='green', reset=False)\n    assert not result.endswith('\\x1b[0m')\n    assert result.endswith('hello')\n\ndef test_style_non_string_text():\n    result = style(12345)\n    assert result == '12345\\x1b[0m'\n\ndef test_style_fg_integer():\n    result = style('hello', fg=196)\n    assert '\\x1b[38;5;196m' in result\n    assert result.endswith('\\x1b[0m')\n\ndef test_style_fg_rgb_tuple():\n    result = style('hello', fg=(12, 34, 56))\n    assert '\\x1b[38;2;12;34;56m' in result\n    assert result.endswith('\\x1b[0m')\n\ndef test_style_all_boolean_flags_false():\n    result = style('hello', bold=False, dim=False, underline=False, overline=False, italic=False, blink=False, reverse=False, strikethrough=False)\n    assert '\\x1b[22m' in result\n    assert '\\x1b[22m' in result\n    assert '\\x1b[24m' in result\n    assert '\\x1b[55m' in result\n    assert '\\x1b[23m' in result\n    assert '\\x1b[25m' in result\n    assert '\\x1b[27m' in result\n    assert '\\x1b[29m' in result\n    assert 'hello' in result\n\ndef test_style_empty_string():\n    result = style('', fg='red')\n    assert result.endswith('\\x1b[0m')\n    assert '\\x1b[' in result\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1467,
+      684
+    ],
+    "synthTimeS": 4.875
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_build_style_flags'] extracted cleanly; entry decisionNodes 20->4, combined=20.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

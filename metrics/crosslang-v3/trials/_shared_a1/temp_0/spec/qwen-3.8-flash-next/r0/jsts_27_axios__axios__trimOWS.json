@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function _isOWSCode(code) {\n  return code !== 0x09 && code !== 0x20;\n}\n\nfunction trimOWS(value) {\n  let start = 0;\n  let end = value.length;\n\n  while (start < end) {\n    const code = value.charCodeAt(start);\n\n    if (_isOWSCode(code)) {\n      break;\n    }\n\n    start += 1;\n  }\n\n  while (end > start) {\n    const code = value.charCodeAt(end - 1);\n\n    if (_isOWSCode(code)) {\n      break;\n    }\n\n    end -= 1;\n  }\n\n  return start === 0 && end === value.length ? value : value.slice(start, end);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 403,
+  "completionTokens": 186,
+  "agentEditS": 3.9347
+}

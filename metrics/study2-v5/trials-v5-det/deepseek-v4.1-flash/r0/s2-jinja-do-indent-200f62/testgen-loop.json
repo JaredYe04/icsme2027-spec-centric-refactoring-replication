@@ -1,0 +1,71 @@
+{
+  "task": "s2-jinja-do-indent-200f62",
+  "repo": "pallets/jinja",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 6 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 15516.0,
+    "checkS": 3.14,
+    "agentEditS": 2.68,
+    "totalS": 21.336
+  },
+  "tokens": {
+    "prompt": 1656,
+    "completion": 836,
+    "total": 2492
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom markupsafe import Markup\nfrom jinja2.filters import do_indent\n\ndef test_default_indent_multiline():\n    assert do_indent('a\\nb\\nc') == 'a\\n    b\\n    c'\n\ndef test_first_line_indented_when_first_true():\n    assert do_indent('a\\nb', first=True) == '    a\\n    b'\n\ndef test_blank_lines_not_indented_by_default():\n    assert do_indent('a\\n\\nb') == 'a\\n\\n    b'\n\ndef test_blank_lines_indented_when_blank_true():\n    assert do_indent('a\\n\\nb', blank=True) == 'a\\n    \\n    b'\n\ndef test_width_as_string():\n    assert do_indent('a\\nb', width='--') == 'a\\n--b'\n\ndef test_width_zero():\n    assert do_indent('a\\nb', width=0) == 'a\\nb'\n\ndef test_single_line_unchanged_by_default():\n    assert do_indent('hello') == 'hello'\n\ndef test_markup_type_preserved():\n    result = do_indent(Markup('a\\nb'))\n    assert isinstance(result, Markup)\n    assert result == 'a\\n    b'\n\ndef test_first_and_blank_combined():\n    assert do_indent('a\\n\\nb', first=True, blank=True) == '    a\\n    \\n    b'\n\ndef test_empty_string():\n    assert do_indent('') == ''\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      508,
+      324
+    ],
+    "synthTimeS": 15.516
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 6 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

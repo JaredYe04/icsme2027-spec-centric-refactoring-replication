@@ -1,0 +1,101 @@
+{
+  "task": "rb10a-attrs-determine-attrs-eq-order",
+  "repo": "python-attrs/attrs",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9266.0,
+    "checkS": 23.792,
+    "agentEditS": 59.0,
+    "totalS": 92.057
+  },
+  "tokens": {
+    "prompt": 8713,
+    "completion": 2027,
+    "total": 10740
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom attr._make import _determine_attrs_eq_order\n\ndef test_default_eq_used_when_all_none():\n    assert _determine_attrs_eq_order(None, None, None, True) == (True, True)\n    assert _determine_attrs_eq_order(None, None, None, False) == (False, False)\n\ndef test_eq_true_order_none_defaults_order_to_eq():\n    assert _determine_attrs_eq_order(None, True, None, False) == (True, True)\n\ndef test_eq_false_order_none_defaults_order_to_eq():\n    assert _determine_attrs_eq_order(None, False, None, True) == (False, False)\n\ndef test_explicit_eq_and_order():\n    assert _determine_attrs_eq_order(None, True, True, False) == (True, True)\n    assert _determine_attrs_eq_order(None, False, False, True) == (False, False)\n\ndef test_cmp_takes_precedence():\n    assert _determine_attrs_eq_order(True, None, None, False) == (True, True)\n    assert _determine_attrs_eq_order(False, None, None, True) == (False, False)\n\ndef test_cmp_with_eq_raises():\n    with pytest.raises(ValueError):\n        _determine_attrs_eq_order(True, False, None, True)\n\ndef test_cmp_with_order_raises():\n    with pytest.raises(ValueError):\n        _determine_attrs_eq_order(True, None, False, True)\n\ndef test_cmp_with_both_eq_and_order_raises():\n    with pytest.raises(ValueError):\n        _determine_attrs_eq_order(False, True, True, False)\n\ndef test_order_true_with_eq_false_raises():\n    with pytest.raises(ValueError):\n        _determine_attrs_eq_order(None, False, True, True)\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      396,
+      460
+    ],
+    "synthTimeS": 9.266
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=2 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=5 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=3 (total=3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

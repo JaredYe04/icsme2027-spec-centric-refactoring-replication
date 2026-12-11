@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-ulabel-4f1d8e",
+  "repo": "kjd/idna",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 71.43,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 10656.0,
+    "checkS": 1.511,
+    "agentEditS": 13.937,
+    "totalS": 26.104
+  },
+  "tokens": {
+    "prompt": 4829,
+    "completion": 1168,
+    "total": 5997
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import ulabel\nfrom idna import IDNAError\n\ndef test_ulabel_plain_ascii():\n    assert ulabel('example') == 'example'\n\ndef test_ulabel_already_unicode():\n    assert ulabel('münchen') == 'münchen'\n\ndef test_ulabel_bytes_plain():\n    assert ulabel(b'example') == 'example'\n\ndef test_ulabel_bytearray_plain():\n    assert ulabel(bytearray(b'example')) == 'example'\n\ndef test_ulabel_valid_alabel():\n    assert ulabel('xn--mnchen-3ya') == 'münchen'\n\ndef test_ulabel_uppercase_prefix_and_content():\n    assert ulabel('XN--MNCHEN-3YA') == 'münchen'\n\ndef test_ulabel_empty_prefix():\n    with pytest.raises(IDNAError) as exc:\n        ulabel('xn--')\n    assert exc.value.code == 'invalid_alabel'\n\ndef test_ulabel_trailing_hyphen_after_prefix():\n    with pytest.raises(IDNAError) as exc:\n        ulabel('xn--abc-')\n    assert exc.value.code == 'invalid_alabel'\n\ndef test_ulabel_non_ascii_bytes():\n    with pytest.raises(IDNAError) as exc:\n        ulabel(b'xn--\\xff')\n    assert exc.value.code == 'invalid_ascii'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      764,
+      363
+    ],
+    "synthTimeS": 10.656
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

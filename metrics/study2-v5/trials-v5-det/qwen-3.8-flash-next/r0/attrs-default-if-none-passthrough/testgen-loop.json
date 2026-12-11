@@ -1,0 +1,101 @@
+{
+  "task": "attrs-default-if-none-passthrough",
+  "repo": "python-attrs/attrs",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=3).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 32,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4391.0,
+    "checkS": 17.984,
+    "agentEditS": 13.509,
+    "totalS": 35.884
+  },
+  "tokens": {
+    "prompt": 6998,
+    "completion": 3245,
+    "total": 10243
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom attr.converters import default_if_none\nfrom attr import Factory, NOTHING\n\ndef test_raises_typeerror_when_no_args():\n    \"\"\"Calling default_if_none with no arguments raises TypeError.\"\"\"\n    with pytest.raises(TypeError, match='Must pass either `default` or `factory`.'):\n        default_if_none()\n\ndef test_raises_typeerror_when_both_default_and_factory():\n    \"\"\"Passing both default and factory raises TypeError.\"\"\"\n    with pytest.raises(TypeError, match='Must pass either `default` or `factory` but not both.'):\n        default_if_none(default=42, factory=list)\n\ndef test_raises_valueerror_when_factory_with_takes_self():\n    \"\"\"Passing a Factory with takes_self=True raises ValueError.\"\"\"\n    with pytest.raises(ValueError, match='`takes_self` is not supported by default_if_none.'):\n        default_if_none(default=Factory(list, takes_self=True))\n\ndef test_default_value_returned_when_none():\n    \"\"\"Converter returns the default value when None is passed.\"\"\"\n    converter = default_if_none(default=42)\n    assert converter(None) == 42\n\ndef test_default_value_not_returned_when_value_passed():\n    \"\"\"Converter returns the original value when it is not None.\"\"\"\n    converter = default_if_none(default=42)\n    assert converter(10) == 10\n\ndef test_factory_returned_when_none():\n    \"\"\"Converter returns the factory result when None is passed.\"\"\"\n    converter = default_if_none(factory=list)\n    result = converter(None)\n    assert result == []\n\ndef test_factory_not_called_when_value_passed():\n    \"\"\"Factory is not used when value is not None.\"\"\"\n    converter = default_if_none(factory=lambda: 'default')\n    assert converter('hello') == 'hello'\n\ndef test_default_none_is_replaced():\n    \"\"\"Even if default is None itself, it replaces the input None.\"\"\"\n    converter = default_if_none(default=None)\n    assert converter(None) is None\n    assert converter(5) == 5\n\ndef test_falsy_values_are_not_replaced():\n    \"\"\"Falsy but non-None values are passed through.\"\"\"\n    converter = default_if_none(default=99)\n    assert converter(0) == 0\n    assert converter('') == ''\n    assert converter(False) is False\n    assert converter([]) == []\n\ndef test_factory_instance_passed_as_default():\n    \"\"\"Passing a Factory instance (not takes_self) as default works.\"\"\"\n    converter = default_if_none(default=Factory(lambda: 'computed'))\n    assert converter(None) == 'computed'\n    assert converter('kept') == 'kept'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      584,
+      582
+    ],
+    "synthTimeS": 4.391
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=2 [need<=3], after_total=6 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=2 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=3).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=3).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

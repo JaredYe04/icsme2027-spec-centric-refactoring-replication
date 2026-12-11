@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def _ts_to_local(trans_idx, trans_list_utc, utcoffsets):\n    \"\"\"Generate number of seconds since 1970 *in the local time*.\n\n    This is necessary to easily find the transition times in local time\"\"\"\n    if not trans_list_utc:\n        return [[], []]\n\n    def _sort_offsets(offset_a, offset_b):\n        if offset_b > offset_a:\n            offset_b, offset_a = offset_a, offset_b\n        return offset_a, offset_b\n\n    # Start with the timestamps and modify in-place\n    trans_list_wall = [list(trans_list_utc), list(trans_list_utc)]\n\n    if len(utcoffsets) > 1:\n        offset_0, offset_1 = _sort_offsets(utcoffsets[0],\n                                           utcoffsets[trans_idx[0]])\n    else:\n        offset_0 = offset_1 = utcoffsets[0]\n\n    trans_list_wall[0][0] += offset_0\n    trans_list_wall[1][0] += offset_1\n\n    for i in range(1, len(trans_idx)):\n        offset_0, offset_1 = _sort_offsets(utcoffsets[trans_idx[i - 1]],\n                                           utcoffsets[trans_idx[i]])\n\n        trans_list_wall[0][i] += offset_0\n        trans_list_wall[1][i] += offset_1\n\n    return trans_list_wall\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 463,
+  "completionTokens": 370,
+  "agentEditS": 33.9358
+}

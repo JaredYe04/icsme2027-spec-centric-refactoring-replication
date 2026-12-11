@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"boltons/strutils.py\", \"symbol\": \"singularize\", \"action\": \"replace\", \"code\": \"def singularize(word):\\n    \\\"\\\"\\\"Semi-intelligently converts an English plural *word* to its\\n    singular form, preserving case pattern.\\n\\n    >>> singularize('chances')\\n    'chance'\\n    >>> singularize('Activities')\\n    'Activity'\\n    >>> singularize('Glasses')\\n    'Glass'\\n    >>> singularize('FEET')\\n    'FOOT'\\n\\n    \\\"\\\"\\\"\\n    orig_word, word = word, word.strip().lower()\\n    if not word or word in _IRR_S2P:\\n        return orig_word\\n\\n    irr_singular = _IRR_P2S.get(word)\\n    if irr_singular:\\n        singular = irr_singular\\n    elif not word.endswith('s'):\\n        return orig_word\\n    elif len(word) == 2:\\n        singular = word[:-1]\\n    else:\\n        singular = None\\n        for pred, handler in _SING_RULES:\\n            if pred(word):\\n                singular = handler(word)\\n                break\\n        if singular is None:\\n            return orig_word\\n    return _match_case(orig_word, singular)\"}]}",
+  "promptTokens": 1865,
+  "completionTokens": 308,
+  "latencyS": 14.875
+}

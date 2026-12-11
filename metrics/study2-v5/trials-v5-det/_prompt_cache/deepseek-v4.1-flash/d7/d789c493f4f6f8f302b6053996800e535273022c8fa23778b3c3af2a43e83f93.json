@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"pygments/lexers/esoteric.py\", \"symbol\": \"BrainfuckLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(text):\\n        \\\"\\\"\\\"It's safe to assume that a program which mostly consists of + -\\n        and < > is brainfuck.\\\"\\\"\\\"\\n        range_to_check = max(256, len(text))\\n        threshold = 0.25 * range_to_check\\n\\n        counts = {'+-': 0, '<>': 0}\\n        for c in text[:range_to_check]:\\n            for chars in counts:\\n                if c in chars:\\n                    counts[chars] += 1\\n\\n        rules = (\\n            ('+-', threshold),\\n            ('<>', threshold),\\n        )\\n        for key, limit in rules:\\n            if counts[key] > limit:\\n                return 1.0\\n\\n        result = 0\\n        if '[-]' in text:\\n            result += 0.5\\n\\n        return result\\n\"}]}",
+  "promptTokens": 207,
+  "completionTokens": 241,
+  "latencyS": 1.781
+}

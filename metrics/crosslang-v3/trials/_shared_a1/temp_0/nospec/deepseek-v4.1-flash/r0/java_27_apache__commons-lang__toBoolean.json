@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.function.Consumer;\n\npublic class Solution {\n    public static boolean toBoolean(final Integer value, final Integer trueValue, final Integer falseValue) {\n        if (value == null) {\n            if (trueValue == null) {\n                return true;\n            }\n            if (falseValue == null) {\n                return false;\n            }\n            throw new IllegalArgumentException(\"The Integer did not match either specified value\");\n        }\n        if (value.equals(trueValue)) {\n            return true;\n        }\n        if (value.equals(falseValue)) {\n            return false;\n        }\n        throw new IllegalArgumentException(\"The Integer did not match either specified value\");\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 163,
+  "completionTokens": 219,
+  "agentEditS": 3.2224
+}

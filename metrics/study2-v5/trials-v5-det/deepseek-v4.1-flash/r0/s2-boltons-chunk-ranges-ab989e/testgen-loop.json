@@ -1,0 +1,81 @@
+{
+  "task": "s2-boltons-chunk-ranges-ab989e",
+  "repo": "mahmoud/boltons",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 85.71,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13234.0,
+    "checkS": 2.034,
+    "agentEditS": 114.998,
+    "totalS": 130.266
+  },
+  "tokens": {
+    "prompt": 5121,
+    "completion": 7060,
+    "total": 12181
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.iterutils import chunk_ranges\n\ndef test_basic_no_overlap():\n    assert list(chunk_ranges(10, 5)) == [(0, 5), (5, 10)]\n\ndef test_with_offset():\n    assert list(chunk_ranges(10, 5, input_offset=10)) == [(10, 15), (15, 20)]\n\ndef test_with_overlap():\n    assert list(chunk_ranges(10, 5, input_offset=10, overlap_size=1)) == [(10, 15), (14, 19), (18, 20)]\n\ndef test_with_overlap_two():\n    assert list(chunk_ranges(10, 5, input_offset=10, overlap_size=2)) == [(10, 15), (13, 18), (16, 20)]\n\ndef test_align_false():\n    assert list(chunk_ranges(15, 5, input_offset=4, align=False)) == [(4, 9), (9, 14), (14, 19)]\n\ndef test_align_true():\n    assert list(chunk_ranges(15, 5, input_offset=4, align=True)) == [(4, 5), (5, 10), (10, 15), (15, 19)]\n\ndef test_align_with_overlap():\n    assert list(chunk_ranges(15, 5, input_offset=2, overlap_size=1, align=True)) == [(2, 5), (4, 9), (8, 13), (12, 17)]\n\ndef test_zero_input_size_returns_empty():\n    assert list(chunk_ranges(0, 5)) == []\n\ndef test_overlap_equal_to_chunk_size_raises():\n    with pytest.raises(ValueError):\n        list(chunk_ranges(10, 5, overlap_size=5))\n\ndef test_overlap_greater_than_chunk_size_raises():\n    with pytest.raises(ValueError):\n        list(chunk_ranges(10, 5, overlap_size=6))\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      979,
+      468
+    ],
+    "synthTimeS": 13.234
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 3->3, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

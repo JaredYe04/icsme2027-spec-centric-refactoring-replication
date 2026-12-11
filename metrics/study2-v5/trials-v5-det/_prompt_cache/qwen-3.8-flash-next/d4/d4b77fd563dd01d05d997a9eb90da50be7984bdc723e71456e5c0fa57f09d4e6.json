@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"dateutil/relativedelta.py\", \"symbol\": \"relativedelta._carry_threshold\", \"action\": \"insert_after\", \"code\": \"\\n    _CARRY_REGISTRY = (\\n        ('microseconds', 'seconds', 1000000),\\n        ('seconds', 'minutes', 60),\\n        ('minutes', 'hours', 60),\\n        ('hours', 'days', 24),\\n        ('months', 'years', 12),\\n    )\"}, {\"path\": \"dateutil/relativedelta.py\", \"symbol\": \"relativedelta._fix\", \"action\": \"replace\", \"code\": \"    def _fix(self):\\n        for src, dst, threshold in self._CARRY_REGISTRY:\\n            val = getattr(self, src)\\n            if abs(val) > threshold:\\n                s = val // abs(val)\\n                div, mod = divmod(val * s, threshold)\\n                setattr(self, src, mod * s)\\n                setattr(self, dst, getattr(self, dst) + div * s)\\n        if (self.hours or self.minutes or self.seconds or self.microseconds\\n                or self.hour is not None or self.minute is not None or\\n                self.second is not None or self.microsecond is not None):\\n            self._has_time = 1\\n        else:\\n            self._has_time = 0\"}]}\n```",
+  "promptTokens": 857,
+  "completionTokens": 323,
+  "latencyS": 2.156
+}

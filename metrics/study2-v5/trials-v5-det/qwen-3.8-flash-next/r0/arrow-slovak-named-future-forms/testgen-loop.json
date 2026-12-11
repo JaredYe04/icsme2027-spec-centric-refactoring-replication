@@ -1,0 +1,101 @@
+{
+  "task": "arrow-slovak-named-future-forms",
+  "repo": "arrow-py/arrow",
+  "category": "consolidate_dispatch",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4282.0,
+    "checkS": 9.439,
+    "agentEditS": 16.626,
+    "totalS": 30.347
+  },
+  "tokens": {
+    "prompt": 7187,
+    "completion": 2562,
+    "total": 9749
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom arrow.locales import SlovakLocale\n\ndef _get_formatter():\n    return SlovakLocale()\n\ndef test_zero_timeframe():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('now', 0)\n    assert 'teraz' in result or result != ''\n\ndef test_past_timeframe_small_delta():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('minutes', -1)\n    assert '1' in result\n\ndef test_future_timeframe_small_delta():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('hours', 1)\n    assert '1' in result\n\ndef test_plural_form_2_to_4():\n    formatter = _get_formatter()\n    result_2 = formatter._format_timeframe('minutes', -2)\n    result_3 = formatter._format_timeframe('minutes', -3)\n    result_4 = formatter._format_timeframe('minutes', -4)\n    for r in (result_2, result_3, result_4):\n        assert 'min' in r\n\ndef test_plural_form_5_and_above():\n    formatter = _get_formatter()\n    result_5 = formatter._format_timeframe('minutes', -5)\n    result_6 = formatter._format_timeframe('minutes', -6)\n    assert 'min' in result_5\n    assert 'min' in result_6\n\ndef test_boundary_22_uses_few_form():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('minutes', -22)\n    assert '22' in result\n\ndef test_boundary_102_uses_many_form():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('minutes', -102)\n    assert '102' in result\n\ndef test_absolute_delta_used():\n    formatter = _get_formatter()\n    result_past = formatter._format_timeframe('days', -3)\n    result_future = formatter._format_timeframe('days', 3)\n    assert '3' in result_past\n    assert '3' in result_future\n\ndef test_large_delta():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('years', -1000)\n    assert '1000' in result\n\ndef test_boundary_11_22_uses_many_form():\n    formatter = _get_formatter()\n    result = formatter._format_timeframe('hours', -11)\n    assert '11' in result\n    result2 = formatter._format_timeframe('hours', -112)\n    assert '112' in result2\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      432,
+      598
+    ],
+    "synthTimeS": 4.282
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=5 [need<=3], after_total=6 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=2 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=3).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

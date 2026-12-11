@@ -1,0 +1,91 @@
+{
+  "task": "s2-pygments-carbonlexer-analyse-text-99f7a8",
+  "repo": "pygments/pygments",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 70.0,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 10 to entry=1 (total=1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 2,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9907.0,
+    "checkS": 12.706,
+    "agentEditS": 19.04,
+    "totalS": 41.653
+  },
+  "tokens": {
+    "prompt": 5258,
+    "completion": 888,
+    "total": 6146
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pygments.lexers.carbon import CarbonLexer\n\ndef test_analyse_text_empty():\n    assert CarbonLexer.analyse_text('') == 0\n\ndef test_analyse_text_no_keywords():\n    assert CarbonLexer.analyse_text('hello world') == 0\n\ndef test_analyse_text_single_keyword():\n    assert CarbonLexer.analyse_text('forall') == pytest.approx(0.1)\n    assert CarbonLexer.analyse_text('type') == pytest.approx(0.1)\n\ndef test_analyse_text_two_keywords():\n    assert CarbonLexer.analyse_text('forall type') == pytest.approx(0.2)\n\ndef test_analyse_text_all_keywords():\n    text = 'forall type Self observe package library choice addr constraint impl'\n    assert CarbonLexer.analyse_text(text) == pytest.approx(1.0)\n\ndef test_analyse_text_repeated_keyword_counts_once():\n    assert CarbonLexer.analyse_text('type type type') == pytest.approx(0.1)\n\ndef test_analyse_text_case_sensitive():\n    assert CarbonLexer.analyse_text('FORALL TYPE SELF') == 0\n\ndef test_analyse_text_substring_matches():\n    assert CarbonLexer.analyse_text('forallx') == pytest.approx(0.1)\n\ndef test_analyse_text_self_keyword():\n    assert CarbonLexer.analyse_text('Self') == pytest.approx(0.1)\n\ndef test_analyse_text_within_word():\n    assert CarbonLexer.analyse_text('constraintimpl') == pytest.approx(0.2)\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      362,
+      344
+    ],
+    "synthTimeS": 9.907
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 10 to entry=1 (total=1).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Branches were removed without introducing a dispatch table, mapping lookup, loop, or helper.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 10 to entry=1 (total=1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

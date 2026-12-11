@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function escapeMessage(kind: \"return\" | \"break\" | \"continue\", construct: string): string {\n  // Normalize construct aliases into canonical groups.\n  const group: \"if\" | \"for\" | \"other\" =\n    construct === \"@if\" || construct === \"@else\" ? \"if\"\n    : construct === \"@for\" || construct === \"@empty\" ? \"for\"\n    : \"other\";\n\n  if (group === \"other\") {\n    const noun = kind === \"return\" ? \"Return\" : kind === \"break\" ? \"Break\" : \"Continue\";\n    return `${noun} statements are not allowed inside TSRX template ${construct} blocks.`;\n  }\n\n  // Match the ecosystem (@tsrx/solid) diagnostics verbatim for @if/@else and @for/@empty.\n  const messages: Record<\"if\" | \"for\", Record<\"return\" | \"break\" | \"continue\", string>> = {\n    \"if\": {\n      \"return\": \"Return statements are not allowed inside TSRX template @if blocks. Move the return before the template output or render conditionally instead.\",\n      \"break\": \"Break statements are not allowed inside TSRX template @if blocks.\",\n      \"continue\": \"Continue statements are not allowed inside TSRX template @if blocks. Filter before rendering or use conditional output instead.\",\n    },\n    \"for\": {\n      \"return\": \"Return statements are not allowed inside TSRX template for...of loops. Filter the iterable before rendering or use an @empty fallback for empty lists.\",\n      \"break\": \"Break statements are not allowed inside TSRX template for...of loops.\",\n      \"continue\": \"Continue statements are not allowed inside TSRX template for...of loops. Filter the iterable before rendering.\",\n    },\n  };\n\n  return messages[group][kind];\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 356,
+  "completionTokens": 431,
+  "agentEditS": 5.2115
+}

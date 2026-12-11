@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const _collectSnakeBoundaries = (str: string): number[] => {\n  const indexes: number[] = [];\n  for (let i: number = 0; i < str.length; i++) {\n    const code: number = str.charCodeAt(i);\n    if (65 <= code && code <= 90) indexes.push(i);\n  }\n  for (let i: number = indexes.length - 1; i > 0; --i) {\n    const now: number = indexes[i]!;\n    const prev: number = indexes[i - 1]!;\n    if (now - prev === 1) indexes.splice(i, 1);\n  }\n  if (indexes.length !== 0 && indexes[0] === 0) indexes.splice(0, 1);\n  return indexes;\n};\n\nconst _notationSnakeWord = (str: string): string => {\n  const indexes: number[] = _collectSnakeBoundaries(str);\n  if (indexes.length === 0) return str.toLowerCase();\n\n  let ret: string = \"\";\n  for (let i: number = 0; i < indexes.length; i++) {\n    const first: number = i === 0 ? 0 : indexes[i - 1]!;\n    const last: number = indexes[i]!;\n\n    ret += str.substring(first, last).toLowerCase();\n    ret += \"_\";\n  }\n  ret += str.substring(indexes[indexes.length - 1]!).toLowerCase();\n  return ret;\n};\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 525,
+  "completionTokens": 354,
+  "agentEditS": 4.549
+}

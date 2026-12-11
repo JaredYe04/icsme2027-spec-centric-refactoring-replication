@@ -1,0 +1,71 @@
+{
+  "task": "s2-packaging-archiveinfo--from-dict-f2228b",
+  "repo": "pypa/packaging",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->1, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9438.0,
+    "checkS": 2.354,
+    "agentEditS": 9.714,
+    "totalS": 21.506
+  },
+  "tokens": {
+    "prompt": 1747,
+    "completion": 934,
+    "total": 2681
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.direct_url import ArchiveInfo, DirectUrlValidationError\n\ndef test_from_dict_empty_returns_info_with_no_hashes():\n    info = ArchiveInfo._from_dict({})\n    assert info.hashes is None\n\ndef test_from_dict_hashes_only():\n    info = ArchiveInfo._from_dict({'hashes': {'sha256': 'abc'}})\n    assert info.hashes == {'sha256': 'abc'}\n\ndef test_from_dict_hash_values_must_be_strings():\n    with pytest.raises(DirectUrlValidationError):\n        ArchiveInfo._from_dict({'hashes': {'sha256': 123}})\n\ndef test_from_dict_hashes_not_a_mapping():\n    with pytest.raises(DirectUrlValidationError):\n        ArchiveInfo._from_dict({'hashes': ['sha256', 'abc']})\n\ndef test_from_dict_legacy_hash_only_derives_hashes():\n    info = ArchiveInfo._from_dict({'hash': 'sha256=abc'})\n    assert info.hashes == {'sha256': 'abc'}\n\ndef test_from_dict_legacy_hash_missing_equals():\n    with pytest.raises(DirectUrlValidationError):\n        ArchiveInfo._from_dict({'hash': 'sha256abc'})\n\ndef test_from_dict_legacy_hash_not_a_string():\n    with pytest.raises(DirectUrlValidationError):\n        ArchiveInfo._from_dict({'hash': 12345})\n\ndef test_from_dict_legacy_hash_matching_hashes():\n    info = ArchiveInfo._from_dict({'hash': 'sha256=abc', 'hashes': {'sha256': 'abc'}})\n    assert info.hashes == {'sha256': 'abc'}\n\ndef test_from_dict_legacy_hash_algorithm_missing_from_hashes():\n    with pytest.raises(DirectUrlValidationError):\n        ArchiveInfo._from_dict({'hash': 'sha256=abc', 'hashes': {'md5': 'abc'}})\n\ndef test_from_dict_legacy_hash_value_mismatch():\n    with pytest.raises(DirectUrlValidationError):\n        ArchiveInfo._from_dict({'hash': 'sha256=abc', 'hashes': {'sha256': 'def'}})\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      522,
+      487
+    ],
+    "synthTimeS": 9.438
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->1, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

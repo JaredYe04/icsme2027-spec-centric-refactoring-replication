@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-pluralize-894d3f",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 62.5,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3297.0,
+    "checkS": 0.86,
+    "agentEditS": 3.394,
+    "totalS": 7.552
+  },
+  "tokens": {
+    "prompt": 3340,
+    "completion": 959,
+    "total": 4299
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.strutils import pluralize\n\ndef test_basic_plural():\n    assert pluralize('friend') == 'friends'\n\ndef test_y_rule():\n    assert pluralize('enemy') == 'enemies'\n\ndef test_vowel_y_rule():\n    assert pluralize('donkey') == 'donkeys'\n    assert pluralize('day') == 'days'\n    assert pluralize('key') == 'keys'\n\ndef test_sxz_sh_ch_rules():\n    assert pluralize('bus') == 'buses'\n    assert pluralize('box') == 'boxes'\n    assert pluralize('buzz') == 'buzzes'\n    assert pluralize('church') == 'churches'\n    assert pluralize('dish') == 'dishes'\n\ndef test_already_ends_with_es():\n    assert pluralize('buses') == 'buses'\n\ndef test_irregular_plural():\n    assert pluralize('child') == 'children'\n    assert pluralize('person') == 'people'\n    assert pluralize('mouse') == 'mice'\n    assert pluralize('tooth') == 'teeth'\n    assert pluralize('goose') == 'geese'\n\ndef test_word_in_irr_p2s_returns_original():\n    assert pluralize('sheep') == 'sheep'\n    assert pluralize('deer') == 'deer'\n    assert pluralize('Sheep') == 'Sheep'\n\ndef test_empty_and_whitespace():\n    assert pluralize('') == ''\n    assert pluralize('   ') == '   '\n\ndef test_preserves_case_upper():\n    assert pluralize('SHEEP') == 'SHEEP'\n    assert pluralize('CHILD') == 'CHILDREN'\n    assert pluralize('ENEMY') == 'ENEMIES'\n\ndef test_preserves_case_title():\n    assert pluralize('Sheep') == 'Sheep'\n    assert pluralize('Child') == 'Children'\n    assert pluralize('Enemy') == 'Enemies'\n    assert pluralize('Friend') == 'Friends'\n",
+    "generatedCount": 11,
+    "keptCount": 10,
+    "tokens": [
+      429,
+      482
+    ],
+    "synthTimeS": 3.297
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

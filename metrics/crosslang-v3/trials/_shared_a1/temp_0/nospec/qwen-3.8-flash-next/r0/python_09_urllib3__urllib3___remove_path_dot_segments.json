@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\nimport re\nfrom typing import Callable\n\n_SEGMENT_HANDLERS: dict[str, Callable[[list[str]], None]] = {\n    \".\": lambda output: None,\n    \"..\": lambda output: output.pop() if output else None,\n}\n_DEFAULT_HANDLER: Callable[[list[str]], None] = lambda output: None\n\n\ndef _remove_path_dot_segments(path: str) -> str:\n    # Fast path: without a '.' or '..' segment there is nothing to remove.\n    if \"/.\" not in path and not path.startswith(\".\"):\n        return path\n\n    # See http://tools.ietf.org/html/rfc3986#section-5.2.4 for pseudo-code\n    segments = path.split(\"/\")  # Turn the path into a list of segments\n    output: list[str] = []  # Initialize the variable to use to store output\n\n    for segment in segments:\n        handler = _SEGMENT_HANDLERS.get(segment, _DEFAULT_HANDLER)\n        handler(output)\n\n    # If the path starts with '/' and the output is empty or the first string\n    # is non-empty\n    if path.startswith(\"/\") and (not output or output[0]):\n        output.insert(0, \"\")\n\n    # If the path starts with '/.' or '/..' ensure we add one more empty\n    # string to add a trailing '/'\n    if path.endswith((\"/.\", \"/..\")):\n        output.append(\"\")\n\n    return \"/\".join(output)\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 466,
+  "completionTokens": 355,
+  "agentEditS": 3.4761
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-ulabel-4f1d8e",
+  "repo": "kjd/idna",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 71.43,
+  "coverageBin": "50-75%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 2610.0,
+    "checkS": 1.204,
+    "agentEditS": 6.628,
+    "totalS": 10.443
+  },
+  "tokens": {
+    "prompt": 5000,
+    "completion": 1797,
+    "total": 6797
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.core import ulabel, IDNAError\n\ndef test_plain_ascii_label():\n    result = ulabel('abc')\n    assert result == 'abc'\n\ndef test_unicode_label():\n    result = ulabel('café')\n    assert result == 'café'\n\ndef test_bytes_plain_ascii():\n    result = ulabel(b'abc')\n    assert result == 'abc'\n\ndef test_bytearray_plain_ascii():\n    result = ulabel(bytearray(b'abc'))\n    assert result == 'abc'\n\ndef test_valid_alabel():\n    result = ulabel('xn--bcher-kva')\n    assert result == 'bücher'\n\ndef test_alabel_prefix_with_empty_punycode_content():\n    with pytest.raises(IDNAError) as exc_info:\n        ulabel('xn--')\n    assert 'no Punycode eligible content' in str(exc_info.value).lower() or exc_info.value.code == 'invalid_alabel'\n\ndef test_alabel_end_with_hyphen():\n    with pytest.raises(IDNAError) as exc_info:\n        ulabel('xn--abc-')\n    assert exc_info.value.code == 'invalid_alabel'\n\ndef test_non_canonical_alabel():\n    with pytest.raises(IDNAError) as exc_info:\n        ulabel('xn---bbk')\n    assert exc_info.value.code == 'non_canonical_alabel'\n\ndef test_invalid_ascii_bytes():\n    with pytest.raises(IDNAError) as exc_info:\n        ulabel(b'\\xff\\xfe')\n    assert exc_info.value.code == 'invalid_ascii'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      813,
+      370
+    ],
+    "synthTimeS": 2.61
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "task": "httpx-normalize-dot-segments",
+  "repo": "encode/httpx",
+  "category": "consolidate_dispatch",
+  "origin": "repository-derived",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 83.33,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4500.0,
+    "checkS": 4.836,
+    "agentEditS": 2.978,
+    "totalS": 12.314
+  },
+  "tokens": {
+    "prompt": 2820,
+    "completion": 557,
+    "total": 3377
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom httpx._urlparse import normalize_path\n\ndef test_no_dot_returns_path_unchanged():\n    assert normalize_path('/path/to/resource') == '/path/to/resource'\n\ndef test_dot_segment_removed():\n    assert normalize_path('/path/./to') == '/path/to'\n\ndef test_dotdot_segment_resolves():\n    assert normalize_path('/path/to/../somewhere') == '/path/somewhere'\n\ndef test_complex_normalization():\n    assert normalize_path('/path/./to/somewhere/..') == '/path/to'\n\ndef test_dotdot_at_start_of_path():\n    assert normalize_path('/../path') == '/path'\n\ndef test_multiple_consecutive_dotdot():\n    assert normalize_path('/a/b/../../c') == '/c'\n\ndef test_empty_path():\n    assert normalize_path('') == ''\n\ndef test_path_with_no_segments_containing_dot():\n    assert normalize_path('/path/file.txt') == '/path/file.txt'\n\ndef test_root_path():\n    assert normalize_path('/') == '/'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      409,
+      260
+    ],
+    "synthTimeS": 4.5
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=2 (total=2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "task": "s2-funcy-get-xfunc-param-type-68b06a",
+  "repo": "Suor/funcy",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 92.86,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 2,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3063.0,
+    "checkS": 2.361,
+    "agentEditS": 6.532,
+    "totalS": 11.956
+  },
+  "tokens": {
+    "prompt": 1553,
+    "completion": 954,
+    "total": 2507
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom translate_pyih import get_xfunc_param_type\n\ndef test_callable_variant():\n    result = get_xfunc_param_type('Callable', 'int', 'str')\n    assert result == 'Callable[[int], str]'\n\ndef test_none_variant():\n    result = get_xfunc_param_type('None', 'anything', 'ignored')\n    assert result == 'None'\n\ndef test_set_variant():\n    result = get_xfunc_param_type('Set', 'str', 'unused')\n    assert result == 'AbstractSet[str]'\n\ndef test_regex_variant():\n    result = get_xfunc_param_type('Regex', 'x', 'y')\n    assert result == 'str | bytes | re.Pattern[str]'\n\ndef test_int_variant():\n    result = get_xfunc_param_type('int', 'a', 'b')\n    assert result == 'int'\n\ndef test_slice_variant():\n    result = get_xfunc_param_type('slice', 'foo', 'bar')\n    assert result == 'slice'\n\ndef test_mapping_variant():\n    result = get_xfunc_param_type('Mapping', 'str', 'int')\n    assert result == 'Mapping[str, int]'\n\ndef test_unknown_variant_raises_value_error():\n    with pytest.raises(ValueError, match='Unknown variant: Foo'):\n        get_xfunc_param_type('Foo', 'a', 'b')\n\ndef test_empty_string_variant_raises_value_error():\n    with pytest.raises(ValueError, match='Unknown variant: '):\n        get_xfunc_param_type('', 'a', 'b')\n\ndef test_callable_with_complex_types():\n    result = get_xfunc_param_type('Callable', 'Dict[str, int]', 'List[str]')\n    assert result == 'Callable[[Dict[str, int]], List[str]]'\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      373,
+      382
+    ],
+    "synthTimeS": 3.063
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

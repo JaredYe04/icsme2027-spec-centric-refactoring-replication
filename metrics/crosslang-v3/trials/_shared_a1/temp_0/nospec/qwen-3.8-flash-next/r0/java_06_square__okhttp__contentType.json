@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.File;\nimport java.io.FileInputStream;\nimport java.io.FileNotFoundException;\nimport java.io.IOException;\nimport java.io.InputStream;\nimport java.security.GeneralSecurityException;\nimport java.security.KeyStore;\nimport java.security.SecureRandom;\n\npublic class Solution {\n    private static final Map<String, String> CONTENT_TYPE_MAP = new LinkedHashMap<>();\n\n    static {\n        CONTENT_TYPE_MAP.put(\".png\", \"image/png\");\n        CONTENT_TYPE_MAP.put(\".jpg\", \"image/jpeg\");\n        CONTENT_TYPE_MAP.put(\".jpeg\", \"image/jpeg\");\n        CONTENT_TYPE_MAP.put(\".gif\", \"image/gif\");\n        CONTENT_TYPE_MAP.put(\".html\", \"text/html; charset=utf-8\");\n        CONTENT_TYPE_MAP.put(\".txt\", \"text/plain; charset=utf-8\");\n    }\n\n    public static String contentType(String path) {\n        for (Map.Entry<String, String> entry : CONTENT_TYPE_MAP.entrySet()) {\n            if (path.endsWith(entry.getKey())) {\n                return entry.getValue();\n            }\n        }\n        return \"application/octet-stream\";\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 358,
+  "completionTokens": 290,
+  "agentEditS": 6.8793
+}

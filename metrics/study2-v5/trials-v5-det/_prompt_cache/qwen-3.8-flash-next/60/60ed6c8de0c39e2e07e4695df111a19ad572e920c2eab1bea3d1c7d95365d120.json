@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the original `analyse_text`, it has 10 independent `if` branches each checking a keyword. The previous attempt used a generator expression with an embedded conditional (still counts as a branch) and used a non-static method reference. I need a clean helper outside the method with a loop-based dispatch, and the method must be a proper instance method.\n\n```json\n{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(text):\\n        return CarbonLexer._analyse_keywords(text)\\n\\n    @staticmethod\\n    def _analyse_keywords(text):\\n        result = 0.0\\n        for kw in CarbonLexer._CARBON_ANALYSE_KEYWORDS:\\n            if kw in text:\\n                result += 0.1\\n        return result\"}]}\n```",
+  "promptTokens": 1546,
+  "completionTokens": 193,
+  "latencyS": 1.797
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const isCookieWhitespace = (charCode: number): boolean =>\n  charCode === 0x20 || charCode === 0x09\n\nconst trimCookieWhitespace = (value: string): string => {\n  let start = 0\n  let end = value.length\n\n  while (start < end) {\n    const charCode = value.charCodeAt(start)\n    if (!isCookieWhitespace(charCode)) {\n      break\n    }\n    start++\n  }\n\n  while (end > start) {\n    const charCode = value.charCodeAt(end - 1)\n    if (!isCookieWhitespace(charCode)) {\n      break\n    }\n    end--\n  }\n\n  return start === 0 && end === value.length ? value : value.slice(start, end)\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 290,
+  "completionTokens": 195,
+  "agentEditS": 7.6771
+}

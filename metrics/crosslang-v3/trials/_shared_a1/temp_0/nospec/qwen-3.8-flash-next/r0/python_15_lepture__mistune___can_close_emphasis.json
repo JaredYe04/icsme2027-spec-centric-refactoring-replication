@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef _is_punctuation(char: str) -> bool:\n    return not char.isspace() and not char.isalnum()\n\n\ndef _can_close_emphasis(text: str, start: int, size: int, marker: str) -> bool:\n    previous = text[start - 1] if start > 0 else \"\\n\"\n    next_char = text[start + size] if start + size < len(text) else \"\\n\"\n\n    # Pre-compute character classifications once for reuse across rules\n    prev_punct = _is_punctuation(previous)\n    next_punct = _is_punctuation(next_char)\n    prev_space = previous.isspace()\n    next_space = next_char.isspace()\n    prev_alnum = previous.isalnum()\n    next_alnum = next_char.isalnum()\n\n    # Each rule is a guard condition that, when True, prevents closing emphasis.\n    # Rules are ordered so the most specific (marker-dependent) check runs first.\n    rejection_rules = [\n        # Underscore delimiter cannot close when flanked by alphanumeric characters\n        (marker == \"_\" and prev_alnum and next_alnum),\n        # Emphasis cannot close when preceded by whitespace\n        (prev_space),\n        # Punctuation before with a non-space, non-punctuation character after\n        (prev_punct and not next_space and not next_punct),\n    ]\n\n    for guard in rejection_rules:\n        if guard:\n            return False\n\n    return True\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 322,
+  "completionTokens": 346,
+  "agentEditS": 3.5895
+}

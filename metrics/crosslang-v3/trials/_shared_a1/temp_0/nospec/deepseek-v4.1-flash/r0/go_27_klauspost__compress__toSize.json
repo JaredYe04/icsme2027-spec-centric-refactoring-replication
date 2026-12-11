@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"fmt\"\n\t\"strconv\"\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc toSize(size string) (int64, error) {\n\tsize = strings.ToUpper(strings.TrimSpace(size))\n\tfirstLetter := strings.IndexFunc(size, unicode.IsLetter)\n\tif firstLetter == -1 {\n\t\tfirstLetter = len(size)\n\t}\n\n\tbytesString, multiple := size[:firstLetter], size[firstLetter:]\n\tbytes, err := strconv.ParseInt(bytesString, 10, 64)\n\tif err != nil {\n\t\treturn 0, fmt.Errorf(\"unable to parse size: %v\", err)\n\t}\n\n\tmultiplier, ok := sizeMultiplier(multiple)\n\tif !ok {\n\t\treturn 0, fmt.Errorf(\"unknown size suffix: %v\", multiple)\n\t}\n\treturn bytes * multiplier, nil\n}\n\nfunc sizeMultiplier(multiple string) (int64, bool) {\n\tswitch multiple {\n\tcase \"G\", \"GB\", \"GIB\":\n\t\treturn 1 << 30, true\n\tcase \"M\", \"MB\", \"MIB\":\n\t\treturn 1 << 20, true\n\tcase \"K\", \"KB\", \"KIB\":\n\t\treturn 1 << 10, true\n\tcase \"B\", \"\":\n\t\treturn 1, true\n\tdefault:\n\t\treturn 0, false\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 378,
+  "completionTokens": 362,
+  "agentEditS": 12.2566
+}

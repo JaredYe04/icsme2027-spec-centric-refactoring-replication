@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function __rest(s, e) {\n    var t = {};\n    for (var p in s) {\n        if (!Object.prototype.hasOwnProperty.call(s, p))\n            continue;\n        if (e.indexOf(p) >= 0)\n            continue;\n        t[p] = s[p];\n    }\n    if (s == null || typeof Object.getOwnPropertySymbols !== \"function\")\n        return t;\n    for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {\n        if (e.indexOf(p[i]) >= 0)\n            continue;\n        if (!Object.prototype.propertyIsEnumerable.call(s, p[i]))\n            continue;\n        t[p[i]] = s[p[i]];\n    }\n    return t;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 352,
+  "completionTokens": 183,
+  "agentEditS": 4.0252
+}

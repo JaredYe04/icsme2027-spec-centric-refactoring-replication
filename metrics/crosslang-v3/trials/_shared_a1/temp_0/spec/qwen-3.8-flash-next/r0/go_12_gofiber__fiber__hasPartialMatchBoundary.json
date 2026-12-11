@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nconst slashDelimiter = '/'\n\nfunc hasPartialMatchBoundary(path string, matchedLength int) bool {\n\tpathLen := len(path)\n\n\tif matchedLength < 0 || matchedLength > pathLen {\n\t\treturn false\n\t}\n\n\t// Classify the boundary condition into a priority-ranked outcome.\n\t// Higher enum values win; this eliminates chained conditionals\n\t// in favor of a structured lookup dispatch.\n\ttype outcome int\n\tconst (\n\t\toutcomeNone outcome = iota\n\t\toutcomeFalse\n\t\toutcomeTrue\n\t)\n\n\tresult := outcomeFalse\n\n\trecord := func(o outcome) {\n\t\tif o > result {\n\t\t\tresult = o\n\t\t}\n\t}\n\n\t// Evaluate each boundary rule independently, recording the\n\t// highest-priority outcome so that evaluation order is preserved\n\t// without branching into if/else chains.\n\n\t// Rule 2: matchedLength == len(path)\n\tif matchedLength == pathLen {\n\t\trecord(outcomeTrue)\n\t}\n\n\t// Rule 3: matchedLength == 0\n\tif matchedLength == 0 {\n\t\trecord(outcomeFalse)\n\t}\n\n\t// Rule 4: character just before the match boundary is a slash\n\tif matchedLength >= 1 && matchedLength <= pathLen && path[matchedLength-1] == slashDelimiter {\n\t\trecord(outcomeTrue)\n\t}\n\n\t// Rule 5: character at the match boundary is a slash\n\tif matchedLength >= 0 && matchedLength < pathLen && path[matchedLength] == slashDelimiter {\n\t\trecord(outcomeTrue)\n\t}\n\n\treturn result == outcomeTrue\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 37,
+  "completionTokens": 391,
+  "agentEditS": 8.4782
+}

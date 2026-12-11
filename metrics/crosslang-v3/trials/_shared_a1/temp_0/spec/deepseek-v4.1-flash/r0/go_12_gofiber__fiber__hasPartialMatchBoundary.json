@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nconst slashDelimiter = '/'\n\ntype boundaryRule struct {\n\tapplies   func(path string, matchedLength int) bool\n\tmatchVal  bool\n}\n\nfunc hasPartialMatchBoundary(path string, matchedLength int) bool {\n\trules := [...]boundaryRule{\n\t\t{\n\t\t\tapplies: func(_ string, n int) bool { return n < 0 || n > len(path) },\n\t\t\tmatchVal: false,\n\t\t},\n\t\t{\n\t\t\tapplies: func(_ string, n int) bool { return n == len(path) },\n\t\t\tmatchVal: true,\n\t\t},\n\t\t{\n\t\t\tapplies: func(_ string, n int) bool { return n == 0 },\n\t\t\tmatchVal: false,\n\t\t},\n\t\t{\n\t\t\tapplies: func(p string, n int) bool { return p[n-1] == slashDelimiter },\n\t\t\tmatchVal: true,\n\t\t},\n\t\t{\n\t\t\tapplies: func(p string, n int) bool { return n < len(p) && p[n] == slashDelimiter },\n\t\t\tmatchVal: true,\n\t\t},\n\t}\n\n\tfor _, r := range rules {\n\t\tif r.applies(path, matchedLength) {\n\t\t\treturn r.matchVal\n\t\t}\n\t}\n\n\treturn false\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 142,
+  "completionTokens": 346,
+  "agentEditS": 2.7005
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.IOException;\nimport java.nio.charset.Charset;\n\npublic class Solution {\n\n    private static int[] trimRange(String name) {\n        int len = name.length();\n        int start = 0;\n        int end = len;\n\n        while (start < end && Character.isWhitespace(name.charAt(start))) {\n            start++;\n        }\n\n        while (end > start && Character.isWhitespace(name.charAt(end - 1))) {\n            end--;\n        }\n\n        return new int[] { start, end };\n    }\n\n    public static String cleanName(String name) {\n        int[] range = trimRange(name);\n        int start = range[0];\n        int end = range[1];\n\n        StringBuilder sb = null;\n\n        for (int i = start; i < end; i++) {\n            char c = name.charAt(i);\n\n            if (c == '\\n') {\n                if (sb == null) {\n                    sb = new StringBuilder(name.length());\n                    sb.append(name, start, i);\n                }\n                continue;\n            }\n\n            if (c == '\\r' || c == '\\t') {\n                if (sb == null) {\n                    sb = new StringBuilder(name.length());\n                    sb.append(name, start, i);\n                }\n                sb.append(' ');\n            } else if (sb != null) {\n                sb.append(c);\n            }\n        }\n\n        return sb == null ? name.substring(start, end) : sb.toString();\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 291,
+  "completionTokens": 411,
+  "agentEditS": 18.352
+}

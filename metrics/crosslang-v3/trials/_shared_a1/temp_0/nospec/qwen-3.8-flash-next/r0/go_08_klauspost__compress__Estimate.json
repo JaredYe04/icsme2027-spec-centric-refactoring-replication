@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"math\"\n)\n\nfunc Estimate(b []byte) float64 {\n\tif len(b) < 16 {\n\t\treturn 0\n\t}\n\n\thits := 0\n\tlastMatch := false\n\tvar o1 [256]byte\n\tvar hist [256]int\n\tc1 := byte(0)\n\tfor _, c := range b {\n\t\tif c == o1[c1] {\n\n\t\t\tif lastMatch {\n\t\t\t\thits++\n\t\t\t}\n\t\t\tlastMatch = true\n\t\t} else {\n\t\t\tlastMatch = false\n\t\t}\n\t\to1[c1] = c\n\t\tc1 = c\n\t\thist[c]++\n\t}\n\n\tprediction := math.Pow(float64(hits)/float64(len(b)), 0.6)\n\n\tentropy := computeEntropy(hist, len(b))\n\n\treturn math.Pow((prediction+entropy)/2, 0.9)\n}\n\nfunc computeEntropy(hist [256]int, length int) float64 {\n\tvariance := float64(0)\n\tavg := float64(length) / 256\n\n\tfor _, v := range hist {\n\t\tΔ := float64(v) - avg\n\t\tvariance += Δ * Δ\n\t}\n\n\tstddev := math.Sqrt(float64(variance)) / float64(length)\n\texp := math.Sqrt(1 / float64(length))\n\n\tstddev -= exp\n\tif stddev < 0 {\n\t\tstddev = 0\n\t}\n\tstddev *= 1 + exp\n\n\treturn math.Pow(stddev, 0.4)\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 481,
+  "completionTokens": 471,
+  "agentEditS": 4.428
+}

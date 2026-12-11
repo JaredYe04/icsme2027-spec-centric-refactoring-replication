@@ -1,0 +1,71 @@
+{
+  "task": "s2-pydash-iterunique-588a15",
+  "repo": "dgilland/pydash",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->4, if 4->3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3953.0,
+    "checkS": 1.616,
+    "agentEditS": 2.254,
+    "totalS": 7.822
+  },
+  "tokens": {
+    "prompt": 1403,
+    "completion": 756,
+    "total": 2159
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "from pydash.arrays import iterunique\n\ndef test_iterunique_basic():\n    result = list(iterunique([1, 2, 1, 3, 2]))\n    assert result == [1, 2, 3]\n\ndef test_iterunique_empty_list():\n    result = list(iterunique([]))\n    assert result == []\n\ndef test_iterunique_all_duplicates():\n    result = list(iterunique([5, 5, 5]))\n    assert result == [5]\n\ndef test_iterunique_single_item():\n    result = list(iterunique([42]))\n    assert result == [42]\n\ndef test_iterunique_none_array():\n    result = list(iterunique(None))\n    assert result == []\n\ndef test_iterunique_unhashable_items():\n    result = list(iterunique([[1, 2], [1, 2], [3, 4]]))\n    assert result == [[1, 2], [3, 4]]\n\ndef test_iterunique_with_iteratee():\n    result = list(iterunique([{'id': 1}, {'id': 2}, {'id': 1}], iteratee=lambda x: x['id']))\n    assert result == [{'id': 1}, {'id': 2}]\n\ndef test_iterunique_with_comparator():\n    arr = [1.0, 1.1, 2.0, 2.1, 3.0]\n    result = list(iterunique(arr, comparator=lambda a, b: abs(a - b) < 0.5))\n    assert result == [1.0, 2.0, 3.0]\n\ndef test_iterunique_yield_order():\n    result = list(iterunique([3, 1, 2, 1, 3, 2]))\n    assert result == [3, 1, 2]\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      472,
+      457
+    ],
+    "synthTimeS": 3.953
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->4, if 4->3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const VARIABLE_WIDTH_SEGMENT_RE = /^\\*\\*|^:.*[?*+]$/;\n\nfunction splitSegments(base: string): string[] {\n  return (base.startsWith(\"/\") ? base.slice(1) : base).split(\"/\");\n}\n\nfunction evaluateSegment(segment: string, depth: number): number | undefined {\n  if (VARIABLE_WIDTH_SEGMENT_RE.test(segment)) {\n    return 0;\n  }\n  for (let i = 0; i < segment.length; i++) {\n    if (segment[i] === \"{\") {\n      depth++;\n    } else if (segment[i] === \"}\") {\n      depth--;\n    }\n  }\n  if (depth !== 0) {\n    return 0;\n  }\n  return undefined;\n}\n\nfunction patternSegmentCount(base: string): number {\n  const segments = splitSegments(base);\n  let depth = 0;\n  for (const segment of segments) {\n    const result = evaluateSegment(segment, depth);\n    if (result !== undefined) {\n      return result;\n    }\n  }\n  return segments.length;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 106,
+  "completionTokens": 270,
+  "agentEditS": 5.7528
+}

@@ -1,0 +1,3155 @@
+{
+  "llmCallsUsed": 0,
+  "deterministicZeroLlm": true,
+  "elapsedSeconds": 210.67,
+  "overall": {
+    "totalPairs": 128,
+    "safePairs": 64,
+    "buggyPairs": 64,
+    "TP": 64,
+    "TN": 64,
+    "FP": 0,
+    "FN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "falsePositiveRatePct": 0.0,
+    "zeroFalsePositives": true
+  },
+  "byLanguage": {
+    "python": {
+      "totalPairs": 32,
+      "safePairs": 16,
+      "buggyPairs": 16,
+      "TP": 16,
+      "TN": 16,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRatePct": 0.0,
+      "zeroFalsePositives": true
+    },
+    "jsts": {
+      "totalPairs": 32,
+      "safePairs": 16,
+      "buggyPairs": 16,
+      "TP": 16,
+      "TN": 16,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRatePct": 0.0,
+      "zeroFalsePositives": true
+    },
+    "java": {
+      "totalPairs": 32,
+      "safePairs": 16,
+      "buggyPairs": 16,
+      "TP": 16,
+      "TN": 16,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRatePct": 0.0,
+      "zeroFalsePositives": true
+    },
+    "go": {
+      "totalPairs": 32,
+      "safePairs": 16,
+      "buggyPairs": 16,
+      "TP": 16,
+      "TN": 16,
+      "FP": 0,
+      "FN": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "falsePositiveRatePct": 0.0,
+      "zeroFalsePositives": true
+    }
+  },
+  "pairs": [
+    {
+      "id": "py_safe_01",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pypa/packaging",
+      "entry": "select_platform",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 5,
+      "afterDecisions": 0,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_02",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pallets/werkzeug",
+      "entry": "classify_cache",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_03",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pallets/click",
+      "entry": "infer_param_kind",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 3,
+      "afterDecisions": 0,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 67,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_04",
+      "language": "python",
+      "group": "python",
+      "source_repo": "encode/httpx",
+      "entry": "default_port",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 38,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_05",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pallets/jinja",
+      "entry": "compile_op",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 6,
+      "afterDecisions": 6,
+      "beforeRuleCount": 7,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_06",
+      "language": "python",
+      "group": "python",
+      "source_repo": "Kludex/starlette",
+      "entry": "status_family",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 5,
+      "afterDecisions": 5,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 25,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_07",
+      "language": "python",
+      "group": "python",
+      "source_repo": "Textualize/rich",
+      "entry": "resolve_color_depth",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 39,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_08",
+      "language": "python",
+      "group": "python",
+      "source_repo": "mahmoud/boltons",
+      "entry": "ordinal_suffix",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 4,
+      "afterDecisions": 1,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 17,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_09",
+      "language": "python",
+      "group": "python",
+      "source_repo": "arrow-py/arrow",
+      "entry": "slavic_plural_slot",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 19,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_10",
+      "language": "python",
+      "group": "python",
+      "source_repo": "python-attrs/attrs",
+      "entry": "cmp_symbol",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 0,
+      "afterDecisions": 5,
+      "beforeRuleCount": 1,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_11",
+      "language": "python",
+      "group": "python",
+      "source_repo": "psf/requests",
+      "entry": "is_redirect_status",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 34,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_12",
+      "language": "python",
+      "group": "python",
+      "source_repo": "marshmallow-code/marshmallow",
+      "entry": "field_error_msg",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 0,
+      "afterDecisions": 3,
+      "beforeRuleCount": 1,
+      "synthesizedInputCount": 94,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_13",
+      "language": "python",
+      "group": "python",
+      "source_repo": "lepture/mistune",
+      "entry": "heading_level",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 23,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_14",
+      "language": "python",
+      "group": "python",
+      "source_repo": "andialbrecht/sqlparse",
+      "entry": "classify_sql_token",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 2,
+      "afterDecisions": 0,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_15",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pypa/packaging",
+      "entry": "normalize_epoch",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 20,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_safe_16",
+      "language": "python",
+      "group": "python",
+      "source_repo": "encode/httpcore",
+      "entry": "validate_port",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 15,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "py_bug_01",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pypa/packaging",
+      "entry": "normalize_epoch",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 20,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          0,
+          false
+        ],
+        "before": {
+          "ok": true,
+          "val": 0
+        },
+        "after": {
+          "ok": false,
+          "err": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "py_bug_02",
+      "language": "python",
+      "group": "python",
+      "source_repo": "encode/httpx",
+      "entry": "retry_tier",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          500
+        ],
+        "before": {
+          "ok": true,
+          "val": "retry_server"
+        },
+        "after": {
+          "ok": true,
+          "val": "no_retry"
+        }
+      }
+    },
+    {
+      "id": "py_bug_03",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pallets/werkzeug",
+      "entry": "classify_cache",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 96,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          "public",
+          0
+        ],
+        "before": {
+          "ok": true,
+          "val": "private"
+        },
+        "after": {
+          "ok": true,
+          "val": "shared"
+        }
+      }
+    },
+    {
+      "id": "py_bug_04",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pallets/click",
+      "entry": "format_flag",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 33,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 30,
+      "firstWitness": {
+        "input": [
+          "--no-",
+          false
+        ],
+        "before": {
+          "ok": true,
+          "val": "----no-"
+        },
+        "after": {
+          "ok": true,
+          "val": "--no---no-"
+        }
+      }
+    },
+    {
+      "id": "py_bug_05",
+      "language": "python",
+      "group": "python",
+      "source_repo": "Kludex/starlette",
+      "entry": "grade_latency",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 3,
+      "firstWitness": {
+        "input": [
+          1000
+        ],
+        "before": {
+          "ok": true,
+          "val": "critical"
+        },
+        "after": {
+          "ok": true,
+          "val": "slow"
+        }
+      }
+    },
+    {
+      "id": "py_bug_06",
+      "language": "python",
+      "group": "python",
+      "source_repo": "encode/httpx",
+      "entry": "scheme_security",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 53,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 10,
+      "firstWitness": {
+        "input": [
+          "https"
+        ],
+        "before": {
+          "ok": true,
+          "val": "tls"
+        },
+        "after": {
+          "ok": true,
+          "val": "plain"
+        }
+      }
+    },
+    {
+      "id": "py_bug_07",
+      "language": "python",
+      "group": "python",
+      "source_repo": "python-attrs/attrs",
+      "entry": "type_tag",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 29,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          false
+        ],
+        "before": {
+          "ok": true,
+          "val": "bool"
+        },
+        "after": {
+          "ok": true,
+          "val": "int"
+        }
+      }
+    },
+    {
+      "id": "py_bug_08",
+      "language": "python",
+      "group": "python",
+      "source_repo": "Textualize/rich",
+      "entry": "log_severity",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 52,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 15,
+      "firstWitness": {
+        "input": [
+          "fatal_err"
+        ],
+        "before": {
+          "ok": true,
+          "val": "fatal"
+        },
+        "after": {
+          "ok": true,
+          "val": "error"
+        }
+      }
+    },
+    {
+      "id": "py_bug_09",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pallets/jinja",
+      "entry": "compile_op",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 0,
+      "afterDecisions": 0,
+      "beforeRuleCount": 1,
+      "synthesizedInputCount": 96,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 92,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "unmatched"
+        },
+        "after": {
+          "ok": true,
+          "val": "unknown"
+        }
+      }
+    },
+    {
+      "id": "py_bug_10",
+      "language": "python",
+      "group": "python",
+      "source_repo": "pypa/packaging",
+      "entry": "select_platform",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 55,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 53,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "_generic_platforms"
+        },
+        "after": {
+          "ok": true,
+          "val": "_linux_platforms"
+        }
+      }
+    },
+    {
+      "id": "py_bug_11",
+      "language": "python",
+      "group": "python",
+      "source_repo": "encode/httpx",
+      "entry": "validate_port",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 15,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 5,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": false,
+          "err": "ValueError"
+        },
+        "after": {
+          "ok": true,
+          "val": 0
+        }
+      }
+    },
+    {
+      "id": "py_bug_12",
+      "language": "python",
+      "group": "python",
+      "source_repo": "Kludex/starlette",
+      "entry": "require_header",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 18,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          null
+        ],
+        "before": {
+          "ok": false,
+          "err": "TypeError"
+        },
+        "after": {
+          "ok": true,
+          "val": "empty"
+        }
+      }
+    },
+    {
+      "id": "py_bug_13",
+      "language": "python",
+      "group": "python",
+      "source_repo": "python-attrs/attrs",
+      "entry": "cmp_symbol",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 4,
+      "afterDecisions": 3,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 96,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          "le"
+        ],
+        "before": {
+          "ok": true,
+          "val": "<="
+        },
+        "after": {
+          "ok": true,
+          "val": "unmatched"
+        }
+      }
+    },
+    {
+      "id": "py_bug_14",
+      "language": "python",
+      "group": "python",
+      "source_repo": "mahmoud/boltons",
+      "entry": "ordinal_suffix",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 4,
+      "afterDecisions": 3,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 17,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          3
+        ],
+        "before": {
+          "ok": true,
+          "val": "rd"
+        },
+        "after": {
+          "ok": true,
+          "val": "th"
+        }
+      }
+    },
+    {
+      "id": "py_bug_15",
+      "language": "python",
+      "group": "python",
+      "source_repo": "Textualize/rich",
+      "entry": "clamp_byte",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 3,
+      "firstWitness": {
+        "input": [
+          256
+        ],
+        "before": {
+          "ok": true,
+          "val": 255
+        },
+        "after": {
+          "ok": true,
+          "val": 254
+        }
+      }
+    },
+    {
+      "id": "py_bug_16",
+      "language": "python",
+      "group": "python",
+      "source_repo": "andialbrecht/sqlparse",
+      "entry": "parse_mode",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 36,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": false,
+          "err": "ValueError"
+        },
+        "after": {
+          "ok": true,
+          "val": "RELAXED"
+        }
+      }
+    },
+    {
+      "id": "js_safe_01",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "axios/axios",
+      "entry": "encodeSpecial",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 5,
+      "afterDecisions": 5,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_02",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "ljharb/qs",
+      "entry": "arrayFormatPrefix",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 4,
+      "afterDecisions": 3,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 68,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_03",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "expressjs/express",
+      "entry": "isCacheableStatus",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 75,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_04",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "fastify/fastify",
+      "entry": "contentKind",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 90,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_05",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "eslint/eslint",
+      "entry": "normalizeSeverity",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 27,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_06",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "lodash/lodash",
+      "entry": "fpAlias",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 93,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_07",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "axios/axios",
+      "entry": "shouldRetryStatus",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 34,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_safe_08",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "ljharb/qs",
+      "entry": "decodeFlag",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 3,
+      "afterDecisions": 1,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_01",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "classifyKind",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 5,
+      "afterDecisions": 5,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 91,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_02",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "localeErrorLabel",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_03",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "sanitizeStatusCode",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 52,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_04",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "methodHasBody",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 38,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_05",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "compileMatcher",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 3,
+      "afterDecisions": 0,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 90,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_06",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "sinclairzx81/typebox",
+      "entry": "clampInteger",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 45,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_07",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "cacheTier",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 15,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "ts_safe_08",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "validateUsername",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 12,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "js_bug_01",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "expressjs/express",
+      "entry": "isSuccessStatus",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          300
+        ],
+        "before": {
+          "ok": true,
+          "val": false
+        },
+        "after": {
+          "ok": true,
+          "val": true
+        }
+      }
+    },
+    {
+      "id": "js_bug_02",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "axios/axios",
+      "entry": "timeoutBucket",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          5000
+        ],
+        "before": {
+          "ok": true,
+          "val": "slow"
+        },
+        "after": {
+          "ok": true,
+          "val": "normal"
+        }
+      }
+    },
+    {
+      "id": "js_bug_03",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "ljharb/qs",
+      "entry": "decodeFlag",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 77,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          "",
+          false
+        ],
+        "before": {
+          "ok": true,
+          "val": "raw"
+        },
+        "after": {
+          "ok": true,
+          "val": "null"
+        }
+      }
+    },
+    {
+      "id": "js_bug_04",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "eslint/eslint",
+      "entry": "strictOneCheck",
+      "label": "buggy",
+      "edit_kind": "coercion_bug",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 28,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          true
+        ],
+        "before": {
+          "ok": true,
+          "val": "other"
+        },
+        "after": {
+          "ok": true,
+          "val": "number_one"
+        }
+      }
+    },
+    {
+      "id": "js_bug_05",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "expressjs/express",
+      "entry": "routeGroup",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 53,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 10,
+      "firstWitness": {
+        "input": [
+          "/api/v2"
+        ],
+        "before": {
+          "ok": true,
+          "val": "v2"
+        },
+        "after": {
+          "ok": true,
+          "val": "v1"
+        }
+      }
+    },
+    {
+      "id": "js_bug_06",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "fastify/fastify",
+      "entry": "rateCategory",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 12,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          101
+        ],
+        "before": {
+          "ok": true,
+          "val": "burst"
+        },
+        "after": {
+          "ok": true,
+          "val": "steady"
+        }
+      }
+    },
+    {
+      "id": "js_bug_07",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "lodash/lodash",
+      "entry": "fpAlias",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 55,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 53,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "unmatched"
+        },
+        "after": {
+          "ok": true,
+          "val": "identity"
+        }
+      }
+    },
+    {
+      "id": "js_bug_08",
+      "language": "javascript",
+      "group": "jsts",
+      "source_repo": "axios/axios",
+      "entry": "assertTimeout",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          -1
+        ],
+        "before": {
+          "ok": false,
+          "err": "Error"
+        },
+        "after": {
+          "ok": true,
+          "val": -1
+        }
+      }
+    },
+    {
+      "id": "ts_bug_01",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "checkLength",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 10,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          "aaaaaaaaaa"
+        ],
+        "before": {
+          "ok": true,
+          "val": true
+        },
+        "after": {
+          "ok": true,
+          "val": false
+        }
+      }
+    },
+    {
+      "id": "ts_bug_02",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "isSafeMethod",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 26,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 24,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": false
+        },
+        "after": {
+          "ok": true,
+          "val": true
+        }
+      }
+    },
+    {
+      "id": "ts_bug_03",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "classifyErrorMsg",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 37,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 11,
+      "firstWitness": {
+        "input": [
+          "fatal_error"
+        ],
+        "before": {
+          "ok": true,
+          "val": "fatal"
+        },
+        "after": {
+          "ok": true,
+          "val": "error"
+        }
+      }
+    },
+    {
+      "id": "ts_bug_04",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "sinclairzx81/typebox",
+      "entry": "priorityBand",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 13,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 7,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": true,
+          "val": "high"
+        },
+        "after": {
+          "ok": true,
+          "val": "medium"
+        }
+      }
+    },
+    {
+      "id": "ts_bug_05",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "localeErrorLabel",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 55,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 53,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "unmatched"
+        },
+        "after": {
+          "ok": true,
+          "val": "unknown"
+        }
+      }
+    },
+    {
+      "id": "ts_bug_06",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "sanitizeStatusCode",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 13,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 9,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": false,
+          "err": "RangeError"
+        },
+        "after": {
+          "ok": true,
+          "val": 500
+        }
+      }
+    },
+    {
+      "id": "ts_bug_07",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "colinhacks/zod",
+      "entry": "classifyKind",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 54,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          "bigint"
+        ],
+        "before": {
+          "ok": true,
+          "val": "bigint"
+        },
+        "after": {
+          "ok": true,
+          "val": "unmatched"
+        }
+      }
+    },
+    {
+      "id": "ts_bug_08",
+      "language": "typescript",
+      "group": "jsts",
+      "source_repo": "unjs/h3",
+      "entry": "isServerFault",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          500
+        ],
+        "before": {
+          "ok": true,
+          "val": true
+        },
+        "after": {
+          "ok": true,
+          "val": false
+        }
+      }
+    },
+    {
+      "id": "java_safe_01",
+      "language": "java",
+      "group": "java",
+      "source_repo": "google/gson",
+      "entry": "escapeChar",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 5,
+      "afterDecisions": 5,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_02",
+      "language": "java",
+      "group": "java",
+      "source_repo": "jhy/jsoup",
+      "entry": "combinatorAction",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 89,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_03",
+      "language": "java",
+      "group": "java",
+      "source_repo": "FasterXML/jackson-core",
+      "entry": "startTokenMethod",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 5,
+      "afterDecisions": 0,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_04",
+      "language": "java",
+      "group": "java",
+      "source_repo": "brettwooldridge/HikariCP",
+      "entry": "timeUnitMethod",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 5,
+      "afterDecisions": 5,
+      "beforeRuleCount": 6,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_05",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "isAsciiPrintable",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 14,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_06",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "toBooleanInt",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 2,
+      "afterDecisions": 6,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 69,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_07",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "hexDigitToInt",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 31,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_08",
+      "language": "java",
+      "group": "java",
+      "source_repo": "brettwooldridge/HikariCP",
+      "entry": "proxyClassName",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_09",
+      "language": "java",
+      "group": "java",
+      "source_repo": "component-labs/java-wire",
+      "entry": "decide",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 71,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_10",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-io",
+      "entry": "byteUnitLabel",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 14,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_11",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "clampPort",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 2,
+      "afterDecisions": 0,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 11,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_12",
+      "language": "java",
+      "group": "java",
+      "source_repo": "google/gson",
+      "entry": "numberBucket",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 10,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_13",
+      "language": "java",
+      "group": "java",
+      "source_repo": "jhy/jsoup",
+      "entry": "isInlineTag",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 38,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_14",
+      "language": "java",
+      "group": "java",
+      "source_repo": "FasterXML/jackson-core",
+      "entry": "classifyMime",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 71,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_15",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "trimStatus",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 39,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_safe_16",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-codec",
+      "entry": "radixName",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 16,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "java_bug_01",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "isAscii",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          128
+        ],
+        "before": {
+          "ok": true,
+          "val": "false"
+        },
+        "after": {
+          "ok": true,
+          "val": "true"
+        }
+      }
+    },
+    {
+      "id": "java_bug_02",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-io",
+      "entry": "isKilobyte",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          1024
+        ],
+        "before": {
+          "ok": true,
+          "val": "true"
+        },
+        "after": {
+          "ok": true,
+          "val": "false"
+        }
+      }
+    },
+    {
+      "id": "java_bug_03",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "toBooleanInt",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 15,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 15,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "-1"
+        },
+        "after": {
+          "ok": true,
+          "val": "1"
+        }
+      }
+    },
+    {
+      "id": "java_bug_04",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "blankCheck",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 17,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 17,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "empty"
+        },
+        "after": {
+          "ok": true,
+          "val": "nonempty"
+        }
+      }
+    },
+    {
+      "id": "java_bug_05",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "scoreTier",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 4,
+      "firstWitness": {
+        "input": [
+          90
+        ],
+        "before": {
+          "ok": true,
+          "val": "A"
+        },
+        "after": {
+          "ok": true,
+          "val": "B"
+        }
+      }
+    },
+    {
+      "id": "java_bug_06",
+      "language": "java",
+      "group": "java",
+      "source_repo": "jhy/jsoup",
+      "entry": "protocolKind",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 53,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 11,
+      "firstWitness": {
+        "input": [
+          "https"
+        ],
+        "before": {
+          "ok": true,
+          "val": "secure"
+        },
+        "after": {
+          "ok": true,
+          "val": "insecure"
+        }
+      }
+    },
+    {
+      "id": "java_bug_07",
+      "language": "java",
+      "group": "java",
+      "source_repo": "brettwooldridge/HikariCP",
+      "entry": "logTag",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 38,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 11,
+      "firstWitness": {
+        "input": [
+          "warn_fatal"
+        ],
+        "before": {
+          "ok": true,
+          "val": "fatal"
+        },
+        "after": {
+          "ok": true,
+          "val": "warn"
+        }
+      }
+    },
+    {
+      "id": "java_bug_08",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-io",
+      "entry": "latencyBand",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 13,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 6,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": true,
+          "val": "fast"
+        },
+        "after": {
+          "ok": true,
+          "val": "ok"
+        }
+      }
+    },
+    {
+      "id": "java_bug_09",
+      "language": "java",
+      "group": "java",
+      "source_repo": "google/gson",
+      "entry": "escapeChar",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 51,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 49,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "unmatched"
+        },
+        "after": {
+          "ok": true,
+          "val": " "
+        }
+      }
+    },
+    {
+      "id": "java_bug_10",
+      "language": "java",
+      "group": "java",
+      "source_repo": "brettwooldridge/HikariCP",
+      "entry": "timeUnitMethod",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 55,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 53,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "empty"
+        },
+        "after": {
+          "ok": true,
+          "val": "ofMillis"
+        }
+      }
+    },
+    {
+      "id": "java_bug_11",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-io",
+      "entry": "byteUnitLabel",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          -1
+        ],
+        "before": {
+          "ok": false,
+          "err": "IllegalArgumentException"
+        },
+        "after": {
+          "ok": true,
+          "val": "B"
+        }
+      }
+    },
+    {
+      "id": "java_bug_12",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "requireNonEmpty",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 12,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": false,
+          "err": "IllegalArgumentException"
+        },
+        "after": {
+          "ok": true,
+          "val": ""
+        }
+      }
+    },
+    {
+      "id": "java_bug_13",
+      "language": "java",
+      "group": "java",
+      "source_repo": "component-labs/java-wire",
+      "entry": "decide",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 3,
+      "afterDecisions": 1,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 53,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          "held"
+        ],
+        "before": {
+          "ok": true,
+          "val": "block"
+        },
+        "after": {
+          "ok": true,
+          "val": "allow"
+        }
+      }
+    },
+    {
+      "id": "java_bug_14",
+      "language": "java",
+      "group": "java",
+      "source_repo": "FasterXML/jackson-core",
+      "entry": "startTokenMethod",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 90,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          "["
+        ],
+        "before": {
+          "ok": true,
+          "val": "_startArrayScope"
+        },
+        "after": {
+          "ok": true,
+          "val": "_startUnexpectedValue"
+        }
+      }
+    },
+    {
+      "id": "java_bug_15",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-lang",
+      "entry": "isLowerAlpha",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          122
+        ],
+        "before": {
+          "ok": true,
+          "val": "true"
+        },
+        "after": {
+          "ok": true,
+          "val": "false"
+        }
+      }
+    },
+    {
+      "id": "java_bug_16",
+      "language": "java",
+      "group": "java",
+      "source_repo": "apache/commons-codec",
+      "entry": "radixName",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 11,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": false,
+          "err": "IllegalArgumentException"
+        },
+        "after": {
+          "ok": true,
+          "val": "dec"
+        }
+      }
+    },
+    {
+      "id": "go_safe_01",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/viper",
+      "entry": "ResolveCaster",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_02",
+      "language": "go",
+      "group": "go",
+      "source_repo": "pelletier/go-toml",
+      "entry": "SelectIntParser",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 93,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_03",
+      "language": "go",
+      "group": "go",
+      "source_repo": "alecthomas/chroma",
+      "entry": "AnsiColorHex",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 1,
+      "afterDecisions": 4,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_04",
+      "language": "go",
+      "group": "go",
+      "source_repo": "rs/zerolog",
+      "entry": "LevelCode",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 38,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_05",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/cast",
+      "entry": "ParseBoolStr",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 96,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_06",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gin-gonic/gin",
+      "entry": "StatusColor",
+      "label": "safe",
+      "edit_kind": "guard_flattening",
+      "beforeDecisions": 4,
+      "afterDecisions": 4,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 21,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_07",
+      "language": "go",
+      "group": "go",
+      "source_repo": "go-chi/chi",
+      "entry": "IsReadMethod",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 26,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_08",
+      "language": "go",
+      "group": "go",
+      "source_repo": "prometheus/client_golang",
+      "entry": "NormalizeUnit",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 3,
+      "afterDecisions": 1,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 89,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_09",
+      "language": "go",
+      "group": "go",
+      "source_repo": "component-labs/go-wire",
+      "entry": "Decide",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 4,
+      "afterDecisions": 1,
+      "beforeRuleCount": 5,
+      "synthesizedInputCount": 71,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_10",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gofiber/fiber",
+      "entry": "ClassifyPayload",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 3,
+      "afterDecisions": 1,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 11,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_11",
+      "language": "go",
+      "group": "go",
+      "source_repo": "sirupsen/logrus",
+      "entry": "ThresholdRank",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 2,
+      "afterDecisions": 0,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 10,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_12",
+      "language": "go",
+      "group": "go",
+      "source_repo": "google/uuid",
+      "entry": "VariantName",
+      "label": "safe",
+      "edit_kind": "branch_reordering",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 9,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_13",
+      "language": "go",
+      "group": "go",
+      "source_repo": "pelletier/go-toml",
+      "entry": "DecodeEscape",
+      "label": "safe",
+      "edit_kind": "dispatch_table",
+      "beforeDecisions": 3,
+      "afterDecisions": 3,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 87,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_14",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/pflag",
+      "entry": "FlagKind",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 68,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_15",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gorilla/websocket",
+      "entry": "IsValidCloseCode",
+      "label": "safe",
+      "edit_kind": "demorgan_rewrite",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 19,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_safe_16",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/cast",
+      "entry": "ClampRetry",
+      "label": "safe",
+      "edit_kind": "helper_extraction",
+      "beforeDecisions": 2,
+      "afterDecisions": 0,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 10,
+      "predicted": "equivalent",
+      "actual_buggy": false,
+      "predicted_buggy": false,
+      "mismatchCount": 0,
+      "firstWitness": null
+    },
+    {
+      "id": "go_bug_01",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gin-gonic/gin",
+      "entry": "IsSuccess",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 14,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          300
+        ],
+        "before": {
+          "ok": true,
+          "val": false
+        },
+        "after": {
+          "ok": true,
+          "val": true
+        }
+      }
+    },
+    {
+      "id": "go_bug_02",
+      "language": "go",
+      "group": "go",
+      "source_repo": "sirupsen/logrus",
+      "entry": "IsVerbose",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          4
+        ],
+        "before": {
+          "ok": true,
+          "val": true
+        },
+        "after": {
+          "ok": true,
+          "val": false
+        }
+      }
+    },
+    {
+      "id": "go_bug_03",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gorilla/websocket",
+      "entry": "IsReservedCode",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 12,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 12,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": true,
+          "val": false
+        },
+        "after": {
+          "ok": true,
+          "val": true
+        }
+      }
+    },
+    {
+      "id": "go_bug_04",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/cast",
+      "entry": "PositiveEven",
+      "label": "buggy",
+      "edit_kind": "negated_guard",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 9,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 9,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": true,
+          "val": false
+        },
+        "after": {
+          "ok": true,
+          "val": true
+        }
+      }
+    },
+    {
+      "id": "go_bug_05",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gofiber/fiber",
+      "entry": "DelayBucket",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 13,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 3,
+      "firstWitness": {
+        "input": [
+          1000
+        ],
+        "before": {
+          "ok": true,
+          "val": "timeout"
+        },
+        "after": {
+          "ok": true,
+          "val": "slow"
+        }
+      }
+    },
+    {
+      "id": "go_bug_06",
+      "language": "go",
+      "group": "go",
+      "source_repo": "go-chi/chi",
+      "entry": "RouteScope",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 71,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 11,
+      "firstWitness": {
+        "input": [
+          "/api/admin"
+        ],
+        "before": {
+          "ok": true,
+          "val": "admin"
+        },
+        "after": {
+          "ok": true,
+          "val": "api"
+        }
+      }
+    },
+    {
+      "id": "go_bug_07",
+      "language": "go",
+      "group": "go",
+      "source_repo": "rs/zerolog",
+      "entry": "ClassifyMsg",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 71,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 17,
+      "firstWitness": {
+        "input": [
+          "err_timeout"
+        ],
+        "before": {
+          "ok": true,
+          "val": "timeout"
+        },
+        "after": {
+          "ok": true,
+          "val": "error"
+        }
+      }
+    },
+    {
+      "id": "go_bug_08",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/cast",
+      "entry": "RateTier",
+      "label": "buggy",
+      "edit_kind": "swapped_rule_order",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 3,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": true,
+          "val": "none"
+        },
+        "after": {
+          "ok": true,
+          "val": "low"
+        }
+      }
+    },
+    {
+      "id": "go_bug_09",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/viper",
+      "entry": "ResolveCaster",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 41,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 39,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "ValueString"
+        },
+        "after": {
+          "ok": true,
+          "val": ""
+        }
+      }
+    },
+    {
+      "id": "go_bug_10",
+      "language": "go",
+      "group": "go",
+      "source_repo": "pelletier/go-toml",
+      "entry": "SelectIntParser",
+      "label": "buggy",
+      "edit_kind": "wrong_default",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 56,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 54,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": true,
+          "val": "parseIntDec"
+        },
+        "after": {
+          "ok": true,
+          "val": "parseIntHex"
+        }
+      }
+    },
+    {
+      "id": "go_bug_11",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gin-gonic/gin",
+      "entry": "MustPort",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 1,
+      "afterDecisions": 1,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 5,
+      "firstWitness": {
+        "input": [
+          0
+        ],
+        "before": {
+          "ok": false,
+          "err": "panic"
+        },
+        "after": {
+          "ok": true,
+          "val": 80
+        }
+      }
+    },
+    {
+      "id": "go_bug_12",
+      "language": "go",
+      "group": "go",
+      "source_repo": "spf13/viper",
+      "entry": "MustKey",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 1,
+      "afterDecisions": 0,
+      "beforeRuleCount": 2,
+      "synthesizedInputCount": 11,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          ""
+        ],
+        "before": {
+          "ok": false,
+          "err": "panic"
+        },
+        "after": {
+          "ok": true,
+          "val": ""
+        }
+      }
+    },
+    {
+      "id": "go_bug_13",
+      "language": "go",
+      "group": "go",
+      "source_repo": "component-labs/go-wire",
+      "entry": "Decide",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 3,
+      "afterDecisions": 1,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 53,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          "held"
+        ],
+        "before": {
+          "ok": true,
+          "val": "block"
+        },
+        "after": {
+          "ok": true,
+          "val": "allow"
+        }
+      }
+    },
+    {
+      "id": "go_bug_14",
+      "language": "go",
+      "group": "go",
+      "source_repo": "alecthomas/chroma",
+      "entry": "AnsiColorHex",
+      "label": "buggy",
+      "edit_kind": "dropped_branch",
+      "beforeDecisions": 3,
+      "afterDecisions": 2,
+      "beforeRuleCount": 4,
+      "synthesizedInputCount": 89,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 1,
+      "firstWitness": {
+        "input": [
+          "#ansidarkred"
+        ],
+        "before": {
+          "ok": true,
+          "val": "7f0000"
+        },
+        "after": {
+          "ok": true,
+          "val": "unmatched"
+        }
+      }
+    },
+    {
+      "id": "go_bug_15",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gofiber/fiber",
+      "entry": "ClampLimit",
+      "label": "buggy",
+      "edit_kind": "off_by_one",
+      "beforeDecisions": 2,
+      "afterDecisions": 2,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 10,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 3,
+      "firstWitness": {
+        "input": [
+          101
+        ],
+        "before": {
+          "ok": true,
+          "val": 100
+        },
+        "after": {
+          "ok": true,
+          "val": 99
+        }
+      }
+    },
+    {
+      "id": "go_bug_16",
+      "language": "go",
+      "group": "go",
+      "source_repo": "gofiber/fiber",
+      "entry": "CheckPositiveLimit",
+      "label": "buggy",
+      "edit_kind": "missing_exception",
+      "beforeDecisions": 2,
+      "afterDecisions": 1,
+      "beforeRuleCount": 3,
+      "synthesizedInputCount": 8,
+      "predicted": "mismatch",
+      "actual_buggy": true,
+      "predicted_buggy": true,
+      "mismatchCount": 2,
+      "firstWitness": {
+        "input": [
+          -1
+        ],
+        "before": {
+          "ok": false,
+          "err": "panic"
+        },
+        "after": {
+          "ok": true,
+          "val": -1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "task": "s2-boltons-namedtuple-b44646",
+  "repo": "mahmoud/boltons",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 80.77,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_apply_rename', '_validate_field_names'] extracted cleanly; entry decisionNodes 17->7, combined=17.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13531.0,
+    "checkS": 3.42,
+    "agentEditS": 69.937,
+    "totalS": 86.889
+  },
+  "tokens": {
+    "prompt": 9059,
+    "completion": 4399,
+    "total": 13458
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.namedutils import namedtuple\n\ndef test_basic_creation_and_access():\n    Point = namedtuple('Point', ['x', 'y'])\n    p = Point(1, 2)\n    assert p.x == 1\n    assert p.y == 2\n    assert p[0] == 1\n    assert tuple(p) == (1, 2)\n    assert Point.__name__ == 'Point'\n\ndef test_string_field_names_split():\n    Point = namedtuple('Point', 'x, y')\n    p = Point(3, 4)\n    assert p.x == 3\n    assert p.y == 4\n\ndef test_keyword_arguments():\n    Point = namedtuple('Point', ['x', 'y'])\n    p = Point(x=5, y=6)\n    assert (p.x, p.y) == (5, 6)\n\ndef test_asdict_and_replace():\n    Point = namedtuple('Point', ['x', 'y'])\n    p = Point(1, 2)\n    assert p._asdict() == {'x': 1, 'y': 2}\n    q = p._replace(x=10)\n    assert q == (10, 2)\n    assert q is not p\n\ndef test_rename_invalid_names():\n    T = namedtuple('T', ['a', 'class', '1b', '_c'], rename=True)\n    assert T._fields == ('a', '_1', '_2', '_3')\n    t = T(1, 2, 3, 4)\n    assert t.a == 1\n\ndef test_empty_field_name_raises():\n    with pytest.raises(ValueError):\n        namedtuple('T', [''])\n\ndef test_keyword_field_name_raises():\n    with pytest.raises(ValueError):\n        namedtuple('T', ['class'])\n\ndef test_duplicate_field_name_raises():\n    with pytest.raises(ValueError):\n        namedtuple('T', ['a', 'a'])\n\ndef test_leading_underscore_field_raises():\n    with pytest.raises(ValueError):\n        namedtuple('T', ['_a'])\n\ndef test_leading_digit_field_name_raises():\n    with pytest.raises(ValueError):\n        namedtuple('T', ['1a'])\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      1233,
+      503
+    ],
+    "synthTimeS": 13.531
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Caller 'namedtuple' is unchanged.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Decision logic dropped excessively across caller + helpers (before=17, after_combined=12; need >= 14).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_apply_rename', '_validate_field_names'] extracted cleanly; entry decisionNodes 17->7, combined=17.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

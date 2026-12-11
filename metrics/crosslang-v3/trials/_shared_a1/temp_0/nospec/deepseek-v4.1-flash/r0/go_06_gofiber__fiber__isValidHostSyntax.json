@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nconst maxLabelLength = 63\n\nfunc isValidHostSyntax(host string) bool {\n\tif host == \"\" {\n\t\treturn false\n\t}\n\n\tlabelLen := 0\n\tfor i := 0; i < len(host); i++ {\n\t\tch := host[i]\n\n\t\tswitch {\n\t\tcase ch == '.':\n\t\t\tif labelLen == 0 || host[i-1] == '-' {\n\t\t\t\treturn false\n\t\t\t}\n\t\t\tlabelLen = 0\n\t\t\tcontinue\n\t\tcase labelLen == 0 && ch == '-':\n\t\t\treturn false\n\t\tcase (ch < 'a' || ch > 'z') && (ch < '0' || ch > '9') && ch != '-':\n\t\t\treturn false\n\t\t}\n\n\t\tlabelLen++\n\t\tif labelLen > maxLabelLength {\n\t\t\treturn false\n\t\t}\n\t}\n\n\treturn labelLen != 0 && host[len(host)-1] != '-'\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 208,
+  "completionTokens": 262,
+  "agentEditS": 3.8687
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n)\n\nfunc hasDotOrEmptySegment(p string) bool {\n\tif strings.HasPrefix(p, \"//\") {\n\t\treturn true\n\t}\n\n\tp = strings.TrimPrefix(p, \"/\")\n\tp = strings.TrimSuffix(p, \"/\")\n\n\tif p == \"\" {\n\t\treturn false\n\t}\n\n\tfor segment := range strings.SplitSeq(p, \"/\") {\n\t\tif segment == \"\" || segment == \".\" || segment == \"..\" {\n\t\t\treturn true\n\t\t}\n\n\t\tif !strings.Contains(segment, `\\`) {\n\t\t\tcontinue\n\t\t}\n\n\t\tfor part := range strings.SplitSeq(segment, `\\`) {\n\t\t\tif part == \".\" || part == \"..\" {\n\t\t\t\treturn true\n\t\t\t}\n\t\t}\n\t}\n\n\treturn false\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 311,
+  "completionTokens": 226,
+  "agentEditS": 2.0471
+}

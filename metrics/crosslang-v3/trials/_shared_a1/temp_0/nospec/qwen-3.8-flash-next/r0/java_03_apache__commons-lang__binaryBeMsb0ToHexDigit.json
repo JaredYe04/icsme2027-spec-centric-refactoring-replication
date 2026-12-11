@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "public class Solution {\n    private static final char[] HEX_DIGITS = \"0123456789abcdef\".toCharArray();\n\n    public static char binaryBeMsb0ToHexDigit(final boolean[] src, final int srcPos) {\n        if (Integer.compareUnsigned(srcPos, src.length) >= 0) {\n            if (src.length == 0) {\n                throw new IllegalArgumentException(\"Cannot convert an empty array.\");\n            }\n            throw new IndexOutOfBoundsException(srcPos + \" is not within array length \" + src.length);\n        }\n        final int pos = src.length - 1 - srcPos;\n        int hexValue = src[pos] ? 1 : 0;\n        if (pos >= 1 && src[pos - 1]) {\n            hexValue |= 2;\n        }\n        if (pos >= 2 && src[pos - 2]) {\n            hexValue |= 4;\n        }\n        if (pos >= 3 && src[pos - 3]) {\n            hexValue |= 8;\n        }\n        return HEX_DIGITS[hexValue];\n    }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 570,
+  "completionTokens": 261,
+  "agentEditS": 2.9256
+}

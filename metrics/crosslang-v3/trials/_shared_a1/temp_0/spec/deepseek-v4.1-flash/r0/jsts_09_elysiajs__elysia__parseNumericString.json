@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const parseNumericString = (message: string | number): number | null => {\n\tif (typeof message === 'number') return message\n\n\tconst trimmedLength = message.trim().length\n\n\tswitch (message.length) {\n\t\tcase 16: {\n\t\t\tif (trimmedLength === 0) return null\n\n\t\t\tconst number = Number(message)\n\t\t\tif (Number.isNaN(number) || number.toString() !== message) return null\n\n\t\t\treturn number\n\t\t}\n\t\tdefault: {\n\t\t\tif (message.length < 16) {\n\t\t\t\tif (trimmedLength === 0) return null\n\n\t\t\t\tconst length = Number(message)\n\t\t\t\tif (Number.isNaN(length)) return null\n\n\t\t\t\treturn length\n\t\t\t}\n\n\t\t\treturn null\n\t\t}\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 219,
+  "completionTokens": 211,
+  "agentEditS": 1.8535
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function trimSPorHTAB(str) {\n  const isSPorHTAB = (code) => code === 0x09 || code === 0x20;\n\n  let start = 0;\n  let end = str.length;\n\n  while (start < end) {\n    if (!isSPorHTAB(str.charCodeAt(start))) {\n      break;\n    }\n\n    start += 1;\n  }\n\n  while (end > start) {\n    if (!isSPorHTAB(str.charCodeAt(end - 1))) {\n      break;\n    }\n\n    end -= 1;\n  }\n\n  return start === 0 && end === str.length ? str : str.slice(start, end);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 372,
+  "completionTokens": 175,
+  "agentEditS": 8.6988
+}

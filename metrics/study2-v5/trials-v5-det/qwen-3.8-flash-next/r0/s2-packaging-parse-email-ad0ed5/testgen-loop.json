@@ -1,0 +1,81 @@
+{
+  "task": "s2-packaging-parse-email-ad0ed5",
+  "repo": "pypa/packaging",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->2, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4813.0,
+    "checkS": 13.278,
+    "agentEditS": 12.709,
+    "totalS": 30.8
+  },
+  "tokens": {
+    "prompt": 6667,
+    "completion": 2840,
+    "total": 9507
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom packaging.metadata import parse_email\n\ndef test_parse_email_empty_input():\n    raw, unparsed = parse_email('')\n    assert raw == {}\n    assert unparsed == {}\n\ndef test_parse_email_unrecognized_field_goes_to_unparsed():\n    data = 'Metadata-Version: 2.1\\nX-Custom-Field: custom-value\\n'\n    raw, unparsed = parse_email(data)\n    assert 'x-custom-field' in unparsed\n    assert unparsed['x-custom-field'] == ['custom-value']\n\ndef test_parse_email_duplicate_single_value_field_goes_to_unparsed():\n    data = 'Metadata-Version: 2.1\\nName: first\\nName: second\\n'\n    raw, unparsed = parse_email(data)\n    assert 'name' in unparsed\n    assert unparsed['name'] == ['first', 'second']\n\ndef test_parse_email_keywords_field():\n    data = 'Metadata-Version: 2.1\\nKeywords: web,framework,wsgi\\n'\n    raw, unparsed = parse_email(data)\n    assert raw['keywords'] == ['web', 'framework', 'wsgi']\n\ndef test_parse_email_project_urls_valid():\n    data = 'Metadata-Version: 2.1\\nProject-URL: Homepage, https://example.com\\nProject-URL: Docs, https://docs.example.com\\n'\n    raw, unparsed = parse_email(data)\n    assert raw['project_urls'] == {'Homepage': 'https://example.com', 'Docs': 'https://docs.example.com'}\n\ndef test_parse_email_description_from_body():\n    data = 'Metadata-Version: 2.1\\nName: pkg\\n\\nThis is the long description.\\n'\n    raw, unparsed = parse_email(data)\n    assert raw['name'] == 'pkg'\n    assert 'This is the long description' in raw['description']\n",
+    "generatedCount": 10,
+    "keptCount": 6,
+    "tokens": [
+      2257,
+      733
+    ],
+    "synthTimeS": 4.813
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->3, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->2, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

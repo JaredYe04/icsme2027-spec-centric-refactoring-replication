@@ -1,0 +1,71 @@
+{
+  "task": "s2-pyjwt-pyjwt--validate-claims-d0c747",
+  "repo": "jpadilla/pyjwt",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_apply_time_validations'] extracted cleanly; entry decisionNodes 9->6, combined=9.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9750.0,
+    "checkS": 2.401,
+    "agentEditS": 1.6,
+    "totalS": 13.751
+  },
+  "tokens": {
+    "prompt": 2757,
+    "completion": 1230,
+    "total": 3987
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom datetime import datetime, timedelta, timezone\nfrom jwt.api_jwt import PyJWT\n\ndef _opts(**kwargs):\n    base = {'require': [], 'verify_iat': False, 'verify_nbf': False, 'verify_exp': False, 'verify_iss': False, 'verify_aud': False, 'verify_sub': False, 'verify_jti': False, 'strict_aud': False}\n    base.update(kwargs)\n    return base\n\ndef _ts(offset_seconds=0):\n    return datetime.now(tz=timezone.utc).timestamp() + offset_seconds\n\ndef test_validate_claims_noop_when_all_disabled():\n    jwt = PyJWT()\n    jwt._validate_claims({}, _opts())\n\ndef test_validate_claims_required_missing_raises():\n    jwt = PyJWT()\n    with pytest.raises(Exception):\n        jwt._validate_claims({}, _opts(require=['exp']))\n\ndef test_validate_claims_required_present_passes():\n    jwt = PyJWT()\n    jwt._validate_claims({'exp': _ts(100)}, _opts(require=['exp']))\n\ndef test_validate_claims_bad_audience_type_raises_typeerror():\n    jwt = PyJWT()\n    with pytest.raises(TypeError):\n        jwt._validate_claims({}, _opts(), audience=12345)\n\ndef test_validate_claims_iat_in_future_raises():\n    jwt = PyJWT()\n    with pytest.raises(Exception):\n        jwt._validate_claims({'iat': _ts(1000)}, _opts(verify_iat=True))\n\ndef test_validate_claims_nbf_in_future_raises():\n    jwt = PyJWT()\n    with pytest.raises(Exception):\n        jwt._validate_claims({'nbf': _ts(1000)}, _opts(verify_nbf=True))\n\ndef test_validate_claims_exp_in_past_raises():\n    jwt = PyJWT()\n    with pytest.raises(Exception):\n        jwt._validate_claims({'exp': _ts(-1000)}, _opts(verify_exp=True))\n\ndef test_validate_claims_exp_leeway_allows_recent_past():\n    jwt = PyJWT()\n    jwt._validate_claims({'exp': _ts(-5)}, _opts(verify_exp=True), leeway=timedelta(seconds=60))\n\ndef test_validate_claims_issuer_mismatch_raises():\n    jwt = PyJWT()\n    with pytest.raises(Exception):\n        jwt._validate_claims({'iss': 'wrong'}, _opts(verify_iss=True), issuer='expected')\n\ndef test_validate_claims_audience_and_subject_match():\n    jwt = PyJWT()\n    jwt._validate_claims({'aud': 'me', 'sub': 'user1'}, _opts(verify_aud=True, verify_sub=True), audience='me', subject='user1')\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      520,
+      679
+    ],
+    "synthTimeS": 9.75
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_apply_time_validations'] extracted cleanly; entry decisionNodes 9->6, combined=9.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

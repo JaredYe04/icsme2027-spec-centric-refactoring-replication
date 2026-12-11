@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.io.IOException;\nimport java.text.ParseException;\nimport java.text.ParsePosition;\nimport java.util.Calendar;\nimport java.util.Date;\nimport java.util.GregorianCalendar;\nimport java.util.Locale;\nimport java.util.TimeZone;\n\npublic class Solution {\n    public static int parseInt(String value, int beginIndex, int endIndex)\n          throws NumberFormatException {\n        if (beginIndex < 0 || endIndex > value.length() || beginIndex > endIndex) {\n          throw new NumberFormatException(value);\n        }\n        // use same logic as in Integer.parseInt() but less generic we're not supporting negative values\n        int i = beginIndex;\n        int result = 0;\n        int digit;\n        if (i >= endIndex) {\n          return -result;\n        }\n        digit = Character.digit(value.charAt(i++), 10);\n        if (digit < 0) {\n          throw new NumberFormatException(\"Invalid number: \" + value);\n        }\n        result = -digit;\n        while (i < endIndex) {\n          digit = Character.digit(value.charAt(i++), 10);\n          if (digit < 0) {\n            throw new NumberFormatException(\"Invalid number: \" + value);\n          }\n          result *= 10;\n          result -= digit;\n        }\n        return -result;\n      }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 172,
+  "completionTokens": 358,
+  "agentEditS": 2.3417
+}

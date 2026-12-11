@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "import java.util.*;\nimport java.util.regex.*;\nimport java.math.*;\nimport java.nio.charset.StandardCharsets;\nimport java.nio.charset.StandardCharsets;\nimport java.util.Arrays;\nimport java.util.List;\nimport java.util.Locale;\n\npublic class Solution {\n    public static int _decodeLast(byte[] b, int offset, int bytes, boolean pad) {\n            // 22-Nov-2017, tatu: Padding not used with binary property names by default.\n            // 26-Oct-2026, tatu: [core#1798] ... but without it, leading NULs of last\n            //   partial quad are lost, so it is now optional\n            int value = b[offset++] & 0xFF;\n            value = _accumulateRemainingBytes(b, offset, bytes, value);\n            if (pad && (bytes < 4)) {\n                value |= (-1 << (bytes << 3));\n            }\n            return value;\n        }\n\n        private static int _accumulateRemainingBytes(byte[] b, int offset, int bytes, int value) {\n            switch (bytes) {\n            case 4:\n                value = (value << 8) | (b[offset++] & 0xFF);\n            case 3:\n                value = (value << 8) | (b[offset++] & 0xFF);\n            case 2:\n                value = (value << 8) | (b[offset++] & 0xFF);\n            }\n            return value;\n        }\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 242,
+  "completionTokens": 370,
+  "agentEditS": 2.9083
+}

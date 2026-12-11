@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\n\ndef _is_punctuation(char: str) -> bool:\n    return not char.isspace() and not char.isalnum()\n\n\ndef _can_open_emphasis(text: str, start: int, size: int, marker: str) -> bool:\n    previous = text[start - 1] if start > 0 else \"\\n\"\n    next_char = text[start + size] if start + size < len(text) else \"\\n\"\n\n    prev_alnum = previous.isalnum()\n    next_alnum = next_char.isalnum()\n    next_space = next_char.isspace()\n    next_punct = _is_punctuation(next_char)\n    prev_space = previous.isspace()\n    prev_punct = _is_punctuation(previous)\n\n    _BLOCKING_RULES = (\n        (marker == \"_\" and prev_alnum and next_alnum),\n        (next_space),\n        (next_punct and not prev_space and not prev_punct),\n    )\n\n    blocked: dict[int, bool] = {}\n    for idx, rule in enumerate(_BLOCKING_RULES):\n        if rule:\n            blocked[idx] = True\n\n    return len(blocked) == 0\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 322,
+  "completionTokens": 284,
+  "agentEditS": 2.5359
+}

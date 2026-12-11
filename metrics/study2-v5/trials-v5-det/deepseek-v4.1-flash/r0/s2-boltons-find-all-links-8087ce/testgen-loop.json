@@ -1,0 +1,81 @@
+{
+  "task": "s2-boltons-find-all-links-8087ce",
+  "repo": "mahmoud/boltons",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 86.36,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->2, if 4->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 10328.0,
+    "checkS": 1.79,
+    "agentEditS": 36.572,
+    "totalS": 48.691
+  },
+  "tokens": {
+    "prompt": 7212,
+    "completion": 2151,
+    "total": 9363
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.urlutils import find_all_links, URL\n\ndef test_find_all_links_basic():\n    result = find_all_links('Visit https://boltons.rtfd.org!')\n    assert result == [URL('https://boltons.rtfd.org')]\n\ndef test_find_all_links_with_text():\n    result = find_all_links('Visit https://boltons.rtfd.org!', with_text=True)\n    assert result == ['Visit ', URL('https://boltons.rtfd.org'), '!']\n\ndef test_find_all_links_no_links():\n    assert find_all_links('no links here') == []\n\ndef test_find_all_links_empty_string():\n    assert find_all_links('') == []\n\ndef test_find_all_links_default_scheme_disabled():\n    result = find_all_links('go to example.com now', default_scheme=False)\n    assert result == []\n\ndef test_find_all_links_default_scheme_disabled_with_text():\n    result = find_all_links('go to example.com now', with_text=True, default_scheme=False)\n    assert result == ['go to example.com now']\n\ndef test_find_all_links_scheme_filter_excludes():\n    result = find_all_links('http://example.com', schemes=['https'])\n    assert result == []\n\ndef test_find_all_links_scheme_filter_includes():\n    result = find_all_links('http://example.com', schemes=['http'])\n    assert result == [URL('http://example.com')]\n\ndef test_find_all_links_multiple_with_text_merge():\n    result = find_all_links('a https://x.com b https://y.com c', with_text=True)\n    assert result == ['a ', URL('https://x.com'), ' b ', URL('https://y.com'), ' c']\n\ndef test_find_all_links_with_text_only_trailing_and_leading():\n    result = find_all_links('https://x.com', with_text=True)\n    assert result == [URL('https://x.com')]\n",
+    "generatedCount": 11,
+    "keptCount": 10,
+    "tokens": [
+      843,
+      509
+    ],
+    "synthTimeS": 10.328
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->5, ifNestingDepth 4->4; require strict reduction in ifNestingDepth (<= 3) without hiding nesting >= 4 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->2, if 4->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

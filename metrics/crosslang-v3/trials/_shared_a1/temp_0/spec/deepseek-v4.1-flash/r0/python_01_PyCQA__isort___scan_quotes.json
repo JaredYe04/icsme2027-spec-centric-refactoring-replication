@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\ndef _scan_quotes(\n    line: str,\n    stripped_line: str,\n    in_quote: str,\n) -> str:\n    \"\"\"Return the active quote state after scanning a source line.\"\"\"\n    if (stripped_line.startswith(\"#\") and not in_quote) or (\n        '\"' not in line and \"'\" not in line\n    ):\n        return in_quote\n\n    char_index = 0\n\n    while char_index < len(line):\n        if line[char_index] == \"\\\\\":\n            char_index += 1\n            char_index += 1\n            continue\n\n        if in_quote:\n            if line[char_index : char_index + len(in_quote)] == in_quote:\n                in_quote = \"\"\n            char_index += 1\n            continue\n\n        if line[char_index] not in (\"'\", '\"'):\n            if line[char_index] == \"#\":\n                break\n            char_index += 1\n            continue\n\n        long_quote = line[char_index : char_index + 3]\n        if long_quote in ('\"\"\"', \"'''\"):\n            in_quote = long_quote\n            char_index += 2\n        else:\n            in_quote = line[char_index]\n        char_index += 1\n\n    return in_quote\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 178,
+  "completionTokens": 340,
+  "agentEditS": 4.1236
+}

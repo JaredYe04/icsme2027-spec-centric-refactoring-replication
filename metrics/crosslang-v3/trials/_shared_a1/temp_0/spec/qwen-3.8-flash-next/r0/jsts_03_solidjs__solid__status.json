@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function status(text) {\n  const head = text.slice(0, 160);\n  const tag = /^\\[([^\\]]+)\\]/.exec(text);\n  if (tag)\n    return tag[1]\n      .replace(\"ruled, amended in place\", \"amended\")\n      .replace(/ \\d{4}-\\d{2}-\\d{2}.*$/, \"\")\n      .replace(/ \\(promoted.*$/, \"\");\n\n  const statusRules = new Map([\n    [/SUPERSEDED|\\*\\*Superseded \\d{4}/, \"superseded\"],\n    [/RETIRED/, \"retired\"],\n    [/RULED OUT/, \"ruled out\"],\n    [/— FIXED|FIXED\\.\\*\\*/, \"fixed\"],\n    [/RESOLVED/, \"resolved\"],\n    [/CLOSED by/, \"closed\"],\n    [/re-ruled|Amended|amended|refined by re-rule|Re-scoped|Phrasing updated|was [BC]\\d/i, \"amended\"],\n    [/RULED|ruled 20/, \"ruled\"]\n  ]);\n\n  for (const [pattern, result] of statusRules) {\n    const target = pattern.source.includes(\"SUPERSEDED\") ? text : head;\n    if (pattern.test(target)) return result;\n  }\n\n  return \"live\";\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 749,
+  "completionTokens": 340,
+  "agentEditS": 4.5517
+}

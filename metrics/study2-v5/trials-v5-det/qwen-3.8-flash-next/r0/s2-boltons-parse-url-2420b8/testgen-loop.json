@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-parse-url-2420b8",
+  "repo": "mahmoud/boltons",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->2, if 4->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3407.0,
+    "checkS": 0.853,
+    "agentEditS": 3.814,
+    "totalS": 8.074
+  },
+  "tokens": {
+    "prompt": 3832,
+    "completion": 1225,
+    "total": 5057
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.urlutils import parse_url, URLParseError\n\ndef test_url_with_username_and_password():\n    res = parse_url('http://user:pass@example.com/path')\n    assert res['username'] == 'user'\n    assert res['password'] == 'pass'\n    assert res['host'] == 'example.com'\n\ndef test_empty_port_is_allowed():\n    res = parse_url('http://example.com:/path')\n    assert res['port'] is None\n\ndef test_non_integer_port_raises_error():\n    with pytest.raises(URLParseError):\n        parse_url('http://example.com:notaport/')\n\ndef test_url_just_path_is_valid():\n    res = parse_url('url')\n    assert res['path'] == 'url'\n    assert res['scheme'] is None or res['scheme'] == ''\n\ndef test_non_string_input_coerced_to_str():\n    res = parse_url(12345)\n    assert res['path'] == '12345'\n",
+    "generatedCount": 10,
+    "keptCount": 5,
+    "tokens": [
+      806,
+      495
+    ],
+    "synthTimeS": 3.407
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->2, if 4->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

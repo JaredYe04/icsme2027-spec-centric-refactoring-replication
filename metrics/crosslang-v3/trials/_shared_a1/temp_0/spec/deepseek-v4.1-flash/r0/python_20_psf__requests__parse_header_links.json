@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\nimport re\n\ndef parse_header_links(value: str) -> list[dict[str, str]]:\n    \"\"\"Return a list of parsed link headers proxies.\n\n    i.e. Link: <http:/.../front.jpeg>; rel=front; type=\"image/jpeg\",<http://.../back.jpeg>; rel=back;type=\"image/jpeg\"\n\n    :rtype: list\n    \"\"\"\n\n    links: list[dict[str, str]] = []\n\n    replace_chars = \" '\\\"\"\n\n    value = value.strip(replace_chars)\n    if not value:\n        return links\n\n    def _parse_param(link: dict[str, str], param: str) -> None:\n        try:\n            key, val = param.split(\"=\")\n        except ValueError:\n            return\n        link[key.strip(replace_chars)] = val.strip(replace_chars)\n\n    for val in re.split(\", *<\", value):\n        try:\n            url, params = val.split(\";\", 1)\n        except ValueError:\n            url, params = val, \"\"\n\n        link: dict[str, str] = {\"url\": url.strip(\"<> '\\\"\")}\n\n        for param in params.split(\";\"):\n            _parse_param(link, param)\n\n        links.append(link)\n\n    return links\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 186,
+  "completionTokens": 338,
+  "agentEditS": 12.9539
+}

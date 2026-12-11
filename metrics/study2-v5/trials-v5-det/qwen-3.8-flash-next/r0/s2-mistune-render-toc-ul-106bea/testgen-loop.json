@@ -1,0 +1,71 @@
+{
+  "task": "s2-mistune-render-toc-ul-106bea",
+  "repo": "lepture/mistune",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 30.0,
+  "coverageBin": "<50%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_close_and_append_item', '_close_remaining_levels'] extracted cleanly; entry decisionNodes 10->6, combined=10.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 5859.0,
+    "checkS": 0.753,
+    "agentEditS": 4.105,
+    "totalS": 10.717
+  },
+  "tokens": {
+    "prompt": 2355,
+    "completion": 1702,
+    "total": 4057
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom mistune.toc import render_toc_ul\n\ndef test_empty_list():\n    assert render_toc_ul([]) == ''\n\ndef test_single_item_level_1():\n    result = render_toc_ul([(1, 'intro', 'Introduction')])\n    assert '<ul>\\n' in result\n    assert '<li><a href=\"#intro\">Introduction</a>' in result\n    assert result.startswith('<ul>\\n')\n    assert result.endswith('</li>\\n</ul>\\n')\n\ndef test_two_items_same_level():\n    result = render_toc_ul([(1, 'intro', 'Introduction'), (1, 'license', 'License')])\n    assert '<li><a href=\"#intro\">Introduction</a></li>\\n<li><a href=\"#license\">License</a>' in result\n    assert result.startswith('<ul>\\n')\n    assert result.endswith('</li>\\n</ul>\\n')\n\ndef test_nested_level_increase():\n    result = render_toc_ul([(1, 'intro', 'Introduction'), (2, 'sub', 'Sub Section')])\n    assert '<li><a href=\"#intro\">Introduction</a>\\n<ul>\\n<li><a href=\"#sub\">Sub Section</a>' in result\n    assert result.startswith('<ul>\\n')\n    assert result.endswith('</li>\\n</ul>\\n')\n\ndef test_nested_level_decrease_back():\n    result = render_toc_ul([(1, 'a', 'A'), (2, 'b', 'B'), (1, 'c', 'C')])\n    assert '</li>\\n</ul>\\n</li>\\n<li><a href=\"#c\">C</a>' in result\n    assert result.startswith('<ul>\\n')\n    assert result.endswith('</li>\\n</ul>\\n')\n\ndef test_skip_level_up():\n    result = render_toc_ul([(1, 'a', 'A'), (3, 'c', 'C')])\n    assert '\\n<ul>\\n<li><a href=\"#c\">C</a>' in result\n    assert result.startswith('<ul>\\n')\n    assert result.endswith('</li>\\n</ul>\\n')\n\ndef test_complex_nesting():\n    result = render_toc_ul([(1, 'intro', 'Introduction'), (2, 'install', 'Install'), (2, 'upgrade', 'Upgrade'), (1, 'license', 'License')])\n    assert '<li><a href=\"#intro\">Introduction</a>\\n<ul>\\n<li><a href=\"#install\">Install</a></li>\\n<li><a href=\"#upgrade\">Upgrade</a>' in result\n    assert '</li>\\n</ul>\\n</li>\\n<li><a href=\"#license\">License</a>' in result\n\ndef test_escape_special_chars_in_id():\n    result = render_toc_ul([(1, 'a&b\"c<d>', 'Text')])\n    assert '&amp;' in result\n    assert '&quot;' in result or '&#34;' in result\n    assert '<a href=\"#' in result\n\ndef test_generator_input():\n    toc_iter = ((i, f'id-{i}', f'Text{i}') for i in range(1, 4))\n    result = render_toc_ul(toc_iter)\n    assert '<a href=\"#id-1\">Text1</a>' in result\n    assert '<a href=\"#id-2\">Text2</a>' in result\n    assert '<a href=\"#id-3\">Text3</a>' in result\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      645,
+      902
+    ],
+    "synthTimeS": 5.859
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_close_and_append_item', '_close_remaining_levels'] extracted cleanly; entry decisionNodes 10->6, combined=10.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

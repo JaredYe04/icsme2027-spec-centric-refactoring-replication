@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"net/url\"\n\t\"strings\"\n)\n\nconst uriChars = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~:/?#[]@!$&'()*+,;=%\"\n\ntype uriValidator func(string, *url.URL) bool\n\nvar schemeValidators = map[string]uriValidator{\n\t\"http\":  func(_ string, u *url.URL) bool { return u.Hostname() != \"\" },\n\t\"https\": func(_ string, u *url.URL) bool { return u.Hostname() != \"\" },\n}\n\nfunc isURIReference(s string) bool {\n\tfor i := range len(s) {\n\t\tif strings.IndexByte(uriChars, s[i]) < 0 {\n\t\t\treturn false\n\t\t}\n\t}\n\n\tif _, err := url.PathUnescape(s); err != nil {\n\t\treturn false\n\t}\n\tu, err := url.Parse(s)\n\tif err != nil || u.User != nil {\n\t\treturn false\n\t}\n\n\tif validator, ok := schemeValidators[u.Scheme]; ok {\n\t\treturn validator(s, u)\n\t}\n\tif !strings.HasPrefix(s, \"//\") {\n\t\treturn true\n\t}\n\n\treturn u.Hostname() != \"\"\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 325,
+  "completionTokens": 343,
+  "agentEditS": 14.6746
+}

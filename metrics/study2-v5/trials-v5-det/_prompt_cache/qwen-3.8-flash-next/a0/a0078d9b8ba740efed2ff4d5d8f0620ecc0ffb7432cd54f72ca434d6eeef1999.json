@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"boltons/strutils.py\", \"symbol\": \"_select_plural_rule\", \"action\": \"replace\", \"code\": \"def _select_plural_rule(word):\\n    \\\"\\\"\\\"Dispatch table for selecting the appropriate pluralization rule.\\n\\n    Checks rules in priority order and returns the matching handler\\n    or None if no special rule applies.\\n    \\\"\\\"\\\"\\n    if word in _IRR_S2P:\\n        return lambda w: _IRR_S2P[w]\\n    _RULE_TABLE = (\\n        (lambda w: w.endswith('y') and w[-2:-1] not in 'aeiou',\\n         _plural_rule_y_consonant),\\n        (lambda w: w[-1] in 'sxz' or w.endswith('ch') or w.endswith('sh'),\\n         _plural_rule_sibilant),\\n    )\\n    for predicate, handler in _RULE_TABLE:\\n        if predicate(word):\\n            return handler\\n    return _plural_rule_default\"}]}\n```",
+  "promptTokens": 3971,
+  "completionTokens": 228,
+  "latencyS": 2.453
+}

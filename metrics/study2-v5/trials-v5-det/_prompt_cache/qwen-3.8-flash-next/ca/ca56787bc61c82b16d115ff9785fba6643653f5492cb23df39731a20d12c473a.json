@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"src/packaging/specifiers.py\", \"symbol\": \"SpecifierSet._filter_handler\", \"action\": \"replace\", \"code\": \"    def _filter_handler(\\n        self,\\n        iterable: Iterable[Any],\\n        key: Callable[[Any], UnparsedVersion] | None,\\n        prereleases: bool | None,\\n        allow_yanked: bool = True,\\n    ) -> Iterator[Any]:\\n        if not self._specs:\\n            iterable = filter_by_core_metadata(\\n                iterable=iterable,\n                key=key,\n                allow_yanked=allow_yanked,\n            )\\n            return iterable\\n\\n        if prereleases is None:\\n            if self.prereleases:\\n                prereleases = True\\n            else:\\n                prereleases = False\\n\\n        if prereleases:\\n            ranges = self._get_ranges()\\n            return filter_by_ranges(ranges, iterable, key, prereleases=True)\\n        else:\\n            return filter_by_arbitrary_eq(\\n                specifier_set=self,\\n                iterable=iterable,\\n                key=key,\\n                allow_yanked=allow_yanked,\\n            )\"}]}\n```",
+  "promptTokens": 1314,
+  "completionTokens": 261,
+  "latencyS": 4.438
+}

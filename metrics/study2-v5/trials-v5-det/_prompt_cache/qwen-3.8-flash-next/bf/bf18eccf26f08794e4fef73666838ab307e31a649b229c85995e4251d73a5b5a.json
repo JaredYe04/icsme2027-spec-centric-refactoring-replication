@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the problem, the refactored structure is already correct (1 branch, dispatch via table), but the test failure shows `analyse_text` is missing the `self` parameter, so it silently fails when called as a bound method. The fix is to add `self` back.\n\n{\"edits\": [{\"path\": \"pygments/lexers/unicon.py\", \"symbol\": \"UcodeLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(self, text):\\n        \\\"\\\"\\\"endsuspend and endrepeat are unique to this language, and\\n        \\\\\\\\self, /self doesn't seem to get used anywhere else either.\\\"\\\"\\\"\\n        result = 0\\n        for primary, weight, secondary in self._analyse_rules:\\n            if primary in text and (\\n                secondary is None or all(s in text for s in secondary)\\n            ):\\n                result += weight\\n        return result\"}]}",
+  "promptTokens": 5205,
+  "completionTokens": 203,
+  "latencyS": 1.812
+}

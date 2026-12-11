@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc isValidJSONPCallback(callback string) bool {\n\tif callback == \"\" {\n\t\treturn true\n\t}\n\tatStart := true\n\tfor i := 0; i < len(callback); i++ {\n\t\tch := callback[i]\n\t\tinvalid, nextAtStart := classifyJSONPCallbackChar(ch, atStart)\n\t\tif invalid {\n\t\t\treturn false\n\t\t}\n\t\tatStart = nextAtStart\n\t}\n\treturn !atStart\n}\n\n// classifyJSONPCallbackChar reports whether ch is invalid given the current\n// atStart state, and returns the updated atStart state for a valid character.\nfunc classifyJSONPCallbackChar(ch byte, atStart bool) (invalid bool, nextAtStart bool) {\n\tswitch {\n\tcase ch == '.':\n\t\tif atStart {\n\t\t\treturn true, atStart\n\t\t}\n\t\treturn false, true\n\tcase ch == '_' || ch == '$' || ('a' <= ch && ch <= 'z') || ('A' <= ch && ch <= 'Z'):\n\t\treturn false, false\n\tcase '0' <= ch && ch <= '9':\n\t\tif atStart {\n\t\t\treturn true, atStart\n\t\t}\n\t\treturn false, atStart\n\tdefault:\n\t\treturn true, atStart\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 235,
+  "completionTokens": 325,
+  "agentEditS": 3.3482
+}

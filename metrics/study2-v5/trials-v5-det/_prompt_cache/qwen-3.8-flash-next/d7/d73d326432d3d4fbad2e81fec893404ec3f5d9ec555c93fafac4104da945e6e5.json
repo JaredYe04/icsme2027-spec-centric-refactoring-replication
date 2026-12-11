@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the failing tests, the previous refactoring used `isinstance(default, (tuple, list))` as a dict key, which breaks because tuples are unhashable. The dispatch table must use hashable types as keys.\n\n{\"edits\": [{\"path\": \"src/click/types.py\", \"symbol\": \"_resolve_sequence_type\", \"action\": \"replace\", \"code\": \"def _resolve_sequence_type(\\n    default: tuple | list,\\n) -> type[t.Any] | tuple[type[t.Any], ...] | None:\\n    \\\"\\\"\\\"Resolve the type for a tuple/list *default*.\\n\\n    Returns ``None`` for an empty sequence so that *convert_type*\\n    falls through to STRING.  A sequence of iterables produces a\\n    tuple of inner types.  A sequence of scalars produces the type\\n    of the first element.\\n    \\\"\\\"\\\"\\n    if not default:\\n        return None\\n    item = default[0]\\n    if isinstance(item, (tuple, list)):\\n        return tuple(map(type, item))\\n    return type(item)\"}, {\"path\": \"src/click/types.py\", \"before\": \"def _resolve_sequence_type(\", \"after\": \"_SEQ_TYPE_HANDLERS: dict[\\n    type, t.Callable[[tuple | list], type[t.Any] | tuple[type[t.Any], ...] | None]\\n] = {list: _resolve_sequence_type, tuple: _resolve_sequence_type}\\n\\n\\ndef _resolve_sequence_type(\"}]}",
+  "promptTokens": 1730,
+  "completionTokens": 324,
+  "latencyS": 2.625
+}

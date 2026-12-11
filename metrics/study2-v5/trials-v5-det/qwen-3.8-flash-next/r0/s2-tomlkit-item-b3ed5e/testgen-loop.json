@@ -1,0 +1,81 @@
+{
+  "task": "s2-tomlkit-item-b3ed5e",
+  "repo": "python-poetry/tomlkit",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 95.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 5->4, if 3->2).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6547.0,
+    "checkS": 3.113,
+    "agentEditS": 15.696,
+    "totalS": 25.356
+  },
+  "tokens": {
+    "prompt": 4996,
+    "completion": 4173,
+    "total": 9169
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom datetime import datetime, date, time, timezone\nfrom copy import deepcopy\nfrom tomlkit.items import item, Bool, Integer, Float, String, Table, InlineTable, Array, AoT, DateTime, Date, Time, Item, Trivia, ConvertError, CUSTOM_ENCODERS\n\ndef test_item_bool_true():\n    result = item(True)\n    assert isinstance(result, Bool)\n    assert result.value is True\n\ndef test_item_bool_false():\n    result = item(False)\n    assert isinstance(result, Bool)\n    assert result.value is False\n\ndef test_item_int_zero_and_negative():\n    r0 = item(0)\n    assert isinstance(r0, Integer)\n    assert r0.value == 0\n    rneg = item(-42)\n    assert isinstance(rneg, Integer)\n    assert rneg.value == -42\n\ndef test_item_float_special_values():\n    result = item(3.14)\n    assert isinstance(result, Float)\n    assert result.value == pytest.approx(3.14)\n\ndef test_item_str_empty():\n    result = item('')\n    assert isinstance(result, String)\n    assert result.value == ''\n\ndef test_item_dict_sorted_keys():\n    d = {'z': 1, 'a': 2, 'm': 3}\n    result = item(d, _sort_keys=True)\n    assert isinstance(result, Table)\n    keys = list(result.keys())\n    assert keys == ['a', 'm', 'z']\n\ndef test_item_list_of_dicts_creates_aot():\n    data = [{'x': 1}, {'x': 2}]\n    result = item(data)\n    assert isinstance(result, AoT)\n    assert len(result) == 2\n    assert all((isinstance(t, Table) for t in result))\n\ndef test_item_list_of_non_dicts_creates_array():\n    data = [1, 2, 3]\n    result = item(data)\n    assert isinstance(result, Array)\n    assert len(result) == 3\n\ndef test_item_datetime():\n    dt = datetime(2023, 6, 15, 10, 30, 45, 123456, tzinfo=timezone.utc)\n    result = item(dt)\n    assert isinstance(result, DateTime)\n\ndef test_item_unsupported_type_raises_convert_error():\n    with pytest.raises(ConvertError, match='Unable to convert'):\n        item(object())\n\ndef test_item_existing_item_returned_as_is():\n    original = Integer(42, Trivia(), '42')\n    result = item(original)\n    assert result is original\n\ndef test_item_tuple_treated_as_list():\n    result = item((1, 2, 3))\n    assert isinstance(result, Array)\n    assert len(result) == 3\n\ndef test_item_empty_list_creates_array():\n    result = item([])\n    assert isinstance(result, Array)\n    assert len(result) == 0\n\ndef test_item_nested_dict():\n    d = {'outer': {'inner': 1}}\n    result = item(d)\n    assert isinstance(result, Table)\n    inner = result['outer']\n    assert isinstance(inner, Table)\n    assert inner['inner'].value == 1\n\ndef test_item_date_and_time():\n    d = date(2023, 1, 15)\n    result_d = item(d)\n    assert isinstance(result_d, Date)\n    t = time(10, 30, 0)\n    result_t = item(t)\n    assert isinstance(result_t, Time)\n\ndef test_item_custom_encoder_returning_non_item_raises():\n\n    def bad_encoder(value, **kwargs):\n        return 'not an item'\n    CUSTOM_ENCODERS.append(bad_encoder)\n    try:\n        with pytest.raises(ConvertError, match='expected to return an instance of Item'):\n            item(object())\n    finally:\n        CUSTOM_ENCODERS.remove(bad_encoder)\n\ndef test_item_mixed_list_not_all_dicts_creates_array():\n    data = [1, {'a': 2}]\n    result = item(data)\n    assert isinstance(result, Array)\n",
+    "generatedCount": 20,
+    "keptCount": 17,
+    "tokens": [
+      1554,
+      1261
+    ],
+    "synthTimeS": 6.547
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Nesting depth was not strictly reduced (maxNestingDepth 5->5, ifNestingDepth 3->3; require strict reduction in ifNestingDepth (<= 2) without hiding nesting >= 3 in helpers).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 5->4, if 3->2).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

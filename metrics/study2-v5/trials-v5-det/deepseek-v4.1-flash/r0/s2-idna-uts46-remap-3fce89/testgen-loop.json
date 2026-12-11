@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-uts46-remap-3fce89",
+  "repo": "kjd/idna",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 78.12,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_uts46_lookup_status', '_uts46_resolve_mapping'] extracted cleanly; entry decisionNodes 17->13, combined=18.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 20890.0,
+    "checkS": 1.385,
+    "agentEditS": 22.661,
+    "totalS": 44.936
+  },
+  "tokens": {
+    "prompt": 3677,
+    "completion": 1940,
+    "total": 5617
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import unicodedata\nimport warnings\nimport pytest\nfrom idna.core import uts46_remap\nfrom idna import InvalidCodepoint, IDNAError\n\ndef test_ascii_lowercase_basic():\n    assert uts46_remap('Example.COM') == 'example.com'\n\ndef test_ascii_std3_rejects_underscore():\n    with pytest.raises(InvalidCodepoint):\n        uts46_remap('foo_bar.com', std3_rules=True)\n\ndef test_ascii_std3_disabled_passes_through():\n    assert uts46_remap('foo_bar.com', std3_rules=False) == 'foo_bar.com'\n\ndef test_empty_string():\n    assert uts46_remap('') == ''\n\ndef test_non_ascii_mapped_to_ascii():\n    assert uts46_remap('ａ.com') == 'a.com'\n\ndef test_mapped_ascii_violates_std3():\n    with pytest.raises(InvalidCodepoint):\n        uts46_remap('！.com', std3_rules=True)\n\ndef test_mapped_ascii_allowed_without_std3():\n    assert uts46_remap('！.com', std3_rules=False) == '!.com'\n\ndef test_disallowed_codepoint_raises():\n    with pytest.raises(InvalidCodepoint):\n        uts46_remap('a\\uffffb.com')\n\ndef test_domain_too_long_raises():\n    with pytest.raises(IDNAError):\n        uts46_remap('a' * 100000)\n\ndef test_transitional_warns_deprecation():\n    with warnings.catch_warnings(record=True) as caught:\n        warnings.simplefilter('always')\n        result = uts46_remap('Example.com', transitional=True)\n    assert result == 'example.com'\n    assert any((issubclass(w.category, DeprecationWarning) for w in caught))\n\ndef test_nfc_normalization_applied():\n    result = uts46_remap('é.com')\n    assert result == unicodedata.normalize('NFC', 'é.com')\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      1230,
+      578
+    ],
+    "synthTimeS": 20.89
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_uts46_lookup_status', '_uts46_resolve_mapping'] extracted cleanly; entry decisionNodes 17->13, combined=18.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

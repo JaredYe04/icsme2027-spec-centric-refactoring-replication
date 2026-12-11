@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"dateutil/relativedelta.py\", \"symbol\": \"relativedelta._fix\", \"action\": \"replace\", \"code\": \"    _fix_rules = (\\n        ('microseconds', 999999, 'seconds', 1000000),\\n        ('seconds', 59, 'minutes', 60),\\n        ('minutes', 59, 'hours', 60),\\n        ('hours', 23, 'days', 24),\\n        ('months', 11, 'years', 12),\\n    )\\n\\n    @staticmethod\\n    def _fix_one(attr, limit, carry_attr, modulus, obj):\\n        value = getattr(obj, attr)\\n        if abs(value) > limit:\\n            s = value // abs(value)\\n            div, mod = divmod(value * s, modulus)\\n            setattr(obj, attr, mod * s)\\n            setattr(obj, carry_attr, getattr(obj, carry_attr) + div * s)\\n\\n    def _fix(self):\\n        for attr, limit, carry_attr, modulus in self._fix_rules:\\n            self._fix_one(attr, limit, carry_attr, modulus, self)\\n        self._has_time = int(bool(\\n            self.hours or self.minutes or self.seconds or self.microseconds\\n            or self.hour is not None or self.minute is not None\\n            or self.second is not None or self.microsecond is not None\\n        ))\"}]}",
+  "promptTokens": 2540,
+  "completionTokens": 340,
+  "latencyS": 17.421
+}

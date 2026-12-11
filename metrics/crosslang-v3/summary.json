@@ -1,0 +1,512 @@
+{
+  "models": {
+    "DeepSeek V4.1 Flash": {
+      "overall": {
+        "ordinary": {
+          "n": 120,
+          "truePass": 100,
+          "passRatePct": 83.33,
+          "firstTryPass": 60,
+          "silentRegressions": 11,
+          "overfitToXf": 0,
+          "invalidEdits": 0,
+          "formatRepairs": 1,
+          "meanAttempts": 1.725,
+          "meanTotalS": 23.39
+        },
+        "spec-before-edit": {
+          "n": 120,
+          "truePass": 106,
+          "passRatePct": 88.33,
+          "firstTryPass": 68,
+          "silentRegressions": 4,
+          "overfitToXf": 0,
+          "invalidEdits": 0,
+          "formatRepairs": 0,
+          "meanAttempts": 1.692,
+          "meanTotalS": 25.75
+        },
+        "diff-check-only": {
+          "n": 120,
+          "truePass": 106,
+          "passRatePct": 88.33,
+          "firstTryPass": 60,
+          "silentRegressions": 9,
+          "overfitToXf": 7,
+          "invalidEdits": 0,
+          "formatRepairs": 3,
+          "meanAttempts": 1.75,
+          "meanTotalS": 24.75
+        },
+        "refactorseal": {
+          "n": 120,
+          "truePass": 109,
+          "passRatePct": 90.83,
+          "firstTryPass": 68,
+          "silentRegressions": 5,
+          "overfitToXf": 3,
+          "invalidEdits": 0,
+          "formatRepairs": 1,
+          "meanAttempts": 1.725,
+          "meanTotalS": 23.01
+        }
+      },
+      "byGroup": {
+        "python": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 26,
+            "passRatePct": 86.67,
+            "firstTryPass": 16,
+            "silentRegressions": 3,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 1,
+            "meanAttempts": 1.567,
+            "meanTotalS": 24.72
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 18,
+            "silentRegressions": 2,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.6,
+            "meanTotalS": 20.77
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 26,
+            "passRatePct": 86.67,
+            "firstTryPass": 16,
+            "silentRegressions": 3,
+            "overfitToXf": 3,
+            "invalidEdits": 0,
+            "formatRepairs": 2,
+            "meanAttempts": 1.6,
+            "meanTotalS": 27.33
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 27,
+            "passRatePct": 90.0,
+            "firstTryPass": 18,
+            "silentRegressions": 2,
+            "overfitToXf": 1,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.8,
+            "meanTotalS": 23.74
+          }
+        },
+        "jsts": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 22,
+            "passRatePct": 73.33,
+            "firstTryPass": 9,
+            "silentRegressions": 4,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 2.233,
+            "meanTotalS": 28.28
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 20,
+            "passRatePct": 66.67,
+            "firstTryPass": 10,
+            "silentRegressions": 2,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 2.3,
+            "meanTotalS": 39.81
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 24,
+            "passRatePct": 80.0,
+            "firstTryPass": 9,
+            "silentRegressions": 3,
+            "overfitToXf": 2,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 2.267,
+            "meanTotalS": 32.9
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 25,
+            "passRatePct": 83.33,
+            "firstTryPass": 10,
+            "silentRegressions": 2,
+            "overfitToXf": 1,
+            "invalidEdits": 0,
+            "formatRepairs": 1,
+            "meanAttempts": 2.2,
+            "meanTotalS": 30.47
+          }
+        },
+        "java": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 25,
+            "passRatePct": 83.33,
+            "firstTryPass": 18,
+            "silentRegressions": 3,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.533,
+            "meanTotalS": 20.8
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 30,
+            "passRatePct": 100.0,
+            "firstTryPass": 18,
+            "silentRegressions": 0,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.467,
+            "meanTotalS": 20.95
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 18,
+            "silentRegressions": 2,
+            "overfitToXf": 2,
+            "invalidEdits": 0,
+            "formatRepairs": 1,
+            "meanAttempts": 1.467,
+            "meanTotalS": 18.26
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 29,
+            "passRatePct": 96.67,
+            "firstTryPass": 18,
+            "silentRegressions": 1,
+            "overfitToXf": 1,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.467,
+            "meanTotalS": 23.06
+          }
+        },
+        "go": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 27,
+            "passRatePct": 90.0,
+            "firstTryPass": 17,
+            "silentRegressions": 1,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.567,
+            "meanTotalS": 19.76
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 22,
+            "silentRegressions": 0,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.4,
+            "meanTotalS": 21.48
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 17,
+            "silentRegressions": 1,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.667,
+            "meanTotalS": 20.52
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 22,
+            "silentRegressions": 0,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.433,
+            "meanTotalS": 14.76
+          }
+        }
+      }
+    },
+    "Qwen 3.8 Flash Next": {
+      "overall": {
+        "ordinary": {
+          "n": 120,
+          "truePass": 94,
+          "passRatePct": 78.33,
+          "firstTryPass": 57,
+          "silentRegressions": 14,
+          "overfitToXf": 0,
+          "invalidEdits": 0,
+          "formatRepairs": 1,
+          "meanAttempts": 1.833,
+          "meanTotalS": 13.97
+        },
+        "spec-before-edit": {
+          "n": 120,
+          "truePass": 101,
+          "passRatePct": 84.17,
+          "firstTryPass": 64,
+          "silentRegressions": 9,
+          "overfitToXf": 0,
+          "invalidEdits": 1,
+          "formatRepairs": 1,
+          "meanAttempts": 1.658,
+          "meanTotalS": 13.57
+        },
+        "diff-check-only": {
+          "n": 120,
+          "truePass": 98,
+          "passRatePct": 81.67,
+          "firstTryPass": 57,
+          "silentRegressions": 12,
+          "overfitToXf": 10,
+          "invalidEdits": 0,
+          "formatRepairs": 1,
+          "meanAttempts": 1.917,
+          "meanTotalS": 15.32
+        },
+        "refactorseal": {
+          "n": 120,
+          "truePass": 104,
+          "passRatePct": 86.67,
+          "firstTryPass": 64,
+          "silentRegressions": 6,
+          "overfitToXf": 4,
+          "invalidEdits": 0,
+          "formatRepairs": 0,
+          "meanAttempts": 1.767,
+          "meanTotalS": 15.17
+        }
+      },
+      "byGroup": {
+        "python": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 24,
+            "passRatePct": 80.0,
+            "firstTryPass": 14,
+            "silentRegressions": 4,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.8,
+            "meanTotalS": 13.18
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 25,
+            "passRatePct": 83.33,
+            "firstTryPass": 20,
+            "silentRegressions": 3,
+            "overfitToXf": 0,
+            "invalidEdits": 1,
+            "formatRepairs": 1,
+            "meanAttempts": 1.467,
+            "meanTotalS": 9.88
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 22,
+            "passRatePct": 73.33,
+            "firstTryPass": 14,
+            "silentRegressions": 6,
+            "overfitToXf": 6,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.967,
+            "meanTotalS": 12.85
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 27,
+            "passRatePct": 90.0,
+            "firstTryPass": 20,
+            "silentRegressions": 2,
+            "overfitToXf": 2,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.533,
+            "meanTotalS": 10.66
+          }
+        },
+        "jsts": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 20,
+            "passRatePct": 66.67,
+            "firstTryPass": 10,
+            "silentRegressions": 4,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 1,
+            "meanAttempts": 2.1,
+            "meanTotalS": 18.08
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 21,
+            "passRatePct": 70.0,
+            "firstTryPass": 13,
+            "silentRegressions": 3,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.967,
+            "meanTotalS": 17.7
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 21,
+            "passRatePct": 70.0,
+            "firstTryPass": 10,
+            "silentRegressions": 4,
+            "overfitToXf": 4,
+            "invalidEdits": 0,
+            "formatRepairs": 1,
+            "meanAttempts": 2.133,
+            "meanTotalS": 20.74
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 21,
+            "passRatePct": 70.0,
+            "firstTryPass": 13,
+            "silentRegressions": 4,
+            "overfitToXf": 2,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 2.067,
+            "meanTotalS": 20.36
+          }
+        },
+        "java": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 25,
+            "passRatePct": 83.33,
+            "firstTryPass": 15,
+            "silentRegressions": 4,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.733,
+            "meanTotalS": 10.66
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 17,
+            "silentRegressions": 2,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.467,
+            "meanTotalS": 12.03
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 27,
+            "passRatePct": 90.0,
+            "firstTryPass": 15,
+            "silentRegressions": 2,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.867,
+            "meanTotalS": 12.41
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 29,
+            "passRatePct": 96.67,
+            "firstTryPass": 17,
+            "silentRegressions": 0,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.533,
+            "meanTotalS": 12.7
+          }
+        },
+        "go": {
+          "ordinary": {
+            "n": 30,
+            "truePass": 25,
+            "passRatePct": 83.33,
+            "firstTryPass": 18,
+            "silentRegressions": 2,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.7,
+            "meanTotalS": 13.95
+          },
+          "spec-before-edit": {
+            "n": 30,
+            "truePass": 27,
+            "passRatePct": 90.0,
+            "firstTryPass": 14,
+            "silentRegressions": 1,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.733,
+            "meanTotalS": 14.65
+          },
+          "diff-check-only": {
+            "n": 30,
+            "truePass": 28,
+            "passRatePct": 93.33,
+            "firstTryPass": 18,
+            "silentRegressions": 0,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.7,
+            "meanTotalS": 15.3
+          },
+          "refactorseal": {
+            "n": 30,
+            "truePass": 27,
+            "passRatePct": 90.0,
+            "firstTryPass": 14,
+            "silentRegressions": 0,
+            "overfitToXf": 0,
+            "invalidEdits": 0,
+            "formatRepairs": 0,
+            "meanAttempts": 1.933,
+            "meanTotalS": 16.95
+          }
+        }
+      }
+    }
+  }
+}

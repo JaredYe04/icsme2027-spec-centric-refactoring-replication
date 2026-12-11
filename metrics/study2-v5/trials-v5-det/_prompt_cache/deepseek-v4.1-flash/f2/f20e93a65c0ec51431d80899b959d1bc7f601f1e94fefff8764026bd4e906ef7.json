@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/werkzeug/http.py\", \"symbol\": \"parse_list_header\", \"action\": \"replace\", \"code\": \"def parse_list_header(value: str) -> list[str]:\\n    \\\"\\\"\\\"Parse a header value that consists of a list of comma separated items according\\n    to `RFC 9110 <https://httpwg.org/specs/rfc9110.html#abnf.extension>`__.\\n\\n    Surrounding quotes are removed from items, but internal quotes are left for\\n    future parsing. Empty values are discarded.\\n\\n    .. code-block:: python\\n\\n        parse_list_header('token, \\\"quoted value\\\"')\\n        ['token', 'quoted value']\\n\\n    This is the reverse of :func:`dump_header`.\\n\\n    :param value: The header value to parse.\\n\\n    .. versionchanged:: 3.2\\n        Quotes and escapes are kept if only part of an item is quoted. Empty\\n        values are omitted. An empty list is returned if the value contains an\\n        unclosed quoted string.\\n    \\\"\\\"\\\"\\n    items, quote = _split_list_header_items(value)\\n\\n    if _list_header_is_invalid(quote):\\n        # invalid, unclosed quoted string\\n        return []\\n\\n    return _finalize_list_header_items(items)\\n\"}]}",
+  "promptTokens": 2268,
+  "completionTokens": 300,
+  "latencyS": 1.469
+}

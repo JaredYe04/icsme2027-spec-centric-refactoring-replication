@@ -1,0 +1,86 @@
+{
+  "task": "s2-click-guess-type-bee866",
+  "repo": "pallets/click",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "spec-before-edit",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=0 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 7,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 1,
+  "formatRepairs": 2,
+  "timing": {
+    "specRecoveryMs": 42.89,
+    "inputSynthMs": 0.0,
+    "checkS": 5.717,
+    "agentEditS": 37.181,
+    "totalS": 42.941
+  },
+  "tokens": {
+    "prompt": 7096,
+    "completion": 3527,
+    "total": 10623
+  },
+  "b2Stats": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=1 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=1 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=5, entry_after=0 [need<=3], after_total=5 [need<=4] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": false,
+      "error": "Symbol '_SEQ_TYPES' not found in 'src/click/types.py' (available: ['ParamTypeInfoDict', 'ParamType', 'ParamType.to_info_dict', 'ParamType.__call__', 'ParamType.__call__', 'ParamType.__call__', 'ParamType.get_metavar', 'ParamType.get_missing_message', 'ParamType.convert', 'ParamType.split_envvar_value', 'ParamType.fail', 'ParamType.shell_complete', 'CompositeParamType', 'CompositeParamType.arity', 'FuncParamTypeInfoDict', 'FuncParamType', 'FuncParamType.__init__', 'FuncParamType.to_info_dict', 'FuncParamType.convert', 'UnprocessedParamType', 'UnprocessedParamType.convert', 'UnprocessedParamType.__repr__', 'StringParamType', 'StringParamType.convert', 'StringParamType.__repr__', 'ChoiceInfoDict', 'Choice', 'Choice.__init__', 'Choice.to_info_dict', 'Choice._normalized_mapping', 'Choice.normalize_choice', 'Choice.get_metavar', 'Choice.get_missing_message', 'Choice.convert', 'Choice.get_invalid_choice_message', 'Choice.__repr__', 'Choice.shell_complete', 'DateTimeInfoDict', 'DateTime', 'DateTime.__init__', 'DateTime.to_info_dict', 'DateTime.get_metavar', 'DateTime._try_to_convert_date', 'DateTime.convert', 'DateTime.__repr__', '_NumberParamTypeBase', '_NumberParamTypeBase.convert', 'NumberRangeInfoDict', '_NumberRangeBase', '_NumberRangeBase.__init__', '_NumberRangeBase.to_info_dict', '_NumberRangeBase.convert', '_NumberRangeBase._clamp', '_NumberRangeBase._describe_range', '_NumberRangeBase.__repr__', 'IntParamType', 'IntParamType.__repr__', 'IntRange', 'IntRange._clamp', 'FloatParamType', 'FloatParamType.__repr__', 'FloatRange', 'FloatRange.__init__', 'FloatRange._clamp', 'BoolParamType', 'BoolParamType.str_to_bool', 'BoolParamType.convert', 'BoolParamType.__repr__', 'UUIDParameterType', 'UUIDParameterType.convert', 'UUIDParameterType.__repr__', 'FileInfoDict', 'File', 'File.__init__', 'File.to_info_dict', 'File.resolve_lazy_flag', 'File.convert', 'File.shell_complete', '_is_file_like', 'PathInfoDict', 'Path', 'Path.__init__', 'Path.to_info_dict', 'Path.coerce_path_result', 'Path.convert', 'Path.shell_complete', 'TupleInfoDict', 'Tuple', 'Tuple.__init__', 'Tuple.to_info_dict', 'Tuple.name', 'Tuple.arity', 'Tuple.convert', '_guess_from_items', '_resolve_inferred', '_infer_from_default', '_seq_type', '_guess_type', '_resolve_guess_type', 'convert_type', 'convert_type', 'convert_type', 'convert_type', 'OptionHelpExtra'])."
+    }
+  ]
+}

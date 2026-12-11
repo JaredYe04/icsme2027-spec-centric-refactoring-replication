@@ -1,0 +1,81 @@
+{
+  "task": "s2-pyyaml-baseresolver-add-path-resolv-b9df30",
+  "repo": "yaml/pyyaml",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 57.14,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_normalize_node_kind', '_normalize_path_element', '_normalize_path_checker'] extracted cleanly; entry decisionNodes 14->1, combined=13.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9890.0,
+    "checkS": 2.003,
+    "agentEditS": 24.393,
+    "totalS": 36.287
+  },
+  "tokens": {
+    "prompt": 7110,
+    "completion": 2076,
+    "total": 9186
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom lib.yaml.resolver import BaseResolver, ResolverError\nfrom lib.yaml.nodes import ScalarNode, SequenceNode, MappingNode\n\ndef _fresh_resolver_class():\n\n    class R(BaseResolver):\n        yaml_path_resolvers = {}\n    return R\n\ndef test_add_path_resolver_kind_conversions():\n    R = _fresh_resolver_class()\n    R.add_path_resolver('!tag', [None, 'key'], kind=dict)\n    assert R.yaml_path_resolvers[((None, None), (None, 'key')), MappingNode] == '!tag'\n\ndef test_add_path_resolver_two_tuple_element():\n    R = _fresh_resolver_class()\n    R.add_path_resolver('!t', [(list, 2)])\n    assert R.yaml_path_resolvers[((SequenceNode, 2),), None] == '!t'\n\ndef test_add_path_resolver_one_tuple_element_defaults_true():\n    R = _fresh_resolver_class()\n    R.add_path_resolver('!t', [(str,)])\n    assert R.yaml_path_resolvers[((ScalarNode, True),), None] == '!t'\n\ndef test_add_path_resolver_invalid_node_checker():\n    R = _fresh_resolver_class()\n    with pytest.raises(ResolverError):\n        R.add_path_resolver('!t', [(int, None)])\n\ndef test_add_path_resolver_invalid_index_checker():\n    R = _fresh_resolver_class()\n    with pytest.raises(ResolverError):\n        R.add_path_resolver('!t', [1.5])\n\ndef test_add_path_resolver_invalid_kind():\n    R = _fresh_resolver_class()\n    with pytest.raises(ResolverError):\n        R.add_path_resolver('!t', [None], kind=object)\n\ndef test_add_path_resolver_accepts_none_kind():\n    R = _fresh_resolver_class()\n    R.add_path_resolver('!n', [None], kind=None)\n    assert R.yaml_path_resolvers[((None, None),), None] == '!n'\n",
+    "generatedCount": 10,
+    "keptCount": 7,
+    "tokens": [
+      802,
+      672
+    ],
+    "synthTimeS": 9.89
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Decision logic dropped excessively across caller + helpers (before=14, after_combined=9; need >= 12).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_normalize_node_kind', '_normalize_path_element', '_normalize_path_checker'] extracted cleanly; entry decisionNodes 14->1, combined=13.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

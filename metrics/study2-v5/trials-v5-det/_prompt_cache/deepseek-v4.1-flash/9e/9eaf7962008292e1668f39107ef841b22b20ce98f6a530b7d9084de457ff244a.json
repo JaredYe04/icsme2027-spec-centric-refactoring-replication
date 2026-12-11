@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"boltons/strutils.py\", \"symbol\": \"singularize\", \"action\": \"replace\", \"code\": \"def singularize(word):\\n    \\\"\\\"\\\"Semi-intelligently converts an English plural *word* to its\\n    singular form, preserving case pattern.\\n\\n    >>> singularize('chances')\\n    'chance'\\n    >>> singularize('Activities')\\n    'Activity'\\n    >>> singularize('Glasses')\\n    'Glass'\\n    >>> singularize('FEET')\\n    'FOOT'\\n\\n    \\\"\\\"\\\"\\n    orig_word, word = word, word.strip().lower()\\n    if not word or word in _IRR_S2P:\\n        return orig_word\\n\\n    singular = _singularize_lookup(word)\\n    if singular is None:\\n        return orig_word\\n    return _match_case(orig_word, singular)\"}, {\"path\": \"boltons/strutils.py\", \"symbol\": \"singularize\", \"action\": \"insert_before\", \"code\": \"def _singularize_lookup(word):\\n    irr = _IRR_P2S.get(word)\\n    if irr is not None:\\n        return irr\\n    if not word.endswith('s'):\\n        return None\\n    if len(word) == 2:\\n        return word[:-1]\\n    for pred, handler in _SING_RULES:\\n        if pred(word):\\n            return handler(word)\\n    return None\\n\\n\\n\"}]}",
+  "promptTokens": 3323,
+  "completionTokens": 344,
+  "latencyS": 1.734
+}

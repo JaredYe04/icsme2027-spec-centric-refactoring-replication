@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nconst slashDelimiter = '/'\n\nfunc hasPartialMatchBoundary(path string, matchedLength int) bool {\n\tif matchedLength < 0 || matchedLength > len(path) {\n\t\treturn false\n\t}\n\n\tswitch {\n\tcase matchedLength == len(path):\n\t\treturn true\n\tcase matchedLength == 0:\n\t\treturn false\n\tcase path[matchedLength-1] == slashDelimiter:\n\t\treturn true\n\tcase matchedLength < len(path) && path[matchedLength] == slashDelimiter:\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 248,
+  "completionTokens": 154,
+  "agentEditS": 2.1586
+}

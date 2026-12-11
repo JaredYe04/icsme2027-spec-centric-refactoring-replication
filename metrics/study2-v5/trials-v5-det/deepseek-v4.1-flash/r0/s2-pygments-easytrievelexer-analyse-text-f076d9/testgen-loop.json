@@ -1,0 +1,81 @@
+{
+  "task": "s2-pygments-easytrievelexer-analyse-text-f076d9",
+  "repo": "pygments/pygments",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 76.09,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 8->4, if 7->4).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 2,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 12047.0,
+    "checkS": 7.578,
+    "agentEditS": 22.013,
+    "totalS": 41.637
+  },
+  "tokens": {
+    "prompt": 8464,
+    "completion": 1954,
+    "total": 10418
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom pygments.lexers.scripting import EasytrieveLexer\n\ndef test_analyse_text_empty_string():\n    assert EasytrieveLexer.analyse_text('') == 0.0\n\ndef test_analyse_text_only_whitespace():\n    assert EasytrieveLexer.analyse_text('   \\n\\t\\n  ') == 0.0\n\ndef test_analyse_text_only_header_comment():\n    text = '* This is a header comment\\n* Another comment\\n'\n    assert EasytrieveLexer.analyse_text(text) == 0.0\n\ndef test_analyse_text_macro_without_header():\n    text = 'MACRO something\\n  body\\n'\n    result = EasytrieveLexer.analyse_text(text)\n    assert result == pytest.approx(0.4)\n\ndef test_analyse_text_macro_with_header_comment():\n    text = '* header comment\\nMACRO name\\n  body\\n'\n    result = EasytrieveLexer.analyse_text(text)\n    assert result == pytest.approx(0.8)\n\ndef test_analyse_text_job_only():\n    text = 'JOB input\\n  something\\n'\n    result = EasytrieveLexer.analyse_text(text)\n    assert result == pytest.approx(0.11)\n\ndef test_analyse_text_parm_job_without_proc():\n    text = 'PARM value\\nJOB input\\n'\n    result = EasytrieveLexer.analyse_text(text)\n    assert result == pytest.approx(0.5)\n",
+    "generatedCount": 10,
+    "keptCount": 7,
+    "tokens": [
+      808,
+      501
+    ],
+    "synthTimeS": 12.047
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 8->4, if 7->4).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 8->4, if 7->4).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

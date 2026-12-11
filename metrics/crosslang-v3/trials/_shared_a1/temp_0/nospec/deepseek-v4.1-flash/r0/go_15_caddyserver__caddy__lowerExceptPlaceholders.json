@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"strings\"\n\t\"unicode\"\n)\n\nfunc lowerExceptPlaceholders(s string) string {\n\tvar sb strings.Builder\n\tvar escaped, inPlaceholder bool\n\tfor _, ch := range s {\n\t\tif ch == '\\\\' && !escaped {\n\t\t\tescaped = true\n\t\t\tsb.WriteRune(ch)\n\t\t\tcontinue\n\t\t}\n\t\tif ch == '{' && !escaped {\n\t\t\tinPlaceholder = true\n\t\t}\n\t\tif ch == '}' && inPlaceholder && !escaped {\n\t\t\tinPlaceholder = false\n\t\t}\n\t\tswitch {\n\t\tcase inPlaceholder:\n\t\t\tsb.WriteRune(ch)\n\t\tdefault:\n\t\t\tsb.WriteRune(unicode.ToLower(ch))\n\t\t}\n\t\tescaped = false\n\t}\n\treturn sb.String()\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 305,
+  "completionTokens": 967,
+  "agentEditS": 45.4475
+}

@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(text):\\n        return sum(0.1 for token in CarbonLexer._ANALYSE_TOKENS if token in text)\"}]}",
+  "promptTokens": 1341,
+  "completionTokens": 75,
+  "latencyS": 1.344
+}

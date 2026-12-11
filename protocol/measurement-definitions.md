@@ -1,36 +1,69 @@
 # Measurement Definitions
 
-These definitions match Section III and Section IV of the submission.
+These definitions match Section IV of the submission (`paper/icsme2027/sections/04-design.tex`) and the unified Route-A metrics schema (`metrics/final-stats-route-a.json`).
 
-## Controlled Multi-Language Conditions (Six Conditions, `T = 0`)
+## Study 1 — Prevalence & Deterministic Checker Validation
 
-| JSON Label | Paper Name | Meaning |
-|---|---|---|
-| `baseline` | Code and task only | Source code, task prompt, and public tests |
-| `doc-assisted` | Code and documentation | Adds comments and docstrings |
-| `nl-contract` | Natural-language specification | Prose summary of decision rules before editing |
-| `spec-context` | Structured specification | Machine-readable behavior specification before editing without post-edit checking |
-| `checker-only` | Checker only | No upfront specification; post-edit differential checking with counterexample mismatch feedback |
-| `full` | RefactorSeal | Structured specification and return rules before editing, post-edit checking, and rule-level revision feedback |
+- **Commit mining & blind-spot audit**: Scans `800` keyword-matched refactoring commits across `26` open-source repositories (`485` Python across `18` repositories, `315` JavaScript/TypeScript across `8` repositories) and audits `78` qualified Python tasks (`52` historical, `26` repository-derived) across `23` repositories for native test blind spots (`47/78 = 60.3%`).
+- **Deterministic checker validation (`0` LLM calls)**: Evaluates `128` standalone paired cross-language edits (`32` each in Python, JS/TS, Java, and Go; `16` safe rewrites + `16` single-boundary or default-answer regressions per language) using polyglot AST rule extraction and specification-guided differential checking (`<= 96` probes synthesized on concise snippets vs. `32` in Study 2 and `24` in Study 3; `TP=64`, `TN=64`, `FP=0`, `FN=0`, precision `1.0`, recall `1.0`, `0.0%` FPR).
 
-## Original Python Repository Conditions (Five Conditions, `T = 0`)
+## Study 2A — Escaping-Regression Detection Benchmark
 
-| JSON Label | Paper Name | Meaning |
-|---|---|---|
-| `project-tests` | Ordinary refactoring | Source code, neutral task instructions, and project tests |
-| `spec-before-edit` | Specification before editing | Extracted behavior specification provided up front without post-edit checking |
-| `llm-regtest` | LLM regression tests (Choi et al.) | External baseline: pre-refactoring LLM-generated pytest regression tests (baseline-filtered) gating refactoring alongside project tests |
-| `checker-only` | Checker only | No upfront specification; post-edit checking on $X_f$ with counterexample I/O feedback and no rule attribution |
-| `full-lifecycle` | RefactorSeal | Extracted specification guides editing and checks revised code after each edit with rule-level feedback |
+Evaluates behavioral regression detectors over `90` Python decision-function tasks across `24` repositories (`45` **Full-Suite** with native `pytest` suites showing verified blind spots, `45` **Sparse-Smoke** with `2`--`7` [median `6`] visible smoke checks hiding the full `pytest` suite and $O_{\mathrm{eval}}$; `32` `consolidate_dispatch`, `30` `extract_decision_helper`, `28` `flatten_nested_conditionals`).
 
-## Scoring Criteria
+- **Non-equivalent mutants escaping $P_t(e)$ (`148` positives)**: AST refactoring mutants across four defect families (`47` `dispatch_fallback`, `42` `branch_boundary`, `23` `guard_negation`, `36` `default_return_value`) — comprising `116` structural AST logic mutants and `32` `unhashable_none_dispatch` entry type-guard mutants (nested under `dispatch_fallback` alongside `15` structural key/fallback mutants) — that parse cleanly, pass visible $P_t(e)$ (`91` in **Full-Suite**, `57` in **Sparse-Smoke**), and differ from the unmodified function on held-out $O_{\mathrm{eval}}$ (out of `508` valid non-equivalent mutants from `1,136` generated candidates, with `360` caught by $P_t(e)$: `186` Full-Suite + `174` Sparse-Smoke).
+- **Verified equivalent refactorings (`318` negatives across `76` unique LLM negative tasks)**: Semantics-preserving refactorings (`177` deterministic AST micro-rewrites using double-negation wrapping, temporary return-variable hoisting, and unreachable dead guards, plus `141` real Attempt-1 LLM refactorings across `76` unique tasks verified equivalent against $O_{\mathrm{eval}}$) used to measure exact false-positive rate (`FPR`).
+- **Exploratory Attempt-1 LLM silent regressions (`18` archived failures across `8` unique tasks)**: Historical Attempt-1 LLM patches from `ordinary` and `spec-before-edit` trial logs that passed $P_t(e)$ while silently regressing on $O_{\mathrm{eval}}$ (`rsExtraObs` catches `4/18 = 22.2%` instances and `4/8 = 50.0%` unique tasks).
+- **Signature-type-aware probe filtering & exception normalization**: `spec_input_synthesizer.py` (`_annotation_forbids_unhashable`, plus `bool_indices` restriction to `(None, 0, 1, "", [], {})`) checks parameter type annotations before emitting unhashable or `None` sentinel probes, preserving `0.00%` FPR (`0/318`) in Study 2A; `_outcomes_match_v2` tolerates differing CPython wording only when both original $f(x)$ and $f_e(x)$ raise an identical non-explicit runtime error class (`TypeError` or `AttributeError`) without explicit `raise` statements in the source module's AST. Note also that Study 3's held-out $O_{\mathrm{eval}}$ (`20`--`24` checks, configured with `max_keep=24` in `build_crosslang_real.py` matching `run_crosslang_v2.py` and `crosslang-v3/manifest.json`) invokes the same upstream polyglot AST literal extractor over `source_text` before canonical deduplication enforces $\mathrm{canonical}(P_t \cup X_f) \cap \mathrm{canonical}(O_{\mathrm{eval}}) = \varnothing$.
+- **Detectors compared (`<= 32` inputs, `0%` overlap with $O_{\mathrm{eval}}$)**:
+  - `b3ExtraObs`: Black-box seed perturbation and Hypothesis sampling (`blind_random_diff_inputs`, `0` LLM calls, up to `32` inputs, isolated from source AST, Z3, and execution-trace coverage loops).
+  - `covFuzzExtraObs`: Deterministic zero-LLM execution-trace coverage-guided fuzzer (`coverage_guided_diff_inputs`, `0` LLM calls, up to `32` inputs expanding trace branch coverage from visible seeds).
+  - `LLM-TestGen`: Zero-leakage LLM-generated differential edge-case input suite (`DeepSeek V4.1 Flash` and `Qwen 3.8 Flash Next`, `1` call per task = `90` calls per model, up to `32` inputs).
+  - `rsExtraObs` (**RefactorSeal**): Deterministic specification-guided input synthesis (`0` LLM calls, boundary/Z3/coupled/conflict strategies with signature-type-aware probe filtering, up to `32` inputs).
 
-- **Success**: The coding agent modifies the target code, passes all public or project tests used for the task, and preserves the original results in additional behavioral checks (disjoint held-out checks in original repositories).
-- **Silent behavioral regression**: An edit that passes all tests used for the task while altering an original result on an additional behavioral check.
+## Study 2B — In-Repository Python End-to-End Evaluation (Six Conditions, $B = 4$)
 
-## Mapping to Research Questions
+Evaluates the same `90` Python tasks across `24` repositories (`45` **Full-Suite**, `45` **Sparse-Smoke**) under equal editing budget ($B = 4$ attempts, deterministic decoding $T = 0.0$, shared focused context, shared AST structural localization, and shared read-only original entry retry reference snippets when modified) for both models (`1,080` trials total).
 
-- **RQ1 (Completion across approaches)**: Completion counts across the 27 controlled test-blind-spot tasks (`15` library, `12` four-language template) and 47 original Python repository tasks (`20` repositories), plus independent patch review (`128` patches).
-- **RQ2 (Effect of test coverage)**: Comparison between the 112 non-blind-spot controlled tasks (where public tests catch regressions) and the 27 test-blind-spot tasks.
-- **RQ3 (Silent behavioral regressions)**: Count of edits passing all tests while altering original results.
-- **RQ4 (Runtime cost and revision effort)**: Mean specification recovery time, post-edit checking time, coding time, and retries/attempts.
+- **Dispatch Rule Table contract rendering**: `spec_normalizer.py` (`format_behavior_contract`) formats upfront specifications for `consolidate_dispatch` / `declarative_rule_table` tasks with a dispatch-table directive (`Dispatch Rule Table — implement using a dict/tuple lookup table, mapping, or helper loop rather than an if/elif chain`) so upfront specifications reinforce rather than conflict with structural consolidation.
+- **Symmetric `(model, T, prompt)` and Attempt-1 caching (`_prompt_cache` & `_shared_a1`)**:
+  - `run_study2_full.py` wraps LLM calls in `_PromptCachingPool`, a thread-safe arm-agnostic content-addressed cache (`trials-v5-det/_prompt_cache/`) keyed by `(api_model, temperature, max_tokens, system, prompt)` SHA-256 at `T = 0.0` so identical prompts receive deterministic identical completions across all conditions.
+  - Temperature-isolated Attempt-1 responses are additionally cached under `trials-v5-det/_shared_a1/` keyed by `(a1_group, model, run_idx, task_id, temperature)`:
+    - `use_spec_upfront = True` (`a1_group = "spec"`): shared across `spec-before-edit`, `refactorseal-no-rule-fb`, and `refactorseal`.
+    - `use_spec_upfront = False` (`a1_group = "nospec"`): shared across `ordinary`, `testgen-loop`, and `diff-check-only`.
+    - For `testgen-loop`, the `1` pre-edit LLM regression-test synthesis call (`meanTestGenCalls = 1.0`) is counted in `meanCalls = meanEditCalls + meanTestGenCalls`.
+
+| JSON Label | Paper Name | Upfront $S_f$ | Post-Edit $X_f$ | Rule Feedback | Description |
+|---|---|---|---|---|---|
+| `ordinary` | Ordinary | No | No | No | Base prompt, shared AST localization, retry reference snippet, and visible tests $P_t(e)$ |
+| `testgen-loop` | TestGen-Loop | No | No | No | Prompts the evaluated LLM before editing for pytest regression tests, AST-prunes failing tests on original code, and runs kept tests alongside $P_t(e)$ |
+| `spec-before-edit` | Spec-before-Edit | Yes | No | No | Normalized Agile-SOFL behavior specification before editing without post-edit $X_f$ checking (Phase B ablation) |
+| `diff-check-only` | Diff-Check-Only | No | $X_f^{\mathrm{blind}}$ | No | No upfront rules; structural-first gating $M_t(e)$, post-edit check against blind fuzzing suite $X_f^{\mathrm{blind}}$ (`<= 32` inputs), raw mismatches, and rollback |
+| `refactorseal-no-rule-fb` | No-Rule-FB | Yes | $X_f$ | No | Upfront behavior specification, shared structural-first gating $M_t(e)$, and deterministic spec-guided $X_f$ check (`<= 32` inputs) with rollback, omitting CFG tags, rule-ID attribution, and the anti-overfitting directive (rule-feedback ablation) |
+| `refactorseal` | RefactorSeal | Yes | $X_f$ | Yes | Full closed loop: upfront behavior specification, shared structural-first gating $M_t(e)$, deterministic spec-guided $X_f$ check (`0` LLM calls), 3-part rollback delta, CFG-aware rule-ID attribution, and anti-overfitting directive |
+
+## Study 3 — Cross-Language Generalization (Four Conditions, $B = 4$)
+
+Evaluates `ordinary`, `spec-before-edit`, `diff-check-only`, and `refactorseal` across `120` real-source functions from `59` open-source repositories in Python, JavaScript/TypeScript, Java, and Go (`30` tasks per language; `36` `guard_clauses`, `47` `extract_helper`, `37` `consolidate_dispatch`; `960` trials total at $B = 4, T = 0.0$). Each task enforces `2`--`5` nominal public checks as $P_t(e)$ (`mean 39.1%`, `median 38.2%` rule-line coverage), `<= 24` probes in coverage-guided $X_f^{\mathrm{blind}}$ or $X_f$, and `20`--`24` (`16`--`24` protocol bound) strictly disjoint held-out checks in $O_{\mathrm{eval}}$ (in Study 2, $O_{\mathrm{eval}}$ combines high-budget Hypothesis sampling with independent AST branch-edge/constant harvesting kept strictly disjoint from $X_f$). Shared Attempt-1 caching (`_shared_a1`) pairs `ordinary` with `diff-check-only` (`nospec`) and `spec-before-edit` (`use_spec_upfront = True`) with `refactorseal` (`spec`).
+
+## Scoring Criteria, Strict Zero-Leakage Oracle, and Statistical Tests
+
+- **True pass (`truePass`)**:
+  - In Study 2B: edit parses cleanly, passes structural verification $M_t(e)$ (`final.structure`), passes the repository's native `pytest` suite (`final.devPytestOk`), and agrees with the unmodified function on every check in the strictly disjoint held-out oracle $O_{\mathrm{eval}}$ (`final.evalAgrees`).
+  - In Study 3: edit parses cleanly, passes $M_t(e)$ (`final.structure`), passes nominal public checks $P_t(e)$ (`final.tests`), and agrees on every check in $O_{\mathrm{eval}}$ (`final.evalAgrees`).
+  - Across both studies, zero leakage is enforced prior to execution: $\mathrm{canonical}(P_t \cup X_f^{\mathrm{blind}} \cup X_f) \cap \mathrm{canonical}(O_{\mathrm{eval}}) = \varnothing$.
+- **Behavioral pass given structure (`behGivenStruct`)**: Conditional behavioral agreement (`devPytestOk` and `evalAgrees`) among structurally verified edits (`final.structure == True`).
+- **Composite silent behavioral regression (`silentRegression`)**:
+  - In Study 2B: `final.structure and final.testsActual and (not final.devPytestOk or not final.evalAgrees)` — the edit passes structural verification $M_t(e)$ and the arm's visible test oracle $P_t(e)$ (`testsActual`: native `pytest` in **Full-Suite**, nominal smoke checks in **Sparse-Smoke**, plus kept generated tests in `testgen-loop`), yet fails either hidden full repository `pytest` or $O_{\mathrm{eval}}$. `srBreakdown` decomposes each regression into `evalMismatch` (`evalSilentRegression` with `evalMismatches > 0`), `evalUnavailableOrCrash` (`evalSilentRegression` with `evalMismatches == 0`), and `devPytestOnly` (`evalAgrees` holds while full repository `pytest` fails).
+  - In Study 3: `final.structure and final.tests and not final.evalAgrees`.
+- **Overfitting to $X_f$ (`overfitToXf`)**: Edit passes $M_t(e)$, visible checks $P_t(e)$, and check input set $X_f$ (`X_f^{\mathrm{blind}}` or `X_f`), while still failing `devPytestOk` or $O_{\mathrm{eval}}$.
+- **Hypothesis tests and multiplicity adjustment**:
+  - Per-model comparisons use exact two-sided McNemar binomial tests (`mcnemar`) on discordant `(RefactorSeal, baseline)` task pairs, with Holm--Bonferroni adjusted `pValueHolm` across the baseline contrasts.
+  - Pooled cross-model comparisons (`taskLevelTests`) avoid treating repeated model runs on the same task as independent clusters by summing binary task outcomes across the two models per independent task (`N = 90` in Study 2B, `N = 120` in Study 3), yielding paired per-task score differences in `{-2, -1, 0, +1, +2}`, and running cluster-free exact two-sided Sign tests (`signPValue`, `signPValueHolm`) and deterministic tie- and continuity-corrected two-sided Wilcoxon signed-rank tests (`wilcoxonPValue`, `wilcoxonPValueHolm`) with Holm--Bonferroni correction.
+
+## Mapping to Research Questions (RQ1--RQ4)
+
+- **RQ1 (Prevalence & Deterministic Checker Soundness)**: Commit prevalence (`372/800 = 46.5%` across `26` repos), native test blind spots (`47/78 = 60.3%` across `23` repos), and zero-LLM deterministic checker validation (`128` paired cross-language edits with `<= 96` probes, `100%` precision and recall, `0.0%` FPR).
+- **RQ2 (Study 2A Escaping-Defect Detection)**: Escaping-regression detection across `148` $P_t(e)$-escaping AST mutants and `318` verified equivalent refactorings across `76` unique LLM negative tasks (`177` AST + `141` LLM first-try passes), plus `18` archived Attempt-1 LLM silent regressions across `8` unique tasks (`4/18`, `4/8 = 50.0%` caught by `rsExtraObs`), comparing `b3ExtraObs`, `covFuzzExtraObs`, zero-leakage `LLM-TestGen`, and `rsExtraObs` (`0` LLM calls, `82.43%` TPR, `0.00%` FPR, `90.37%` F1).
+- **RQ3 (Study 2B + Study 3 End-to-End Behavioral Preservation)**: Equal-budget ($B=4$) end-to-end `truePass`, `firstTryPass`, `behGivenStruct`, composite `silentRegression`, and `overfitToXf` across Study 2B (`1,080` Python repository trials, `84.44%` pooled true pass) and Study 3 (`960` cross-language trials across Python, JS/TS, Java, Go, `88.75%` pooled true pass), with per-model exact McNemar tests and cluster-free $N=90$/$N=120$ task-level Sign and Wilcoxon signed-rank tests with Holm--Bonferroni correction.
+- **RQ4 (Category/Cohort/Language Stratification, Ablations, & Cost)**: Stratification by refactoring category (`consolidate_dispatch`, `flatten_nested_conditionals`, `extract_decision_helper`, `guard_clauses`, `extract_helper`), test suite density (**Full-Suite** vs. **Sparse-Smoke**), language (Python, JS/TS, Java, Go), and mutant family (`dispatch_fallback`, `branch_boundary`, `guard_negation`, `default_return_value`); ablations isolating upfront $S_f$ (`Spec-before-Edit`), blind checking (`Diff-Check-Only`), and CFG-aware rule feedback (`No-Rule-FB` vs. `RefactorSeal`); static specification recovery latency (`29.84 ms` Study 2 mean, `559.11 ms` Study 3 mean); and LLM calls, tokens, and wall-time cost.

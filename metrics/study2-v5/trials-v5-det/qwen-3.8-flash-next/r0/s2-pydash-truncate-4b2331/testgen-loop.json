@@ -1,0 +1,71 @@
+{
+  "task": "s2-pydash-truncate-4b2331",
+  "repo": "dgilland/pydash",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 100.0,
+  "coverageBin": ">=90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 3->1, if 3->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 4953.0,
+    "checkS": 2.939,
+    "agentEditS": 3.89,
+    "totalS": 11.782
+  },
+  "tokens": {
+    "prompt": 3254,
+    "completion": 1305,
+    "total": 4559
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import re\nimport pytest\nfrom pydash.strings import truncate\n\ndef test_truncate_short_string_unchanged():\n    \"\"\"String shorter than length is returned as-is.\"\"\"\n    assert truncate('hello', 10) == 'hello'\n\ndef test_truncate_exact_length_unchanged():\n    \"\"\"String exactly equal to length is returned as-is.\"\"\"\n    assert truncate('12345', 5) == '12345'\n\ndef test_truncate_default_length_and_omission():\n    \"\"\"Default length=30 and omission='...'.\"\"\"\n    text = 'a' * 40\n    result = truncate(text)\n    assert result == 'a' * 27 + '...'\n    assert len(result) == 30\n\ndef test_truncate_custom_omission():\n    \"\"\"Custom omission string is appended.\"\"\"\n    result = truncate('hello world', 5, omission='..')\n    assert result == 'hel..'\n\ndef test_truncate_omission_longer_than_length():\n    \"\"\"When omission length >= length, text portion is empty.\"\"\"\n    result = truncate('hello world', 2)\n    assert result == '...'\n\ndef test_truncate_separator_string():\n    \"\"\"Truncation respects string separator.\"\"\"\n    result = truncate('hello world', 10, separator=' ')\n    assert result == 'hello...'\n\ndef test_truncate_separator_string_no_match():\n    \"\"\"When separator not found in prefix, truncates at text_len.\"\"\"\n    result = truncate('abcdefghij', 8, separator=' ')\n    assert result == 'abcde...'\n\ndef test_truncate_non_string_text():\n    \"\"\"Non-string text is converted via to_string.\"\"\"\n    result = truncate(12345678901234, 8)\n    assert result == '12345...'\n\ndef test_truncate_empty_string():\n    \"\"\"Empty string is returned as-is (len 0 <= any length).\"\"\"\n    assert truncate('', 5) == ''\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      673,
+      664
+    ],
+    "synthTimeS": 4.953
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 3->1, if 3->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

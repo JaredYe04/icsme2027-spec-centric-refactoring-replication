@@ -1,0 +1,71 @@
+{
+  "task": "s2-idna-incrementalencoder--buffer-e-cbebcd",
+  "repo": "kjd/idna",
+  "category": "flatten_nested_conditionals",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 90.0,
+  "coverageBin": ">=90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->1, if 4->1).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 14500.0,
+    "checkS": 3.781,
+    "agentEditS": 10.74,
+    "totalS": 29.021
+  },
+  "tokens": {
+    "prompt": 2906,
+    "completion": 1330,
+    "total": 4236
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom idna.codec import IncrementalEncoder\nfrom idna import IDNAError\n\ndef _make_encoder():\n    return IncrementalEncoder()\n\ndef test_buffer_encode_empty_data():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('', 'strict', False)\n    assert result_bytes == b''\n    assert size == 0\n\ndef test_buffer_encode_unsupported_errors():\n    enc = _make_encoder()\n    with pytest.raises(IDNAError):\n        enc._buffer_encode('example', 'ignore', False)\n\ndef test_buffer_encode_simple_ascii():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('example', 'strict', True)\n    assert result_bytes == b'example'\n    assert size == len('example')\n\ndef test_buffer_encode_unicode_uses_punycode():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('münchen', 'strict', True)\n    assert result_bytes == b'xn--mnchen-3ya'\n    assert size == len('münchen')\n\ndef test_buffer_encode_multiple_labels():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('a.b.c', 'strict', True)\n    assert result_bytes == b'a.b.c'\n    assert size == len('a.b.c')\n\ndef test_buffer_encode_trailing_dot_final():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('example.', 'strict', True)\n    assert result_bytes == b'example.'\n    assert size == len('example.')\n\ndef test_buffer_encode_non_final_incomplete_label_dropped():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('ab.cd', 'strict', False)\n    assert result_bytes == b'ab.'\n    assert size == len('ab.')\n\ndef test_buffer_encode_non_final_single_label_dropped_entirely():\n    enc = _make_encoder()\n    result_bytes, size = enc._buffer_encode('abc', 'strict', False)\n    assert result_bytes == b''\n    assert size == 0\n\ndef test_buffer_encode_domain_too_long():\n    enc = _make_encoder()\n    long_label = 'a' * 64\n    data = '.'.join([long_label] * 5)\n    with pytest.raises(IDNAError):\n        enc._buffer_encode(data, 'strict', True)\n\ndef test_buffer_encode_254_allowed_with_trailing_dot():\n    enc = _make_encoder()\n    label = 'a' * 63\n    data = '.'.join([label] * 3) + '.'\n    result_bytes, size = enc._buffer_encode(data, 'strict', True)\n    assert result_bytes.endswith(b'.')\n    assert size == len(data)\n\ndef test_buffer_encode_non_final_allows_254_potential():\n    enc = _make_encoder()\n    data = 'a' * 200\n    result_bytes, size = enc._buffer_encode(data, 'strict', False)\n    assert result_bytes == b''\n    assert size == 0\n",
+    "generatedCount": 11,
+    "keptCount": 11,
+    "tokens": [
+      547,
+      805
+    ],
+    "synthTimeS": 14.5
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->1, if 4->1).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

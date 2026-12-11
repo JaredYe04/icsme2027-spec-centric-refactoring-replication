@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def _get_adjusted_offsets(utcoffsets, trans_idx):\n    \"\"\"Determine the pair of UTC offsets for the initial transition.\n\n    If there is more than one transition, the two relevant offsets are\n    swapped so that the smaller one is assigned to ``offset_0`` and the\n    larger to ``offset_1``.  When there is only one offset, both\n    variables receive the same value.\n    \"\"\"\n    if len(utcoffsets) > 1:\n        offset_0 = utcoffsets[0]\n        offset_1 = utcoffsets[trans_idx[0]]\n        if offset_1 > offset_0:\n            offset_1, offset_0 = offset_0, offset_1\n    else:\n        offset_0 = offset_1 = utcoffsets[0]\n    return offset_0, offset_1\n\n\ndef _ts_to_local(trans_idx, trans_list_utc, utcoffsets):\n    \"\"\"Generate number of seconds since 1970 *in the local time*.\n\n    This is necessary to easily find the transition times in local time\"\"\"\n    if not trans_list_utc:\n        return [[], []]\n\n    # Start with the timestamps and modify in-place\n    trans_list_wall = [list(trans_list_utc), list(trans_list_utc)]\n\n    offset_0, offset_1 = _get_adjusted_offsets(utcoffsets, trans_idx)\n\n    trans_list_wall[0][0] += offset_0\n    trans_list_wall[1][0] += offset_1\n\n    for i in range(1, len(trans_idx)):\n        offset_0 = utcoffsets[trans_idx[i - 1]]\n        offset_1 = utcoffsets[trans_idx[i]]\n\n        if offset_1 > offset_0:\n            offset_1, offset_0 = offset_0, offset_1\n\n        trans_list_wall[0][i] += offset_0\n        trans_list_wall[1][i] += offset_1\n\n    return trans_list_wall\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 480,
+  "completionTokens": 481,
+  "agentEditS": 5.6117
+}

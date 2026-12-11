@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "def _ts_to_local(trans_idx, trans_list_utc, utcoffsets):\n    \"\"\"Generate number of seconds since 1970 *in the local time*.\n\n    This is necessary to easily find the transition times in local time\"\"\"\n    if not trans_list_utc:\n        return [[], []]\n\n    # Start with the timestamps and modify in-place\n    trans_list_wall = [list(trans_list_utc), list(trans_list_utc)]\n\n    def _sorted_offsets(idx):\n        if len(utcoffsets) > 1:\n            offset_0 = utcoffsets[0]\n            offset_1 = utcoffsets[trans_idx[0]]\n        else:\n            offset_0 = offset_1 = utcoffsets[0]\n\n        if offset_1 > offset_0:\n            offset_1, offset_0 = offset_0, offset_1\n\n        return offset_0, offset_1\n\n    def _pairwise_offsets(i):\n        offset_0 = utcoffsets[trans_idx[i - 1]]\n        offset_1 = utcoffsets[trans_idx[i]]\n\n        if offset_1 > offset_0:\n            offset_1, offset_0 = offset_0, offset_1\n\n        return offset_0, offset_1\n\n    offset_0, offset_1 = _sorted_offsets(0)\n    trans_list_wall[0][0] += offset_0\n    trans_list_wall[1][0] += offset_1\n\n    for i in range(1, len(trans_idx)):\n        offset_0, offset_1 = _pairwise_offsets(i)\n        trans_list_wall[0][i] += offset_0\n        trans_list_wall[1][i] += offset_1\n\n    return trans_list_wall\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 150,
+  "completionTokens": 452,
+  "agentEditS": 2.6048
+}

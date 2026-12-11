@@ -1,0 +1,6 @@
+{
+  "text": "Looking at the original `analyse_text`, it has 10 sequential `if` checks for keywords, summing 0.1 for each match. The previous attempt's bug was missing `self` in the method signature (causing `analyse_text` to be treated as a static method, breaking the lexer). I'll refactor using a class-level keyword tuple and a loop-based sum comprehension as the dispatch mechanism.\n\n{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    _CARBON_ANALYSE_KEYWORDS = (\\n        'forall', 'type', 'Self', 'observe', 'package',\\n        'library', 'choice', 'addr', 'constraint', 'impl',\\n    )\\n\\n    def analyse_text(self, text):\\n        return sum(0.1 for kw in self._CARBON_ANALYSE_KEYWORDS if kw in text)\"}]}",
+  "promptTokens": 1546,
+  "completionTokens": 214,
+  "latencyS": 2.375
+}

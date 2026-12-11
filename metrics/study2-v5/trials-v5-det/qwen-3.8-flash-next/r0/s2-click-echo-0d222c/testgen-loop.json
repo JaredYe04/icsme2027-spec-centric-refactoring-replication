@@ -1,0 +1,71 @@
+{
+  "task": "s2-click-echo-0d222c",
+  "repo": "pallets/click",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 86.36,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_write_echo_output'] extracted cleanly; entry decisionNodes 13->10, combined=13.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3781.0,
+    "checkS": 2.679,
+    "agentEditS": 5.838,
+    "totalS": 12.298
+  },
+  "tokens": {
+    "prompt": 2365,
+    "completion": 1655,
+    "total": 4020
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import io\nimport pytest\nfrom click.utils import echo\n\ndef test_echo_none_message_prints_empty_line():\n    buf = io.StringIO()\n    echo(None, file=buf)\n    assert buf.getvalue() == '\\n'\n\ndef test_echo_string_message_with_default_nl():\n    buf = io.StringIO()\n    echo('hello', file=buf)\n    assert buf.getvalue() == 'hello\\n'\n\ndef test_echo_string_message_without_nl():\n    buf = io.StringIO()\n    echo('hello', file=buf, nl=False)\n    assert buf.getvalue() == 'hello'\n\ndef test_echo_non_string_message_converted_to_str():\n    buf = io.StringIO()\n    echo(42, file=buf)\n    assert buf.getvalue() == '42\\n'\n\ndef test_echo_bytes_message_to_binary_file():\n    buf = io.BytesIO()\n    echo(b'binary', file=buf, nl=False)\n    assert buf.getvalue() == b'binary'\n\ndef test_echo_bytes_message_with_nl_to_binary_file():\n    buf = io.BytesIO()\n    echo(b'binary', file=buf, nl=True)\n    assert buf.getvalue() == b'binary\\n'\n\ndef test_echo_bytearray_message_with_nl_to_binary_file():\n    buf = io.BytesIO()\n    echo(bytearray(b'arr'), file=buf, nl=True)\n    assert buf.getvalue() == b'arr\\n'\n\ndef test_echo_err_true_uses_stderr(capsys):\n    echo('error msg', err=True)\n    captured = capsys.readouterr()\n    assert captured.out == ''\n    assert captured.err == 'error msg\\n'\n\ndef test_echo_color_strip_ansi_when_color_false():\n    buf = io.StringIO()\n    echo('\\x1b[31mred\\x1b[0m', file=buf, color=False)\n    assert buf.getvalue() == 'red\\n'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      981,
+      458
+    ],
+    "synthTimeS": 3.781
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_write_echo_output'] extracted cleanly; entry decisionNodes 13->10, combined=13.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/attr/_make.py\", \"symbol\": \"_determine_attrs_eq_order\", \"action\": \"replace\", \"code\": \"def _determine_attrs_eq_order(cmp, eq, order, default_eq):\\n    \\\"\\\"\\\"\\n    Validate the combination of *cmp*, *eq*, and *order*. Derive the effective\\n    values of eq and order.  If *eq* is None, set it to *default_eq*.\\n    \\\"\\\"\\\"\\n    for handler in _ATTRS_EQ_ORDER_HANDLERS:\\n        result = handler(cmp, eq, order, default_eq)\\n        if result is not None:\\n            return result\\n\\n    return _resolve_eq_order(eq, order, default_eq)\\n\"}, {\"path\": \"src/attr/_make.py\", \"before\": \"_ATTRS_EQ_ORDER_HANDLERS = (\\n    _handle_cmp_mixing,\\n    _handle_eq_order_defaults,\\n)\\n\", \"after\": \"def _handle_cmp_mixing(cmp, eq, order, default_eq):\\n    \\\"\\\"\\\"\\n    Reject mixing *cmp* with *eq*/*order* and give *cmp* precedence.\\n    \\\"\\\"\\\"\\n    if cmp is not None:\\n        if any((eq is not None, order is not None)):\\n            msg = \\\"Don't mix `cmp` with `eq' and `order`.\\\"\\n            raise ValueError(msg)\\n\\n        return cmp, cmp\\n\\n    return None\\n\\n\\n_ATTRS_EQ_ORDER_HANDLERS = (_handle_cmp_mixing,)\\n\"}]}",
+  "promptTokens": 2112,
+  "completionTokens": 369,
+  "latencyS": 2.313
+}

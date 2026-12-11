@@ -1,0 +1,91 @@
+{
+  "task": "babel-parse-pattern-sigdigits",
+  "repo": "python-babel/babel",
+  "category": "consolidate_dispatch",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 66.67,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": true,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 7 to entry=0 (total=0).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": true,
+    "evalAgrees": false,
+    "evalMismatches": 1,
+    "answerCheck": "changed",
+    "taskPass": false
+  },
+  "attemptsUsed": 3,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 9672.0,
+    "checkS": 3.867,
+    "agentEditS": 34.129,
+    "totalS": 47.668
+  },
+  "tokens": {
+    "prompt": 6777,
+    "completion": 2105,
+    "total": 8882
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom babel.numbers import parse_pattern, NumberPattern\n\ndef test_parse_pattern_returns_input_if_already_pattern():\n    p = parse_pattern('#,##0.00')\n    assert isinstance(p, NumberPattern)\n    assert parse_pattern(p) is p\n\ndef test_parse_pattern_negative_subpattern():\n    p = parse_pattern('#,##0.00;(#,##0.00)')\n    assert p.prefix == ('', '(')\n    assert p.suffix == ('', ')')\n\ndef test_parse_pattern_exponent():\n    p = parse_pattern('0.###E0')\n    assert p.exp_prec == (1, 1)\n    assert p.exp_plus is False\n\ndef test_parse_pattern_exponent_plus():\n    p = parse_pattern('0E+0')\n    assert p.exp_prec == (1, 1)\n    assert p.exp_plus is True\n\ndef test_parse_pattern_no_exponent():\n    p = parse_pattern('#,##0')\n    assert p.exp_prec is None\n    assert p.exp_plus is None\n\ndef test_parse_pattern_significant_digits_error():\n    with pytest.raises(ValueError):\n        parse_pattern('@@@.0')\n\ndef test_parse_pattern_prefix_suffix():\n    p = parse_pattern('USD #,##0.00')\n    assert p.prefix[0] == 'USD '\n    assert p.suffix[0] == ''\n",
+    "generatedCount": 10,
+    "keptCount": 7,
+    "tokens": [
+      666,
+      451
+    ],
+    "synthTimeS": 9.672
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=2 [need<=5], after_total=9 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=1 [need<=5], after_total=9 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=0 (total=0).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

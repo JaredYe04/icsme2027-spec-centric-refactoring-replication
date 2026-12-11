@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\nimport shlex\n\ndef _less_uses_raw_mode(less_env: str, cmd_params: list[str]) -> bool:\n    \"\"\"Detect a raw-control-characters request in a ``less`` invocation.\n\n    Parses the tokens of the ``LESS`` environment variable and the command\n    line: only short-option clusters (``-R``, ``-rX``, ``-XrY``) and the\n    ``--raw-control-chars`` long option request raw mode. Filenames and\n    long-option values may carry the letter ``r`` without being such a\n    request.\n    \"\"\"\n    try:\n        env_tokens = shlex.split(less_env)\n    except ValueError:\n        # Unbalanced quotes make ``LESS`` unparsable: fall back to whitespace\n        # splitting rather than failing the pager over it.\n        env_tokens = less_env.split()\n    tokens = env_tokens + cmd_params\n\n    for token in tokens:\n        if token.startswith(\"--\"):\n            if token.casefold() == \"--raw-control-chars\":\n                return True\n            continue\n        if token.startswith(\"-\") and len(token) > 1 and \"r\" in token[1:].casefold():\n            return True\n\n    return False\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 420,
+  "completionTokens": 291,
+  "agentEditS": 4.8686
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"path/filepath\"\n)\n\nvar ignoredSuffixes = [...]string{\n\n\t\"~\", \".bak\", \".old\", \".orig\",\n\n\t\".dpkg-dist\", \".dpkg-old\", \".ucf-dist\", \".ucf-new\", \".ucf-old\",\n\n\t\".rpmnew\", \".rpmorig\", \".rpmsave\",\n\n\t\".in\",\n}\n\nfunc matchGlobs(globs []string, filename string) bool {\n\tpatterns := make([]string, 0, len(globs)*(1+len(ignoredSuffixes)))\n\tfor _, glob := range globs {\n\t\tpatterns = append(patterns, glob)\n\t\tfor _, suf := range &ignoredSuffixes {\n\t\t\tpatterns = append(patterns, glob+suf)\n\t\t}\n\t}\n\n\tfor _, pattern := range patterns {\n\t\tok, err := filepath.Match(pattern, filename)\n\t\tif err != nil {\n\t\t\tpanic(err)\n\t\t}\n\t\tif ok {\n\t\t\treturn true\n\t\t}\n\t}\n\treturn false\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 149,
+  "completionTokens": 289,
+  "agentEditS": 7.882
+}

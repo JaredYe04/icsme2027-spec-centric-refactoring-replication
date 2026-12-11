@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function skipCommentsAndWhitespace(input: string): string {\n  let pos: number = 0;\n  const len: number = input.length;\n\n  const isWhitespace = (ch: string): boolean =>\n    ch === \" \" || ch === \"\\t\" || ch === \"\\n\" || ch === \"\\r\";\n\n  while (pos < len) {\n    const ch: string = input[pos]!;\n\n    // Skip whitespace\n    if (isWhitespace(ch)) {\n      pos++;\n      continue;\n    }\n\n    // Skip single-line comment\n    if (ch === \"/\" && pos + 1 < len && input[pos + 1] === \"/\") {\n      pos += 2;\n      while (pos < len && input[pos] !== \"\\n\" && input[pos] !== \"\\r\") {\n        pos++;\n      }\n      continue;\n    }\n\n    // Skip multi-line comment\n    if (ch === \"/\" && pos + 1 < len && input[pos + 1] === \"*\") {\n      pos += 2;\n      while (pos + 1 < len) {\n        if (input[pos] === \"*\" && input[pos + 1] === \"/\") {\n          pos += 2;\n          break;\n        }\n        pos++;\n      }\n      if (pos + 1 >= len) {\n        pos = len;\n      }\n      continue;\n    }\n\n    // Not whitespace or comment\n    break;\n  }\n\n  return input.slice(pos);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 109,
+  "completionTokens": 366,
+  "agentEditS": 3.4624
+}

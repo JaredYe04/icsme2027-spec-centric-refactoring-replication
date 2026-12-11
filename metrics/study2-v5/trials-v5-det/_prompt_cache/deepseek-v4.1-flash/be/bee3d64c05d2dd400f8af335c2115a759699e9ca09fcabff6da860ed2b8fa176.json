@@ -1,0 +1,6 @@
+{
+  "text": "{\"edits\": [{\"path\": \"src/jinja2/filters.py\", \"symbol\": \"do_filesizeformat\", \"action\": \"replace\", \"code\": \"def do_filesizeformat(value: str | float | int, binary: bool = False) -> str:\\n    \\\"\\\"\\\"Format the value like a 'human-readable' file size (i.e. 13 kB,\\n    4.1 MB, 102 Bytes, etc).  Per default decimal prefixes are used (Mega,\\n    Giga, etc.), if the second parameter is set to `True` the binary\\n    prefixes are used (Mebi, Gibi).\\n    \\\"\\\"\\\"\\n    bytes = float(value)\\n    base = 1024 if binary else 1000\\n    prefixes = list(_filesize_prefixes[binary])\\n\\n    for predicate, formatter in (\\n        (lambda b: b == 1, lambda b: \\\"1 Byte\\\"),\\n        (lambda b: b < base, lambda b: f\\\"{int(b)} Bytes\\\"),\\n    ):\\n        if predicate(bytes):\\n            return formatter(bytes)\\n\\n    unit = base\\n    prefix = prefixes[0]\\n\\n    for i, p in enumerate(prefixes):\\n        unit = base ** (i + 2)\\n        prefix = p\\n\\n        if bytes < unit:\\n            break\\n\\n    return f\\\"{base * bytes / unit:.1f} {prefix}\\\"\\n\"}]}",
+  "promptTokens": 1757,
+  "completionTokens": 331,
+  "latencyS": 2.407
+}

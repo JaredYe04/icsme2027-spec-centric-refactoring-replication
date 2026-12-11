@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function eifelerRegelAppliesToNumber(number) {\n    number = parseInt(number, 10);\n\n    if (isNaN(number)) {\n        return false;\n    }\n\n    if (number < 0) {\n        // Negative Number --> always true\n        return true;\n    }\n\n    if (number < 10) {\n        // Only 1 digit\n        if (4 <= number && number <= 7) {\n            return true;\n        }\n        return false;\n    }\n\n    if (number < 100) {\n        // 2 digits\n        var lastDigit = number % 10,\n            firstDigit = number / 10;\n        if (lastDigit === 0) {\n            return eifelerRegelAppliesToNumber(firstDigit);\n        }\n        return eifelerRegelAppliesToNumber(lastDigit);\n    }\n\n    if (number < 10000) {\n        // 3 or 4 digits --> recursively check first digit\n        while (number >= 10) {\n            number = number / 10;\n        }\n        return eifelerRegelAppliesToNumber(number);\n    }\n\n    // Anything larger than 4 digits: recursively check first n-3 digits\n    number = number / 1000;\n    return eifelerRegelAppliesToNumber(number);\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 712,
+  "completionTokens": 320,
+  "agentEditS": 14.0046
+}

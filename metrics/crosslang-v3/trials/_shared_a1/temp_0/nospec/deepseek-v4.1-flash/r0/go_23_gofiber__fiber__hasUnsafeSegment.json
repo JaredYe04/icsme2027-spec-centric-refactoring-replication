@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nfunc hasUnsafeSegment(p []byte) bool {\n\tstart := 0\n\tfor i, c := range p {\n\t\tif c != '/' {\n\t\t\tcontinue\n\t\t}\n\t\tif i == start {\n\t\t\tif start <= 0 {\n\t\t\t\tstart = i + 1\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\treturn true\n\t\t}\n\t\tif last := p[i-1]; last == '.' || last == ' ' {\n\t\t\treturn true\n\t\t}\n\t\tstart = i + 1\n\t}\n\n\treturn start < len(p) && (p[len(p)-1] == '.' || p[len(p)-1] == ' ')\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 250,
+  "completionTokens": 182,
+  "agentEditS": 1.373
+}

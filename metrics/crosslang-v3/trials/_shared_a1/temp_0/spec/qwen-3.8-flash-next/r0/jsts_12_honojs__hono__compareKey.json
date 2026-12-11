@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "const ONLY_WILDCARD_REG_EXP_STR = '[^]*'\nconst TAIL_WILDCARD_REG_EXP_STR = '(?:|/[^]*)'\nconst LABEL_REG_EXP_STR = '[^/]+'\n\nconst WildcardPriority: Readonly<Record<string, number>> = {\n  [TAIL_WILDCARD_REG_EXP_STR]: 2,\n  [ONLY_WILDCARD_REG_EXP_STR]: 1,\n}\n\nfunction classify(s: string): 'single' | 'wildcard' | 'label' | 'other' {\n  if (s.length === 1) return 'single'\n  if (s in WildcardPriority) return 'wildcard'\n  if (s === LABEL_REG_EXP_STR) return 'label'\n  return 'other'\n}\n\nconst categoryOrder: Readonly<Record<ReturnType<typeof classify>, number>> = {\n  single: 0,\n  wildcard: 1,\n  label: 2,\n  other: 3,\n}\n\nfunction compareKey(a: string, b: string): number {\n  const ca = classify(a)\n  const cb = classify(b)\n\n  if (ca === cb && ca === 'single') {\n    return a < b ? -1 : 1\n  }\n\n  if (ca === cb && ca === 'wildcard') {\n    return WildcardPriority[a] - WildcardPriority[b]\n  }\n\n  const orderDiff = categoryOrder[ca] - categoryOrder[cb]\n  if (orderDiff !== 0) {\n    return orderDiff\n  }\n\n  return a.length === b.length ? (a < b ? -1 : 1) : b.length - a.length\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 768,
+  "completionTokens": 383,
+  "agentEditS": 4.7739
+}

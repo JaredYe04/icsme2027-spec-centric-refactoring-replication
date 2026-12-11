@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function getFirstIndex(tokens, indexMap, startLoc) {\n\tif (startLoc === -1) {\n\t\treturn 0;\n\t}\n\tif (startLoc in indexMap) {\n\t\treturn indexMap[startLoc];\n\t}\n\tif (startLoc - 1 in indexMap) {\n\t\tconst index = indexMap[startLoc - 1];\n\t\tconst token = tokens[index];\n\n\t\t// If the mapped index is out of bounds, the returned cursor index will point after the end of the tokens array.\n\t\tif (!token) {\n\t\t\treturn tokens.length;\n\t\t}\n\n\t\t/*\n\t\t * For the map of \"comment's location -> token's index\", it points the next token of a comment.\n\t\t * In that case, +1 is unnecessary.\n\t\t */\n\t\tif (token.range[0] >= startLoc) {\n\t\t\treturn index;\n\t\t}\n\t\treturn index + 1;\n\t}\n\n\t// Program node that doesn't start/end with a token or comment\n\tif (startLoc === 0) {\n\t\treturn 0;\n\t}\n\treturn tokens.length;\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 395,
+  "completionTokens": 284,
+  "agentEditS": 2.7885
+}

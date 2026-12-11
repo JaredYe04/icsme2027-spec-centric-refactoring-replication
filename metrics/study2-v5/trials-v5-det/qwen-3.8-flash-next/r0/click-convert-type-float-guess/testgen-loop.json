@@ -1,0 +1,71 @@
+{
+  "task": "click-convert-type-float-guess",
+  "repo": "pallets/click",
+  "category": "flatten_nested_conditionals",
+  "origin": "historical",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 75.0,
+  "coverageBin": "75-90%",
+  "model": "qwen-3.8-flash-next",
+  "displayModel": "Qwen 3.8 Flash Next",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Nesting depth reduced (max 4->3, if 4->3).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 6047.0,
+    "checkS": 1.127,
+    "agentEditS": 4.949,
+    "totalS": 12.124
+  },
+  "tokens": {
+    "prompt": 1723,
+    "completion": 1378,
+    "total": 3101
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom click.types import convert_type, ParamType, Tuple, STRING, INT, FLOAT, BOOL, FuncParamType\n\ndef test_convert_type_none_no_default():\n    \"\"\"When ty is None and default is None, returns STRING.\"\"\"\n    result = convert_type(None, None)\n    assert result is STRING\n\ndef test_convert_type_infer_from_int_default():\n    \"\"\"When default is an int, infers INT type.\"\"\"\n    result = convert_type(None, 42)\n    assert result is INT\n\ndef test_convert_type_infer_from_str_default():\n    \"\"\"When default is a string, infers STRING (via type fallback).\"\"\"\n    result = convert_type(None, 'hello')\n    assert result is STRING\n\ndef test_convert_type_infer_from_float_default():\n    \"\"\"When default is a float, infers FLOAT type.\"\"\"\n    result = convert_type(None, 3.14)\n    assert result is FLOAT\n\ndef test_convert_type_infer_from_bool_default():\n    \"\"\"When default is a bool, infers BOOL type.\"\"\"\n    result = convert_type(None, True)\n    assert result is BOOL\n\ndef test_convert_type_explicit_str():\n    \"\"\"When ty is str, returns STRING.\"\"\"\n    result = convert_type(str)\n    assert result is STRING\n\ndef test_convert_type_explicit_int_float_bool():\n    \"\"\"Explicit int, float, bool types return corresponding singletons.\"\"\"\n    assert convert_type(int) is INT\n    assert convert_type(float) is FLOAT\n    assert convert_type(bool) is BOOL\n\ndef test_convert_type_paramtype_instance():\n    \"\"\"When ty is already a ParamType instance, returns it directly.\"\"\"\n    pt = STRING\n    result = convert_type(pt)\n    assert result is pt\n    pt2 = INT\n    assert convert_type(pt2) is pt2\n\ndef test_convert_type_infer_from_list_default():\n    \"\"\"When default is a list, infers type from the first element.\"\"\"\n    result = convert_type(None, [1, 2, 3])\n    assert result is INT\n    result2 = convert_type(None, ['a', 'b'])\n    assert result2 is STRING\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      578,
+      543
+    ],
+    "synthTimeS": 6.047
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Nesting depth reduced (max 4->3, if 4->3).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

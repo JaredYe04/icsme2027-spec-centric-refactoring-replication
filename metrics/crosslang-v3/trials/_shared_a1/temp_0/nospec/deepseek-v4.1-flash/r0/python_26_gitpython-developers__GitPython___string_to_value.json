@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "from __future__ import annotations\n\nfrom typing import Any\n\n\ndef _string_to_value(value: Any) -> Any:\n    if value is None:\n        return \"\"\n    for conversion in (int, float):\n        try:\n            converted = conversion(value)\n            if conversion is int or converted == float(value):\n                return converted\n        except (TypeError, ValueError):\n            pass\n    lowered = value.lower()\n    boolean_lookup = {\n        \"false\": False,\n        \"no\": False,\n        \"off\": False,\n        \"true\": True,\n        \"yes\": True,\n        \"on\": True,\n    }\n    if lowered in boolean_lookup:\n        return boolean_lookup[lowered]\n    return value\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 240,
+  "completionTokens": 179,
+  "agentEditS": 2.1294
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "package target\n\nimport (\n\t\"fmt\"\n\t\"unicode/utf8\"\n)\n\nfunc appendMultilineString(b []byte, s string) []byte {\n\tb = append(b, `\"\"\"`...)\n\tb = append(b, '\\n')\n\tfor i := 0; i < len(s); {\n\t\tc := s[i]\n\t\tswitch {\n\t\tcase c == '\"':\n\t\t\tb, i = appendQuotedRun(b, s, i)\n\t\tcase c == '\\\\':\n\t\t\tb = append(b, '\\\\', '\\\\')\n\t\t\ti++\n\t\tcase c == '\\n':\n\t\t\tb = append(b, '\\n')\n\t\t\ti++\n\t\tcase c == '\\b':\n\t\t\tb = append(b, '\\\\', 'b')\n\t\t\ti++\n\t\tcase c == '\\f':\n\t\t\tb = append(b, '\\\\', 'f')\n\t\t\ti++\n\t\tcase c == '\\r':\n\t\t\tb = append(b, '\\\\', 'r')\n\t\t\ti++\n\t\tcase c == '\\t':\n\t\t\tb = append(b, '\\t')\n\t\t\ti++\n\t\tcase c < 0x20 || c == 0x7f:\n\t\t\tb = append(b, fmt.Sprintf(\"\\\\u%04X\", c)...)\n\t\t\ti++\n\t\tdefault:\n\t\t\tr, size := utf8.DecodeRuneInString(s[i:])\n\t\t\tif r == utf8.RuneError && size == 1 {\n\n\t\t\t\tb = append(b, `\\uFFFD`...)\n\t\t\t\ti++\n\t\t\t\tcontinue\n\t\t\t}\n\t\t\tb = append(b, s[i:i+size]...)\n\t\t\ti += size\n\t\t}\n\t}\n\treturn append(b, `\"\"\"`...)\n}\n\nfunc appendQuotedRun(b []byte, s string, i int) ([]byte, int) {\n\tj := i\n\tfor j < len(s) && s[j] == '\"' {\n\t\tj++\n\t}\n\tif j-i >= 3 {\n\t\tfor ; i < j; i++ {\n\t\t\tb = append(b, '\\\\', '\"')\n\t\t}\n\t} else {\n\t\tb = append(b, s[i:j]...)\n\t\ti = j\n\t}\n\treturn b, i\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 553,
+  "completionTokens": 638,
+  "agentEditS": 35.3433
+}

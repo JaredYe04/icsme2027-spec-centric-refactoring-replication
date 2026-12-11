@@ -1,0 +1,71 @@
+{
+  "task": "s2-boltons-trace-print-hook-5f97e3",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 80.0,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 3813.0,
+    "checkS": 1.643,
+    "agentEditS": 20.727,
+    "totalS": 26.183
+  },
+  "tokens": {
+    "prompt": 1358,
+    "completion": 1866,
+    "total": 3224
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import io\nimport contextlib\nfrom boltons.debugutils import trace_print_hook\n\ndef _capture(func, *args, **kwargs):\n    buf = io.StringIO()\n    with contextlib.redirect_stdout(buf):\n        func(*args, **kwargs)\n    return buf.getvalue()\n\nclass Sample:\n    pass\n\ndef test_get_event_output():\n    out = _capture(trace_print_hook, 'get', 'lbl', Sample(), 'attr', result=42)\n    assert 'get' in out\n    assert 'lbl' in out\n    assert 'Sample.attr -> 42' in out\n    assert out.endswith('\\n')\n\ndef test_set_event_uses_first_arg():\n    out = _capture(trace_print_hook, 'set', 'lbl', Sample(), 'attr', args=(99,))\n    assert 'set' in out\n    assert 'Sample.attr = 99' in out\n\ndef test_del_event_output():\n    out = _capture(trace_print_hook, 'del', 'lbl', Sample(), 'attr')\n    assert 'del' in out\n    assert 'Sample.attr' in out\n    assert '->' not in out\n    assert '=' not in out.split('Sample.attr')[1]\n\ndef test_call_event_no_kwargs_no_result():\n    out = _capture(trace_print_hook, 'call', 'lbl', Sample(), 'meth', args=(1, 2))\n    assert 'call' in out\n    assert 'Sample.meth(1, 2)' in out\n    assert '->' not in out\n\ndef test_call_event_with_kwargs():\n    out = _capture(trace_print_hook, 'call', 'lbl', Sample(), 'meth', args=(1,), kwargs={'x': 5})\n    assert 'Sample.meth(1, x=5)' in out\n\ndef test_return_event_with_result():\n    out = _capture(trace_print_hook, 'return', 'lbl', Sample(), 'meth', result='ok')\n    assert 'return' in out\n    assert 'Sample.meth() -> ' in out\n    assert \"'ok'\" in out\n\ndef test_raise_event_with_result():\n    out = _capture(trace_print_hook, 'raise', 'lbl', Sample(), 'meth', result=ValueError('boom'))\n    assert 'raise' in out\n    assert 'ValueError' in out\n    assert 'boom' in out\n\ndef test_event_left_justified_to_six():\n    out = _capture(trace_print_hook, 'get', 'lbl', Sample(), 'attr', result=1)\n    assert out.startswith('get    ')\n\ndef test_label_right_justified_to_ten():\n    out = _capture(trace_print_hook, 'get', 'ab', Sample(), 'attr', result=1)\n    assert '        ab' in out\n\ndef test_returns_none():\n    buf = io.StringIO()\n    with contextlib.redirect_stdout(buf):\n        ret = trace_print_hook('del', 'lbl', Sample(), 'attr')\n    assert ret is None\n",
+    "generatedCount": 10,
+    "keptCount": 10,
+    "tokens": [
+      483,
+      711
+    ],
+    "synthTimeS": 3.813
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 5 to entry=0 (total=0).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "temperature": 0.0,
+  "candCode": "function tabWidth(char: string, col: number) {\n  return char === '\\t' ? 4 - (col % 4) : 1;\n}\n\nfunction splitBlockquoteLine(line: string, maxDepth: number) {\n  let i = 0;\n  let col = 0;\n  let depth = 0;\n  let contentCol = 0;\n  let prefix = '';\n\n  function consumeWhitespace(line: string, start: number, startCol: number) {\n    let j = start;\n    let markerCol = startCol;\n    while (line[j] === ' ' || line[j] === '\\t') {\n      markerCol += tabWidth(line[j], markerCol);\n      j++;\n    }\n    return { j, markerCol };\n  }\n\n  while (depth < maxDepth) {\n    const { j, markerCol } = consumeWhitespace(line, i, col);\n    if (line[j] !== '>' || markerCol - contentCol > 3) {\n      break;\n    }\n    prefix += ' '.repeat(markerCol - col) + '>';\n    depth++;\n    i = j + 1;\n    col = markerCol + 1;\n    contentCol = line[i] === ' ' || line[i] === '\\t' ? col + 1 : col;\n  }\n\n  if (depth === 0) {\n    return { depth, expanded: line, keptIndent: line, content: line };\n  }\n\n  let indent = '';\n  let keptIndent = '';\n  while ((line[i] === ' ' || line[i] === '\\t') && col < contentCol + 4) {\n    const added = tabWidth(line[i], col);\n    indent += ' '.repeat(added);\n    keptIndent += col < contentCol && added > 1 ? ' '.repeat(added) : line[i];\n    col += added;\n    i++;\n  }\n\n  const rest = line.slice(i);\n  return {\n    depth,\n    expanded: prefix + indent + rest,\n    keptIndent: prefix + keptIndent + rest,\n    content: ' '.repeat(Math.max(0, col - contentCol)) + rest,\n  };\n}\n",
+  "repCnt": 0,
+  "repErr": "",
+  "promptTokens": 602,
+  "completionTokens": 576,
+  "agentEditS": 4.0535
+}

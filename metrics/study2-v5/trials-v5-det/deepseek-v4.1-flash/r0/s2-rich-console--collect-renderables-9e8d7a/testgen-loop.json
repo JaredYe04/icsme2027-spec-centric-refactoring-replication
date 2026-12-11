@@ -1,0 +1,71 @@
+{
+  "task": "s2-rich-console--collect-renderables-9e8d7a",
+  "repo": "Textualize/rich",
+  "category": "extract_decision_helper",
+  "origin": "oss-harvested",
+  "cohort": "cohort_b_smoke",
+  "testRegime": "smoke",
+  "nativeBranchCoveragePct": 83.33,
+  "coverageBin": "75-90%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": true,
+  "firstTryPass": true,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": true,
+    "structureReason": "Decision helper(s) ['_append_renderable_item', '_resolve_renderable_highlighter'] extracted cleanly; entry decisionNodes 8->3, combined=8.",
+    "tests": true,
+    "testsActual": true,
+    "devPytestOk": true,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": true,
+    "evalMismatches": 0,
+    "answerCheck": "agrees",
+    "taskPass": true
+  },
+  "attemptsUsed": 1,
+  "invalidEdits": 0,
+  "formatRepairs": 0,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 13125.0,
+    "checkS": 4.02,
+    "agentEditS": 25.504,
+    "totalS": 42.649
+  },
+  "tokens": {
+    "prompt": 4481,
+    "completion": 1796,
+    "total": 6277
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom rich.console import Console\nfrom rich.text import Text\nfrom rich.align import Align\nfrom rich.pretty import Pretty\n\ndef test_collect_renderables_returns_empty_list_for_no_objects():\n    console = Console()\n    result = console._collect_renderables([], ' ', '\\n')\n    assert result == []\n\ndef test_collect_renderables_single_string_returns_text():\n    console = Console()\n    result = console._collect_renderables(['hello'], ' ', '\\n')\n    assert len(result) == 1\n    assert isinstance(result[0], Text)\n    assert str(result[0]) == 'hello'\n\ndef test_collect_renderables_joins_multiple_strings_with_sep():\n    console = Console()\n    result = console._collect_renderables(['a', 'b', 'c'], '-', '')\n    assert len(result) == 1\n    assert str(result[0]) == 'a-b-c'\n\ndef test_collect_renderables_text_objects_are_collected():\n    console = Console()\n    result = console._collect_renderables([Text('abc')], ' ', '\\n')\n    assert len(result) == 1\n    assert isinstance(result[0], Text)\n    assert str(result[0]) == 'abc'\n\ndef test_collect_renderables_console_renderable_appended_directly():\n    from rich.panel import Panel\n    console = Console()\n    panel = Panel('content')\n    result = console._collect_renderables([panel], ' ', '\\n')\n    assert len(result) == 1\n    assert result[0] is panel\n\ndef test_collect_renderables_mixed_text_and_renderable():\n    from rich.panel import Panel\n    console = Console()\n    panel = Panel('p')\n    result = console._collect_renderables(['before', panel, 'after'], ' ', '')\n    assert len(result) == 3\n    assert isinstance(result[0], Text)\n    assert result[1] is panel\n    assert isinstance(result[2], Text)\n\ndef test_collect_renderables_justify_wraps_in_align():\n    from rich.panel import Panel\n    console = Console()\n    panel = Panel('p')\n    result = console._collect_renderables(['a', panel], ' ', '\\n', justify='center')\n    assert len(result) == 2\n    assert all((isinstance(r, Align) for r in result))\n\ndef test_collect_renderables_expandable_object_uses_pretty():\n    console = Console()\n    data = {'key': 'value'}\n    result = console._collect_renderables([data], ' ', '\\n')\n    assert len(result) == 1\n    assert isinstance(result[0], Pretty)\n\ndef test_collect_renderables_non_renderable_uses_str_fallback():\n    console = Console()\n    obj = object()\n    result = console._collect_renderables([obj], ' ', '\\n')\n    assert len(result) == 1\n    assert isinstance(result[0], Text)\n    assert str(obj) in str(result[0])\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      867,
+      729
+    ],
+    "synthTimeS": 13.125
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Decision helper(s) ['_append_renderable_item', '_resolve_renderable_highlighter'] extracted cleanly; entry decisionNodes 8->3, combined=8.",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": true
+    }
+  ]
+}

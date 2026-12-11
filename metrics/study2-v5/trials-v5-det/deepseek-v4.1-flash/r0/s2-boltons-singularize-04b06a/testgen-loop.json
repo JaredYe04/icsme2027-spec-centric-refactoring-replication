@@ -1,0 +1,101 @@
+{
+  "task": "s2-boltons-singularize-04b06a",
+  "repo": "mahmoud/boltons",
+  "category": "consolidate_dispatch",
+  "origin": "oss-harvested",
+  "cohort": "cohort_a_full",
+  "testRegime": "full",
+  "nativeBranchCoveragePct": 64.29,
+  "coverageBin": "50-75%",
+  "model": "deepseek-v4.1-flash",
+  "displayModel": "DeepSeek V4.1 Flash",
+  "arm": "testgen-loop",
+  "runIdx": 0,
+  "temperature": 0.0,
+  "truePass": false,
+  "firstTryPass": false,
+  "silentRegression": false,
+  "overfitToXf": false,
+  "overfitAfterBehavioralFeedback": false,
+  "final": {
+    "structure": false,
+    "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=9 [need<=5], after_total=10 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+    "tests": false,
+    "testsActual": false,
+    "devPytestOk": false,
+    "devPytestSilentRegression": false,
+    "evalSilentRegression": false,
+    "evalAgrees": false,
+    "evalMismatches": 0,
+    "answerCheck": "unavailable",
+    "taskPass": false
+  },
+  "attemptsUsed": 4,
+  "invalidEdits": 0,
+  "formatRepairs": 1,
+  "timing": {
+    "specRecoveryMs": 0.0,
+    "inputSynthMs": 8687.0,
+    "checkS": 3.389,
+    "agentEditS": 42.514,
+    "totalS": 54.59
+  },
+  "tokens": {
+    "prompt": 14043,
+    "completion": 2308,
+    "total": 16351
+  },
+  "b2Stats": {
+    "testFileRel": "tests/test_refactorseal_pre_reg.py",
+    "testSource": "import pytest\nfrom boltons.strutils import singularize\n\ndef test_singularize_empty_and_whitespace():\n    assert singularize('') == ''\n    assert singularize('   ') == '   '\n\ndef test_singularize_irregular_plural():\n    assert singularize('feet') == 'foot'\n    assert singularize('FEET') == 'FOOT'\n    assert singularize('Children') == 'Child'\n\ndef test_singularize_irregular_singular_unchanged():\n    assert singularize('foot') == 'foot'\n\ndef test_singularize_non_s_word_unchanged():\n    assert singularize('dog') == 'dog'\n    assert singularize('Dog') == 'Dog'\n\ndef test_singularize_two_letter_word():\n    assert singularize('as') == 'a'\n    assert singularize('AS') == 'A'\n\ndef test_singularize_ies_to_y():\n    assert singularize('Activities') == 'Activity'\n    assert singularize('babies') == 'baby'\n\ndef test_singularize_es_after_s():\n    assert singularize('glasses') == 'glass'\n    assert singularize('Glasses') == 'Glass'\n\ndef test_singularize_double_s_unchanged():\n    assert singularize('glass') == 'glass'\n    assert singularize('boss') == 'boss'\n\ndef test_singularize_plain_trailing_s():\n    assert singularize('chances') == 'chance'\n    assert singularize('cats') == 'cat'\n    assert singularize('CATS') == 'CAT'\n",
+    "generatedCount": 10,
+    "keptCount": 9,
+    "tokens": [
+      539,
+      387
+    ],
+    "synthTimeS": 8.687
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=6 [need<=5], after_total=6 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": true,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 2,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=5).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 3,
+      "editReceived": true,
+      "structure": true,
+      "structureReason": "Conditional branches consolidated from 7 to entry=4 (total=5).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    },
+    {
+      "attempt": 4,
+      "editReceived": true,
+      "structure": false,
+      "structureReason": "Explicit conditional branches not sufficiently consolidated (before=7, entry_after=9 [need<=5], after_total=10 [need<=6] with a dispatch table, mapping lookup, loop, or helper).",
+      "tests": false,
+      "answerCheck": "skipped",
+      "mismatches": 0,
+      "armAccepted": false
+    }
+  ]
+}

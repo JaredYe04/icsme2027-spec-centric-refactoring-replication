@@ -1,0 +1,6 @@
+{
+  "text": "```json\n{\"edits\": [{\"path\": \"pygments/lexers/carbon.py\", \"symbol\": \"CarbonLexer.analyse_text\", \"action\": \"replace\", \"code\": \"    def analyse_text(text):\\n        result = 0\\n        for kw in self._CARBON_KEYWORDS:\\n            if kw in text:\\n                result += 0.1\\n        return result\"}]}\n```",
+  "promptTokens": 1388,
+  "completionTokens": 90,
+  "latencyS": 11.937
+}
